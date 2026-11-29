@@ -1,0 +1,535 @@
+[gd_scene load_steps=56 format=3]
+
+[ext_resource type="Script" path="res://scripts/historia/mapa_murallas.gd" id="1_o8dx6"]
+[ext_resource type="Texture2D" path="res://assets/ui/aot/emblem.png" id="2_smtr7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7u1r"]
+albedo_color = Color(0.32, 0.33, 0.27, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f7isw"]
+material = SubResource("StandardMaterial3D_s7u1r")
+top_radius = 34.0
+bottom_radius = 34.0
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0e5n4"]
+shading_mode = 0
+albedo_color = Color(0.08, 0.06, 0.05, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rhytr"]
+material = SubResource("StandardMaterial3D_0e5n4")
+size = Vector2(600, 600)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rc4m"]
+albedo_color = Color(0.62, 0.58, 0.52, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2boiv"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.85, 0.08, 0.06, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l8mbs"]
+shading_mode = 0
+albedo_color = Color(0.9, 0.12, 0.1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rhuu4"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.41822
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_t5qwj"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.49559
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kdx4q"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.85625
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3y3cd"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.43185
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hm1ev"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.35848
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_68sd4"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.76366
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_73ex4"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.15978
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gul5a"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.30219
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_piwaw"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.71188
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_psuul"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.60859
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_soaro"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.53631
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uwocs"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.28396
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_de55o"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.03616
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8qxpv"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.49928
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qcvjf"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.96654
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3ehv0"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.33712
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_j3wto"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.56954
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_m4efn"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.91465
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_md71d"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.49702
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_quv02"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.41064
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hoino"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.97195
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xng0s"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.43635
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p5tb3"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.61786
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uf751"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.38133
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ndhuv"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.06015
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tipxf"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.02715
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_65srb"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.47167
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ssd6h"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.63842
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_87c05"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.36863
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5vmo4"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.69498
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r05nu"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.37613
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jhebg"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.73016
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_axv5r"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.03429
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a162t"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.3724
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6wxqo"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.32538
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u1eon"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.30025
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_w5msp"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.03842
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hlaew"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.65528
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2ifc2"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.77188
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_txy0v"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.95056
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_effk1"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.50415
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_moheb"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.14903
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hq5os"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.74004
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_i0pdn"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.83424
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qg8in"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.94475
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rrv0o"]
+material = SubResource("StandardMaterial3D_l8mbs")
+radius = 0.28
+height = 1.75351
+
+[node name="MapaMurallas" type="Node3D"]
+script = ExtResource("1_o8dx6")
+stop_radius = Vector2(18.8, 25.5)
+march_time = Vector2(5, 8)
+
+[node name="Terreno" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_f7isw")
+
+[node name="Fondo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("PlaneMesh_rhytr")
+
+[node name="Murallas" type="Node3D" parent="."]
+
+[node name="Maria" type="CSGCylinder3D" parent="Murallas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 27.0
+height = 2.4
+sides = 64
+material = SubResource("StandardMaterial3D_2rc4m")
+
+[node name="Hueco" type="CSGCylinder3D" parent="Murallas/Maria"]
+operation = 2
+radius = 26.1
+height = 4.8
+sides = 64
+
+[node name="Rose" type="CSGCylinder3D" parent="Murallas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 18.0
+height = 2.4
+sides = 64
+material = SubResource("StandardMaterial3D_2rc4m")
+
+[node name="Hueco" type="CSGCylinder3D" parent="Murallas/Rose"]
+operation = 2
+radius = 17.1
+height = 4.8
+sides = 64
+
+[node name="Sina" type="CSGCylinder3D" parent="Murallas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 9.5
+height = 2.4
+sides = 64
+material = SubResource("StandardMaterial3D_2rc4m")
+
+[node name="Hueco" type="CSGCylinder3D" parent="Murallas/Sina"]
+operation = 2
+radius = 8.6
+height = 4.8
+sides = 64
+
+[node name="ZonaPerdida" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+radius = 26.0
+height = 0.12
+sides = 64
+material = SubResource("StandardMaterial3D_2boiv")
+
+[node name="Hueco" type="CSGCylinder3D" parent="ZonaPerdida"]
+operation = 2
+radius = 18.2
+height = 1.0
+sides = 64
+
+[node name="Titanes" type="Node3D" parent="."]
+
+[node name="Titan00" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.41753, 1.00911, 34.7363)
+mesh = SubResource("CapsuleMesh_rhuu4")
+
+[node name="Titan01" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.4112, 1.0478, -21.0548)
+mesh = SubResource("CapsuleMesh_t5qwj")
+
+[node name="Titan02" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3199, 1.22813, 30.7192)
+mesh = SubResource("CapsuleMesh_kdx4q")
+
+[node name="Titan03" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.7567, 1.01593, -34.3936)
+mesh = SubResource("CapsuleMesh_3y3cd")
+
+[node name="Titan04" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9104, 0.979239, 31.6344)
+mesh = SubResource("CapsuleMesh_hm1ev")
+
+[node name="Titan05" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2375, 1.18183, -20.2697)
+mesh = SubResource("CapsuleMesh_68sd4")
+
+[node name="Titan06" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.901, 0.87989, 29.2268)
+mesh = SubResource("CapsuleMesh_73ex4")
+
+[node name="Titan07" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.72159, 0.951097, -29.5484)
+mesh = SubResource("CapsuleMesh_gul5a")
+
+[node name="Titan08" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.28563, 1.15594, 28.9336)
+mesh = SubResource("CapsuleMesh_piwaw")
+
+[node name="Titan09" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9566, 1.10429, 32.6584)
+mesh = SubResource("CapsuleMesh_psuul")
+
+[node name="Titan10" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8692, 1.06815, 29.445)
+mesh = SubResource("CapsuleMesh_soaro")
+
+[node name="Titan11" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.4054, 0.941978, -12.7428)
+mesh = SubResource("CapsuleMesh_uwocs")
+
+[node name="Titan12" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.835585, 0.818078, -36.7975)
+mesh = SubResource("CapsuleMesh_de55o")
+
+[node name="Titan13" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.1402, 1.04964, -8.9873)
+mesh = SubResource("CapsuleMesh_8qxpv")
+
+[node name="Titan14" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.0078, 1.28327, 6.70146)
+mesh = SubResource("CapsuleMesh_qcvjf")
+
+[node name="Titan15" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4036, 0.96856, -32.7907)
+mesh = SubResource("CapsuleMesh_3ehv0")
+
+[node name="Titan16" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0242, 1.08477, 35.0534)
+mesh = SubResource("CapsuleMesh_j3wto")
+
+[node name="Titan17" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5029, 1.25732, 32.4819)
+mesh = SubResource("CapsuleMesh_m4efn")
+
+[node name="Titan18" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8372, 1.04851, 7.09471)
+mesh = SubResource("CapsuleMesh_md71d")
+
+[node name="Titan19" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.3151, 1.00532, -7.12254)
+mesh = SubResource("CapsuleMesh_quv02")
+
+[node name="Titan20" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8629, 1.28598, -35.3199)
+mesh = SubResource("CapsuleMesh_hoino")
+
+[node name="Titan21" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.19562, 1.01817, -38.3428)
+mesh = SubResource("CapsuleMesh_xng0s")
+
+[node name="Titan22" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.7153, 1.10893, -13.9486)
+mesh = SubResource("CapsuleMesh_p5tb3")
+
+[node name="Titan23" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5337, 0.990663, -31.421)
+mesh = SubResource("CapsuleMesh_uf751")
+
+[node name="Titan24" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5106, 0.830074, 12.8996)
+mesh = SubResource("CapsuleMesh_ndhuv")
+
+[node name="Titan25" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4894, 0.813577, -30.9166)
+mesh = SubResource("CapsuleMesh_tipxf")
+
+[node name="Titan26" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.2761, 1.03584, 3.9169)
+mesh = SubResource("CapsuleMesh_65srb")
+
+[node name="Titan27" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.413, 1.11921, 28.5701)
+mesh = SubResource("CapsuleMesh_ssd6h")
+
+[node name="Titan28" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.2253, 0.984317, 30.4298)
+mesh = SubResource("CapsuleMesh_87c05")
+
+[node name="Titan29" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.31344, 1.14749, 37.8661)
+mesh = SubResource("CapsuleMesh_5vmo4")
+
+[node name="Titan30" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2195, 0.988063, -32.8559)
+mesh = SubResource("CapsuleMesh_r05nu")
+
+[node name="Titan31" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.295, 1.16508, -10.2206)
+mesh = SubResource("CapsuleMesh_jhebg")
+
+[node name="Titan32" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5976, 0.817143, -4.93072)
+mesh = SubResource("CapsuleMesh_axv5r")
+
+[node name="Titan33" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.9213, 0.986199, -2.69418)
+mesh = SubResource("CapsuleMesh_a162t")
+
+[node name="Titan34" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.13156, 0.962691, 33.1335)
+mesh = SubResource("CapsuleMesh_6wxqo")
+
+[node name="Titan35" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9544, 0.950126, 28.3912)
+mesh = SubResource("CapsuleMesh_u1eon")
+
+[node name="Titan36" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.34253, 0.819211, 34.3385)
+mesh = SubResource("CapsuleMesh_w5msp")
+
+[node name="Titan37" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.0209, 1.12764, 20.0054)
+mesh = SubResource("CapsuleMesh_hlaew")
+
+[node name="Titan38" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86456, 1.18594, 29.2073)
+mesh = SubResource("CapsuleMesh_2ifc2")
+
+[node name="Titan39" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.9054, 1.27528, 18.4)
+mesh = SubResource("CapsuleMesh_txy0v")
+
+[node name="Titan40" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.2821, 1.05207, 8.3263)
+mesh = SubResource("CapsuleMesh_effk1")
+
+[node name="Titan41" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.0911, 0.874516, 20.9435)
+mesh = SubResource("CapsuleMesh_moheb")
+
+[node name="Titan42" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.8281, 1.17002, 20.7752)
+mesh = SubResource("CapsuleMesh_hq5os")
+
+[node name="Titan43" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.3637, 1.21712, 23.9427)
+mesh = SubResource("CapsuleMesh_i0pdn")
+
+[node name="Titan44" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.1534, 1.27237, -7.38889)
+mesh = SubResource("CapsuleMesh_qg8in")
+
+[node name="Titan45" type="MeshInstance3D" parent="Titanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.9592, 1.17676, 3.24726)
+mesh = SubResource("CapsuleMesh_rrv0o")
+
+[node name="Emblemas" type="Node3D" parent="."]
+
+[node name="Maria" type="Sprite3D" parent="Emblemas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2841, 6.5, 15.2453)
+pixel_size = 0.022
+billboard = 1
+texture = ExtResource("2_smtr7")
+
+[node name="Rose" type="Sprite3D" parent="Emblemas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2731, 6.5, 12.1583)
+pixel_size = 0.022
+billboard = 1
+texture = ExtResource("2_smtr7")
+
+[node name="Sina" type="Sprite3D" parent="Emblemas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65748, 6.5, -8.27997)
+pixel_size = 0.022
+billboard = 1
+texture = ExtResource("2_smtr7")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cgdkbkw4qj8ar"
+path="res://.godot/imported/eren voice.mp3-47a85949550f618df6dab0f22e473b96.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/voces_originales/eren voice.mp3"
+dest_files=["res://.godot/imported/eren voice.mp3-47a85949550f618df6dab0f22e473b96.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

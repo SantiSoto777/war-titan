@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dir3e7525a5fb"
+path="res://.godot/imported/EREN JAEGER_texture_diffuse.png-99bea4a1d1adc02f7da4a7e722285e7a.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "3cc3349142b3bc76c6c64be5fd3939d3"
+}
+
+[deps]
+
+source_file="res://assets/characters/Eren Jaeger/EREN JAEGER_texture_diffuse.png"
+dest_files=["res://.godot/imported/EREN JAEGER_texture_diffuse.png-99bea4a1d1adc02f7da4a7e722285e7a.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://beillwjdk70px"]
+
+[ext_resource type="Script" path="res://scripts/titanes/TITAN1_ai.gd" id="1_333fd"]
+[ext_resource type="PackedScene" path="res://scenes/titanes/hitboxes/TITAN1_hitboxes.tscn" id="3_hit"]
+[ext_resource type="PackedScene" uid="uid://cyyh1lo7ekyvb" path="res://assets/titans/TITAN 1/TITAN_1.glb" id="3_model"]
+[ext_resource type="PackedScene" uid="uid://dup64a2661cm6" path="res://assets/titans/TITAN 2/TITAN_2.glb" id="4_fallback"]
+[ext_resource type="AudioStream" uid="uid://drwtjv4di0sgr" path="res://assets/audio/titans/titan_walk.wav" id="4_walk"]
+[ext_resource type="AudioStream" uid="uid://q3s5evt7ywj3" path="res://assets/audio/titans/titan_step.wav" id="5_run"]
+[ext_resource type="AudioStream" uid="uid://bmb6n8w45mxma" path="res://assets/audio/titans/titan_bite.wav" id="6_bite"]
+[ext_resource type="AudioStream" uid="uid://co6vsqs71hjy" path="res://assets/audio/titans/titan_roar.wav" id="7_roar"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.52
+height = 1.75
+
+[node name="CharacterBody3D2" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 9
+script = ExtResource("1_333fd")
+max_health = 180.0
+walk_speed = 1.8
+run_speed = 4.8
+run_distance = 7.0
+turn_speed = 3.5
+walk_step_sound = ExtResource("4_walk")
+run_step_sound = ExtResource("5_run")
+bite_sound = ExtResource("6_bite")
+roar_sound = ExtResource("7_roar")
+attack_range = 4.5
+attack_cooldown = 2.4
+attack_animation_speed = 1.1
+attack_hit_moment = 0.5
+idle_animation = &"Idle"
+walk_animation = &"Walking"
+attack_animation = &"Attack"
+death_animation = &"Death"
+fallback_animation_scene = ExtResource("4_fallback")
+fallback_animation_names = PackedStringArray("Idle", "Walking", "Death")
+walk_clip_speed = 1.6
+
+[node name="TITAN_1" parent="." instance=ExtResource("3_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004, 0.875, -0.000182)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Hitboxes" parent="." instance=ExtResource("3_hit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0318325, 0.0803125, -0.0747896)
+
+[node name="TitanSound_Steps" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_walk")
+unit_size = 8.0
+max_distance = 55.0
+
+[node name="TitanSound_Bite" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_bite")
+unit_size = 8.0
+max_distance = 55.0
+
+[node name="TitanSound_Roar" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("7_roar")
+unit_size = 8.0
+max_distance = 55.0
+
+[node name="TitanSound_Death" type="AudioStreamPlayer3D" parent="."]
+volume_db = -2.0
+unit_size = 8.0
+max_distance = 55.0

@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://b3erenshowcase01"]
+
+[ext_resource type="PackedScene" uid="uid://c4erenplr0x01" path="res://scenes/personajes/eren.tscn" id="1_eren"]
+[ext_resource type="Script" path="res://scripts/jugador/eren_showcase.gd" id="2_showcase"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(30, 0.2, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.24, 0.34, 0.22, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(30, 0.2, 30)
+
+[node name="ErenShowcase" type="Node3D"]
+script = ExtResource("2_showcase")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+material_override = SubResource("StandardMaterial3D_ground")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.5, 0.866025, -0.5, -0.433013, 0.75, 0, 12, 0)
+light_energy = 1.6
+shadow_enabled = true
+
+[node name="Fill" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.25, -0.433013, 0, 0.5, -0.866025, 0.5, -0.433013, 0.75, 0, 8, 0)
+light_energy = 0.5
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.968912, -0.247404, 0, 0.247404, 0.968912, 0, 3.5, 9)
+current = true
+fov = 60.0
+
+[node name="Eren" parent="." instance=ExtResource("1_eren")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+capture_mouse_on_start = false
+
+[node name="Hint" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Label" type="Label" parent="Hint"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 900.0
+offset_bottom = 60.0
+text = "G: transformarse | Clic izq.: Boxing 1/2 (titán) | Clic der.: Drop Kick/Mma Kick (titán) | WASD: mover"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ci3ils6pu41do"
+path="res://.godot/imported/titan boss voice.mp3-d718fae831750476746fc3a18b94ca17.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/voces_originales/titan boss voice.mp3"
+dest_files=["res://.godot/imported/titan boss voice.mp3-d718fae831750476746fc3a18b94ca17.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

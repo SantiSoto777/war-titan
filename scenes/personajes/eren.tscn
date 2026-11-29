@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://c4erenplr0x01"]
+
+[ext_resource type="Script" path="res://scripts/jugador/eren_player.gd" id="1_wrau1"]
+[ext_resource type="PackedScene" uid="uid://xv0yicmdnj8q" path="res://assets/characters/EREN BASE/EREN BASE.glb" id="2_eren"]
+[ext_resource type="AudioStream" uid="uid://bni2xhalm541d" path="res://assets/audio/ytmp3free.cc_attack-on-titans-all-openings-19-4k-60fps-youtubemp3free.org.mp3" id="3_qw7ab"]
+[ext_resource type="Script" path="res://scripts/jugador/nape_assist.gd" id="8_assist"]
+[ext_resource type="AudioStream" uid="uid://dfs60egdnf2ca" path="res://assets/audio/eren_transformation_theme.mp3" id="9_theme"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gqoyg"]
+radius = 0.42
+
+[node name="Eren" type="CharacterBody3D" groups=["Player"]]
+collision_layer = 2
+script = ExtResource("1_wrau1")
+model_rotation_offset_degrees = Vector3(0, 0, 0)
+model_position_offset = Vector3(0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_gqoyg")
+
+[node name="Visual" parent="." instance=ExtResource("2_eren")]
+transform = Transform3D(-1.05, 0, 0, 0, 1.05, 0, 0, 0, -1.05, 0, 0, 0)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.575, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2)
+current = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_qw7ab")
+volume_db = 3.0
+autoplay = true
+
+[node name="TransformationThemePlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_theme")
+volume_db = 3.0
+
+[node name="NapeAssist" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("8_assist")

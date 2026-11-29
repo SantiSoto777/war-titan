@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bncoseifs1v3k"
+path="res://.godot/imported/trost_distrito_2.png-c7a3b51340e97a45e45ba11dd2ef3865.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "824dee5966c8997ae3d1293f4cbd2ecd"
+}
+
+[deps]
+
+source_file="res://assets/environment/trost_distrito/trost_distrito_2.png"
+dest_files=["res://.godot/imported/trost_distrito_2.png-c7a3b51340e97a45e45ba11dd2ef3865.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

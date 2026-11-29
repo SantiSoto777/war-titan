@@ -1,0 +1,267 @@
+[gd_scene load_steps=19 format=3 uid="uid://cv8kyfhqjay7v"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n5fg2"]
+size = Vector3(0.184698, 0.184698, 0.184698)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o6ank"]
+size = Vector3(0.114513, 0.101584, 0.0332456)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r78rs"]
+size = Vector3(0.114513, 0.0965466, 0.114513)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sm8ie"]
+size = Vector3(0.444374, 0.194223, 0.292608)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_folpv"]
+size = Vector3(0.377718, 0.308578, 0.2692)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m4bco"]
+size = Vector3(0.355499, 0.160416, 0.2692)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6tft0"]
+radius = 0.0561457
+height = 0.393125
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_seaca"]
+radius = 0.0561457
+height = 0.393125
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_whp3l"]
+radius = 0.0477238
+height = 0.374325
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ok63"]
+radius = 0.0477238
+height = 0.374325
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5cmpo"]
+radius = 0.0401041
+height = 0.233591
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shi4d"]
+radius = 0.0401041
+height = 0.233591
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d1xk2"]
+radius = 0.0962497
+height = 0.553024
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yavfn"]
+radius = 0.0962497
+height = 0.553024
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w4w0d"]
+radius = 0.0802081
+height = 0.479565
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_orrsp"]
+radius = 0.0802081
+height = 0.479565
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ahq61"]
+radius = 0.0641665
+height = 0.269941
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o28rh"]
+radius = 0.0641665
+height = 0.269941
+
+[node name="Hitboxes" type="Node3D"]
+
+[node name="Head" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0143875, 1.45335, -0.0734673)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 15.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="Head"]
+shape = SubResource("BoxShape3D_n5fg2")
+
+[node name="Nape" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0143875, 1.43858, -0.156581)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 0.0
+metadata/is_nape = true
+
+[node name="Shape" type="CollisionShape3D" parent="Nape"]
+shape = SubResource("BoxShape3D_o6ank")
+
+[node name="Neck" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0143875, 1.34199, -0.105415)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 10.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="Neck"]
+shape = SubResource("BoxShape3D_r78rs")
+
+[node name="Chest" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0143875, 1.22555, -0.101313)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="Chest"]
+shape = SubResource("BoxShape3D_sm8ie")
+
+[node name="Abdomen" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0143875, 1.03217, -0.0675167)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="Abdomen"]
+shape = SubResource("BoxShape3D_folpv")
+
+[node name="Pelvis" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0143875, 0.86553, -0.0447441)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="Pelvis"]
+shape = SubResource("BoxShape3D_m4bco")
+
+[node name="UpperArmL" type="Area3D" parent="."]
+transform = Transform3D(0.0146406, 0.999512, -0.0275813, 0, -0.0275842, -0.99962, -0.999893, 0.014635, -0.00040385, 0.366342, 1.26862, -0.111335)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="UpperArmL"]
+shape = SubResource("CapsuleShape3D_6tft0")
+
+[node name="UpperArmR" type="Area3D" parent="."]
+transform = Transform3D(0.0146405, -0.999512, 0.0275813, 0, -0.0275842, -0.99962, 0.999893, 0.0146349, -0.000403846, -0.337568, 1.26862, -0.111335)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="UpperArmR"]
+shape = SubResource("CapsuleShape3D_seaca")
+
+[node name="ForearmL" type="Area3D" parent="."]
+transform = Transform3D(0.0549965, 0.998325, 0.0179509, 0, 0.0179781, -0.999838, -0.998487, 0.0549876, 0.000988735, 0.645896, 1.26725, -0.101613)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="ForearmL"]
+shape = SubResource("CapsuleShape3D_whp3l")
+
+[node name="ForearmR" type="Area3D" parent="."]
+transform = Transform3D(0.0549964, -0.998325, -0.0179509, 0, 0.0179781, -0.999838, 0.998487, 0.0549875, 0.000988733, -0.617121, 1.26725, -0.101613)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="ForearmR"]
+shape = SubResource("CapsuleShape3D_8ok63")
+
+[node name="HandL" type="Area3D" parent="."]
+transform = Transform3D(0.0549965, 0.998325, 0.017951, 0, 0.0179782, -0.999838, -0.998487, 0.0549876, 0.000988739, 0.861665, 1.27114, -0.0897281)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="HandL"]
+shape = SubResource("CapsuleShape3D_5cmpo")
+
+[node name="HandR" type="Area3D" parent="."]
+transform = Transform3D(0.0549964, -0.998325, -0.017951, 0, 0.0179782, -0.999838, 0.998487, 0.0549875, 0.000988738, -0.83289, 1.27114, -0.0897282)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 5.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="HandR"]
+shape = SubResource("CapsuleShape3D_shi4d")
+
+[node name="ThighL" type="Area3D" parent="."]
+transform = Transform3D(0.758009, -0.0364303, 0.651226, 0, -0.998439, -0.0558537, 0.652244, 0.0423376, -0.756825, 0.126947, 0.58641, -0.0314567)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 10.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="ThighL"]
+shape = SubResource("CapsuleShape3D_d1xk2")
+
+[node name="ThighR" type="Area3D" parent="."]
+transform = Transform3D(0.758009, 0.0364302, -0.651226, 0, -0.998439, -0.0558537, -0.652244, 0.0423376, -0.756826, -0.0981718, 0.58641, -0.0314567)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 10.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="ThighR"]
+shape = SubResource("CapsuleShape3D_yavfn")
+
+[node name="ShinL" type="Area3D" parent="."]
+transform = Transform3D(-0.97214, -0.0362197, 0.231585, 0, -0.987989, -0.154521, 0.2344, -0.150216, 0.960464, 0.1146, 0.248771, -0.0477954)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 10.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="ShinL"]
+shape = SubResource("CapsuleShape3D_w4w0d")
+
+[node name="ShinR" type="Area3D" parent="."]
+transform = Transform3D(-0.97214, 0.0362197, -0.231585, 0, -0.987989, -0.154521, -0.2344, -0.150216, 0.960464, -0.085825, 0.248771, -0.0477954)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 10.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="ShinR"]
+shape = SubResource("CapsuleShape3D_orrsp")
+
+[node name="FootL" type="Area3D" parent="."]
+transform = Transform3D(0.999061, -0.0369724, 0.0225885, 0, -0.521353, -0.853341, 0.0433266, 0.85254, -0.520864, 0.106202, 0.0541994, -0.0114028)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 10.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="FootL"]
+shape = SubResource("CapsuleShape3D_ahq61")
+
+[node name="FootR" type="Area3D" parent="."]
+transform = Transform3D(0.999061, 0.0369724, -0.0225885, 0, -0.521353, -0.853341, -0.0433266, 0.85254, -0.520863, -0.0774275, 0.0541995, -0.0114028)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+metadata/zone_damage = 10.0
+metadata/is_nape = false
+
+[node name="Shape" type="CollisionShape3D" parent="FootR"]
+shape = SubResource("CapsuleShape3D_o28rh")

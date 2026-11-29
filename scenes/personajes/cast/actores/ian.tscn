@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/personajes/aot_character.gd" id="1_actor"]
+[ext_resource type="PackedScene" path="res://assets/characters/Ian Dietrech/IAN DIETRECH.glb" id="2_model"]
+
+[node name="IanDietrich" type="CharacterBody3D"]
+script = ExtResource("1_actor")
+model = ExtResource("2_model")
+display_name = "IAN DIETRICH"
+faction = "guarnicion"
+signature_pose = "hands_behind"

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dk4w00j460104"]
+
+[ext_resource type="Script" path="res://addons/cosmo_tree_gen/ui/tree_gen_bar.gd" id="1_psid7"]
+
+[node name="TreeGenBar" type="HBoxContainer"]
+script = ExtResource("1_psid7")
+
+[node name="PresetMenu" type="MenuButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Load a copy of a CosmoTreePreset preset into this tree."
+theme_type_variation = &"FlatMenuButton"
+text = "Preset"
+flat = false
+
+[node name="SeedButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Pick a new random noise_seed."
+theme_type_variation = &"FlatButton"
+text = "Seed"
+
+[node name="StatsLabel" type="Label" parent="."]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+text = "1234 tris - 999 draw calls"
+
+[node name="ExportButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Export this tree to a .gltf or .glb file."
+theme_type_variation = &"FlatButton"
+text = "Export glb/glTF"
+
+[node name="ExportDialog" type="EditorFileDialog" parent="."]
+unique_name_in_owner = true
+title = "Export Tree"
+position = Vector2i(0, 36)
+filters = PackedStringArray("*.gltf ; glTF", "*.glb ; glTF Binary")
+
+[node name="PresetDialog" type="EditorFileDialog" parent="."]
+unique_name_in_owner = true
+title = "Save Preset"
+filters = PackedStringArray("*.tres ; CosmoTreePreset")

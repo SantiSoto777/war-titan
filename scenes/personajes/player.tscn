@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3 uid="uid://dumg1chibl0r6"]
+
+[ext_resource type="Script" path="res://scripts/jugador/player.gd" id="1_wrau1"]
+[ext_resource type="PackedScene" uid="uid://mdmmj352vjvb" path="res://assets/characters/LEVI/LEVI ANIMACIONES.glb" id="2_levi"]
+[ext_resource type="AudioStream" uid="uid://bni2xhalm541d" path="res://assets/audio/ytmp3free.cc_attack-on-titans-all-openings-19-4k-60fps-youtubemp3free.org.mp3" id="3_qw7ab"]
+[ext_resource type="Script" path="res://scripts/jugador/player_attachments.gd" id="4_attach"]
+[ext_resource type="PackedScene" uid="uid://cpnfsgwmp2m77" path="res://assets/odm/aot__ultrahard_steel__anti-titan_sword.glb" id="5_sword"]
+[ext_resource type="PackedScene" uid="uid://d4jk5okwe5tgk" path="res://assets/odm/propulsor.glb" id="6_a03en"]
+[ext_resource type="PackedScene" uid="uid://bts7ka7ciiojg" path="res://assets/odm/base_basic_pbr.glb" id="7_v7qc1"]
+[ext_resource type="Script" path="res://scripts/jugador/nape_assist.gd" id="8_assist"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gqoyg"]
+radius = 0.42
+
+[node name="Player" type="CharacterBody3D" groups=["Player"]]
+collision_layer = 2
+script = ExtResource("1_wrau1")
+max_hook_speed = 35.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_gqoyg")
+
+[node name="Visual" parent="." instance=ExtResource("2_levi")]
+transform = Transform3D(-1.05, 0, 0, 0, 1.05, 0, 0, 0, -1.05, 0, 0, 0)
+
+[node name="ODM" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0303047, 1, 0)
+
+[node name="sword_left" parent="." instance=ExtResource("5_sword")]
+transform = Transform3D(0.059502, -0.00761548, 0.00121106, -0.00648499, -0.0545189, -0.0242007, 0.004172, 0.023869, -0.0548902, -1.12101, 1.90333, 0.024222)
+
+[node name="sword_right" parent="." instance=ExtResource("5_sword")]
+transform = Transform3D(-0.058968, -0.010973, 0.001537, -0.010546, 0.05303, -0.026011, 0.003399, -0.025834, -0.054047, 1.22289, 1.25139, 0.282883)
+
+[node name="HookOrigin" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.575, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2)
+current = true
+
+[node name="PlayerAttachments" type="Node" parent="."]
+script = ExtResource("4_attach")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_qw7ab")
+volume_db = 3.0
+autoplay = true
+
+[node name="propulsor" parent="." instance=ExtResource("6_a03en")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.0109782, 1.06175, 0.0611007)
+
+[node name="base_basic_pbr2" parent="propulsor" instance=ExtResource("7_v7qc1")]
+transform = Transform3D(-2, -7.38928e-08, 1.58464e-07, 0, 1.81261, 0.845236, -1.74846e-07, 0.845236, -1.81261, 0.907883, -0.26926, -0.295208)
+
+[node name="base_basic_pbr" parent="propulsor" instance=ExtResource("7_v7qc1")]
+transform = Transform3D(-2, -7.38928e-08, 1.58464e-07, 0, 1.81261, 0.845236, -1.74846e-07, 0.845236, -1.81261, -0.973791, -0.333524, -0.0229678)
+
+[node name="NapeAssist" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("8_assist")

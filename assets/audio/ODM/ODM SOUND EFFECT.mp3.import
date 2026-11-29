@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://sg4xtg3l7jtw"
+path="res://.godot/imported/ODM SOUND EFFECT.mp3-98550d2531f7511f9304e3c5c56479d0.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/ODM/ODM SOUND EFFECT.mp3"
+dest_files=["res://.godot/imported/ODM SOUND EFFECT.mp3-98550d2531f7511f9304e3c5c56479d0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b48td0evsxf0x"
+path="res://.godot/imported/1128 (1)(1).MP3-23b3803762294b1d2d85e85d0c69a6d7.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/voices/BERTHOLDT HOOVER/1128 (1)(1).MP3"
+dest_files=["res://.godot/imported/1128 (1)(1).MP3-23b3803762294b1d2d85e85d0c69a6d7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

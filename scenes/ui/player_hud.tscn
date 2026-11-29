@@ -1,0 +1,206 @@
+[gd_scene load_steps=19 format=3 uid="uid://tw1kq0ocixh2"]
+
+[ext_resource type="Texture2D" uid="uid://cp4opt2fghr4d" path="res://assets/ui/retratos/Gemini_Generated_Image_hv4rmzhv4rmzhv4r-removebg-preview.png" id="1_3dckk"]
+[ext_resource type="Texture2D" uid="uid://cadm6qbpimcwa" path="res://assets/ui/retratos/LEVI CHARACTER.jpg" id="1_syf4o"]
+[ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="2_hpbar"]
+[ext_resource type="Texture2D" uid="uid://b4ksxlylu07gb" path="res://assets/ui/aot/hud_plate.png" id="2_kk4mh"]
+[ext_resource type="Texture2D" uid="uid://bkaiynblw82a4" path="res://assets/ui/retratos/DEATH.png" id="4_yigk8"]
+[ext_resource type="Script" path="res://scripts/ui/aot_hud.gd" id="5_aothud"]
+[ext_resource type="Texture2D" uid="uid://c6h71r5ukiix3" path="res://assets/ui/aot/portrait_frame.png" id="5_y0rpg"]
+[ext_resource type="Texture2D" uid="uid://lyhgs0o2k3c3" path="res://assets/ui/aot/bar_frame.png" id="6_ad7q3"]
+[ext_resource type="Script" path="res://scripts/ui/gas_bar.gd" id="6_gasbar"]
+[ext_resource type="Texture2D" uid="uid://dfcwmvn53tf7h" path="res://assets/ui/aot/bar_health.png" id="7_dmpca"]
+[ext_resource type="Texture2D" uid="uid://dtuikebdoq2qd" path="res://assets/ui/aot/bar_gas.png" id="9_0aygw"]
+[ext_resource type="Texture2D" uid="uid://bvk12uwtjrrsl" path="res://assets/ui/aot/emblem.png" id="12_lxpi3"]
+
+[sub_resource type="SystemFont" id="SystemFont_37apm"]
+font_names = PackedStringArray("Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_m2oa8"]
+font_names = PackedStringArray("Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cjits"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("6_ad7q3")
+texture_margin_left = 16.0
+texture_margin_right = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s53jo"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_dmpca")
+texture_margin_left = 16.0
+texture_margin_right = 16.0
+modulate_color = Color(1, 0.55, 0.45, 0.95766)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6sajj"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("6_ad7q3")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h16r6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("9_0aygw")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+modulate_color = Color(1, 0.5, 0.4, 0.710442)
+
+[node name="PlayerHUD" type="CanvasLayer"]
+script = ExtResource("5_aothud")
+metadata/aot_baked = true
+
+[node name="AotPlate" type="NinePatchRect" parent="."]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 418.0
+offset_bottom = 164.0
+texture = ExtResource("2_kk4mh")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+offset_left = -49.0
+offset_top = -28.0
+offset_right = 534.0
+offset_bottom = 272.0
+texture = ExtResource("1_3dckk")
+expand_mode = 1
+
+[node name="PortraitHint" type="Label" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 28.0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 14
+text = "FOTO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="."]
+offset_left = 34.0
+offset_top = 36.0
+offset_right = 138.0
+offset_bottom = 140.0
+mouse_filter = 2
+texture = ExtResource("1_syf4o")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PortraitFrame" type="TextureRect" parent="."]
+offset_left = 24.0
+offset_top = 26.0
+offset_right = 148.0
+offset_bottom = 150.0
+mouse_filter = 2
+texture = ExtResource("5_y0rpg")
+expand_mode = 1
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = 160.0
+offset_top = 30.0
+offset_right = 404.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0.96, 0.84, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_37apm")
+theme_override_font_sizes/font_size = 19
+text = "LEVI ACKERMAN
+"
+clip_text = true
+
+[node name="HealthLabel" type="Label" parent="."]
+offset_left = 160.0
+offset_top = 62.0
+offset_right = 404.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0.93, 0.89, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_m2oa8")
+theme_override_font_sizes/font_size = 13
+text = "VIDA 100 / 100"
+clip_text = true
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = 158.0
+offset_top = 82.0
+offset_right = 398.0
+offset_bottom = 104.0
+theme_override_styles/background = SubResource("StyleBoxTexture_cjits")
+theme_override_styles/fill = SubResource("StyleBoxTexture_s53jo")
+step = 1.0
+show_percentage = false
+script = ExtResource("2_hpbar")
+
+[node name="GasLabel" type="Label" parent="."]
+offset_left = 160.0
+offset_top = 110.0
+offset_right = 404.0
+offset_bottom = 133.0
+theme_override_colors/font_color = Color(0.93, 0.89, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_m2oa8")
+theme_override_font_sizes/font_size = 13
+text = "GAS 100%"
+clip_text = true
+
+[node name="GasBar" type="ProgressBar" parent="."]
+offset_left = 158.0
+offset_top = 130.0
+offset_right = 354.0
+offset_bottom = 148.0
+theme_override_styles/background = SubResource("StyleBoxTexture_6sajj")
+theme_override_styles/fill = SubResource("StyleBoxTexture_h16r6")
+max_value = 1000.0
+show_percentage = false
+script = ExtResource("6_gasbar")
+
+[node name="DeathLabel" type="Label" parent="."]
+visible = false
+offset_top = 156.0
+offset_right = 1280.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0.8, 0.1, 0.07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_37apm")
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+
+[node name="DEATH" type="TextureRect" parent="DeathLabel"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = -144.0
+offset_right = 1167.0
+offset_bottom = 426.0
+texture = ExtResource("4_yigk8")
+
+[node name="AotEmblem" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(40, 40)
+offset_left = 364.0
+offset_top = 112.0
+offset_right = 404.0
+offset_bottom = 152.0
+mouse_filter = 2
+texture = ExtResource("12_lxpi3")
+expand_mode = 1
+stretch_mode = 5

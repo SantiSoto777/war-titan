@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="CosmoTreePreset" load_steps=13 format=3 uid="uid://y6imv6iyo674"]
+
+[ext_resource type="Script" path="res://addons/cosmo_tree_gen/resources/branch_level.gd" id="1_4oi1l"]
+[ext_resource type="Material" path="res://addons/cosmo_tree_gen/materials/leaves_broadleaf.tres" id="2_brd1"]
+[ext_resource type="Script" path="res://addons/cosmo_tree_gen/resources/foliage_params.gd" id="3_rdbt1"]
+[ext_resource type="Script" path="res://addons/cosmo_tree_gen/resources/preset.gd" id="4_vg5cv"]
+[ext_resource type="Material" uid="uid://b7l8vw0qq0s25" path="res://addons/cosmo_tree_gen/materials/bark.tres" id="5_8lw70"]
+[ext_resource type="Script" path="res://addons/cosmo_tree_gen/resources/trunk_params.gd" id="6_iagn2"]
+
+[sub_resource type="Resource" id="Resource_mj7pe"]
+script = ExtResource("1_4oi1l")
+count = 8
+terminal = true
+start = 0.33
+end = 0.94
+angle = 64.0
+length = 0.52
+radius = 0.68
+segments = 3
+gnarl = 0.32
+up_force = -0.15
+broken_chance = 0.0
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_t8a6q"]
+script = ExtResource("1_4oi1l")
+count = 5
+terminal = true
+start = 0.12
+end = 1.0
+angle = 52.0
+length = 0.46
+radius = 0.6
+segments = 2
+gnarl = 0.45
+up_force = 0.05
+broken_chance = 0.0
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_5eeob"]
+script = ExtResource("1_4oi1l")
+count = 3
+terminal = true
+start = 0.15
+end = 0.95
+angle = 58.0
+length = 0.5
+radius = 0.6
+segments = 2
+gnarl = 0.35
+up_force = -0.3
+broken_chance = 0.0
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_qu3ut"]
+script = ExtResource("3_rdbt1")
+type = 2
+icosphere_length_influence = 0.4
+icosphere_radius = 1.0
+icosphere_subdivisions = 1
+icosphere_amplitude = 0.4
+icosphere_frequency = 1.5
+leaf_count = 6
+leaf_tip = true
+leaf_size = 0.6
+leaf_aspect = 0.0
+leaf_length_influence = 0.0
+leaf_size_variance = 0.3
+leaf_start = 0.15
+leaf_position_offset = Vector3(0, 0, 0)
+leaf_angle = 60.0
+leaf_gravity = 0.3
+leaf_double = true
+leaf_canopy_normals = 0.85
+leaf_inner_ao = 0.3
+metadata/_custom_type_script = "uid://1tt4by0vsl04"
+
+[sub_resource type="Resource" id="Resource_tdg64"]
+script = ExtResource("1_4oi1l")
+count = 6
+terminal = false
+start = 0.0
+end = 0.03
+angle = 90.0
+length = 0.271
+radius = 0.6
+segments = 5
+gnarl = 1.2
+up_force = -0.837
+broken_chance = 0.0
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_fy1p0"]
+script = ExtResource("6_iagn2")
+quality = 1
+amount = 1
+spread = 1.0
+height = 6.5
+radius_bottom = 0.34
+radius_top = 0.07
+lean = 0.18
+wobble = 0.18
+flare = 0.8
+flare_height = 0.3
+flare_lobes = 1.0
+sink_depth = 0.14
+roots = SubResource("Resource_tdg64")
+metadata/_custom_type_script = "uid://c0ggn4wsaa746"
+
+[resource]
+script = ExtResource("4_vg5cv")
+trunk_params = SubResource("Resource_fy1p0")
+branch_levels = Array[ExtResource("1_4oi1l")]([SubResource("Resource_mj7pe"), SubResource("Resource_t8a6q"), SubResource("Resource_5eeob")])
+foliage_params = SubResource("Resource_qu3ut")
+trunk_material = ExtResource("5_8lw70")
+foliage_material = ExtResource("2_brd1")
+texel_density = 64.0
+combine_trunk_and_foliage = true
+flat_shading = false
+create_trunk = true
+create_foliage = true
+lod_trunk_share = 0.33

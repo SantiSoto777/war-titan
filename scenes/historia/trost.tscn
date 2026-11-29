@@ -1,0 +1,121 @@
+[gd_scene load_steps=15 format=3 uid="uid://drmngj1r6y15e"]
+
+[ext_resource type="Script" path="res://scripts/mundo/world_character_selector.gd" id="1_selector"]
+[ext_resource type="Script" path="res://scripts/mundo/world_terrain.gd" id="2_terrain"]
+[ext_resource type="Script" path="res://addons/zylann.hterrain/hterrain_texture_set.gd" id="3_texset"]
+[ext_resource type="Texture2D" uid="uid://ba0pcvcrrhdx7" path="res://assets/textures/Grass001_1K-JPG (1)/Grass001_1K-JPG_Color.jpg" id="4_grass"]
+[ext_resource type="PackedScene" uid="uid://bmks3cmilva5i" path="res://scenes/mundo/world_environment.tscn" id="5_env"]
+[ext_resource type="PackedScene" uid="uid://b7wjc5pqjtbyi" path="res://assets/environment/the wall/the_wall.glb" id="6_wall"]
+[ext_resource type="PackedScene" uid="uid://ig64p715vc6t" path="res://assets/environment/wall maria/3ds_max_attack_on_titan_torhaus.glb" id="7_gate"]
+[ext_resource type="Script" path="res://scripts/mundo/collision_generator.gd" id="8_coll"]
+[ext_resource type="Script" path="res://scripts/mundo/river_breach.gd" id="9_breach"]
+[ext_resource type="Script" path="res://scripts/mundo/canal_physics.gd" id="10_canal"]
+[ext_resource type="Script" path="res://scripts/mundo/trost_map.gd" id="11_map"]
+[ext_resource type="PackedScene" uid="uid://bh2wf7up35lhm" path="res://scenes/ui/pause_menu.tscn" id="12_pause"]
+[ext_resource type="PackedScene" uid="uid://dumg1chibl0r6" path="res://scenes/personajes/player.tscn" id="13_player"]
+
+[sub_resource type="Resource" id="Resource_8ncid"]
+script = ExtResource("3_texset")
+mode = 0
+textures = [[ExtResource("4_grass")], [null]]
+
+[node name="Trost" type="Node3D"]
+script = ExtResource("1_selector")
+add_town = false
+add_river = false
+default_character = "eren_jaeger"
+
+[node name="Terrain" type="Node3D" parent="."]
+script = ExtResource("2_terrain")
+hill_height = 7.0
+terrain_seed = 8501
+flat_min = Vector2(-240, -330)
+flat_max = Vector2(240, 190)
+river_enabled = false
+river_north = Vector2(6, 200)
+river_meander = 0.0
+canal_enabled = true
+map_scale = Vector3(1.25, 1, 1.25)
+centered = true
+_terrain_data = null
+chunk_size = 32
+collision_enabled = true
+collision_layer = 1
+collision_mask = 1
+shader_type = "Classic4Lite"
+custom_shader = null
+custom_globalmap_shader = null
+texture_set = SubResource("Resource_8ncid")
+render_layers = 1
+cast_shadow = 1
+shader_params/u_ground_uv_scale = 20
+shader_params/u_depth_blending = true
+shader_params/u_triplanar = null
+shader_params/u_tile_reduction = null
+
+[node name="WorldEnvironment" parent="." instance=ExtResource("5_env")]
+
+[node name="walls" parent="." instance=ExtResource("6_wall")]
+transform = Transform3D(6, 0, 0, 0, 12, 0, 0, 0, 4.2, 0, 0, -251.907)
+script = ExtResource("8_coll")
+
+[node name="GateBreach" type="Node3D" parent="walls"]
+script = ExtResource("9_breach")
+river_north = Vector2(6, 200)
+river_meander = 0.0
+corridor_half_width = 7.0
+arch_height = 12.0
+
+[node name="maria wall" parent="." instance=ExtResource("7_gate")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.333, 6.08257, 0, -233.397)
+script = ExtResource("8_coll")
+
+[node name="GateBreach" type="Node3D" parent="maria wall"]
+script = ExtResource("9_breach")
+river_north = Vector2(6, 200)
+river_meander = 0.0
+corridor_half_width = 7.0
+arch_height = 12.0
+
+[node name="RiverPhysics" type="Node" parent="."]
+script = ExtResource("10_canal")
+
+[node name="TrostMap" type="Node3D" parent="."]
+script = ExtResource("11_map")
+
+[node name="StoryPoints" type="Node3D" parent="."]
+
+[node name="Gate" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -226)
+
+[node name="GateOutside" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -310)
+
+[node name="ErenStart" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, -251.9)
+
+[node name="Vanguard" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -175)
+
+[node name="HQ" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 0, -45)
+
+[node name="BoulderStart" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -120)
+
+[node name="RearGuard" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -20)
+
+[node name="PauseMenu" parent="." instance=ExtResource("12_pause")]
+
+[node name="Player" parent="." instance=ExtResource("13_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, -170)
+
+[node name="MultitudIntro" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -167)
+
+[node name="EscenaArmin" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -130)
+
+[node name="EscenaMarco" type="Marker3D" parent="StoryPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -85)

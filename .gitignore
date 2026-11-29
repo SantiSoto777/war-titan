@@ -1,0 +1,8 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Local backup of an older project layout
+/_sin_usar/
+
+# Generated voice task manifest
+/tools/_voice_jobs.json

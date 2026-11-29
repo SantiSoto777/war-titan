@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcbcltb8xo5ho"
+path="res://.godot/imported/levi voice.mp3-48b11d175d066d6ad326129021729095.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/voces_originales/levi voice.mp3"
+dest_files=["res://.godot/imported/levi voice.mp3-48b11d175d066d6ad326129021729095.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

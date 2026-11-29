@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dhivtaud2yieh"
+path="res://.godot/imported/1128.MP3-e4611f06ca92b275e64ae07ed367a8e2.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/voices/MARCO BOT/1128.MP3"
+dest_files=["res://.godot/imported/1128.MP3-e4611f06ca92b275e64ae07ed367a8e2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

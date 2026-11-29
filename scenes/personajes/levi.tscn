@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/levi/LEVI_ANIMATED.glb" id="1_levi"]
+
+[node name="Levi" type="Node3D"]
+
+[node name="LEVI_ANIMATED" parent="." instance=ExtResource("1_levi")]

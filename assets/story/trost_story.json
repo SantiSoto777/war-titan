@@ -1,0 +1,465 @@
+{
+	"title": "El arco de Trost",
+	"narrator_voice_note": "Voz del narrador: si existe assets/audio/story/ja/<id>.(ogg|mp3|wav) se usa la voz japonesa y el texto 'es' sale como subtítulo; si no, la voz española de tools/generate_story_narration.ps1. La lista de líneas para grabar está en assets/story/NARRACION_JAPONES.md.",
+	"narration": {
+		"p1": {
+			"ja": "850年。百年前、人類は巨人から逃れるため、マリア、ローゼ、シーナ、三重の巨大な壁の中に閉じこもった。",
+			"es": "Año 850. Hace cien años, la humanidad se atrincheró tras tres murallas gigantescas —María, Rose y Sina— para huir de los titanes.",
+			"romaji": "happyaku gojuu nen. hyaku nen mae, jinrui wa kyojin kara nogareru tame, maria, roze, shiina, sanjuu no kyodai na kabe no naka ni tojikomotta."
+		},
+		"p2": {
+			"ja": "百年の平和が続いた。だが五年前、六十メートル級の巨人がシガンシナの門を破り、ウォール・マリアは陥落した。",
+			"es": "Hubo un siglo de paz. Hasta que, hace cinco años, un titán de sesenta metros reventó la puerta de Shiganshina y la muralla María cayó.",
+			"romaji": "hyaku nen no heiwa ga tsuzuita. da ga go nen mae, rokujuu meetoru kyuu no kyojin ga shiganshina no mon wo yaburi, wooru maria wa kanraku shita."
+		},
+		"p3": {
+			"ja": "今日、第104期訓練兵団が卒業を迎える。彼らは人類のために心臓を捧げることを誓った。",
+			"es": "Hoy se gradúa la promoción 104 del Cuerpo de Cadetes. Han jurado entregar su corazón por la humanidad.",
+			"romaji": "kyou, dai hyaku yon ki kunren heidan ga sotsugyou wo mukaeru. karera wa jinrui no tame ni shinzou wo sasageru koto wo chikatta."
+		},
+		"p4": {
+			"ja": "その中に、母を巨人に喰われ、すべての巨人を駆逐すると誓った少年、エレン・イェーガーがいた。",
+			"es": "Entre ellos está Eren Jaeger, que vio a un titán devorar a su madre y juró exterminarlos a todos.",
+			"romaji": "sono naka ni, haha wo kyojin ni kuware, subete no kyojin wo kuchiku suru to chikatta shounen, eren yeegaa ga ita."
+		},
+		"c1a": {
+			"ja": "翌朝、エレンの班はトロスト区の壁の上で固定砲の整備をしていた。",
+			"es": "A la mañana siguiente, el escuadrón de Eren revisaba los cañones sobre la muralla de Trost.",
+			"romaji": "yokuasa, eren no han wa torosuto ku no kabe no ue de koteihou no seibi wo shite ita."
+		},
+		"c1b": {
+			"ja": "晴れ渡った空に雷光が走る。そして、皮膚のない巨大な手が壁をつかんだ。",
+			"es": "Un relámpago cruzó el cielo despejado. Y una mano gigantesca, sin piel, se aferró a la muralla.",
+			"romaji": "harewatatta sora ni raikou ga hashiru. soshite, hifu no nai kyodai na te ga kabe wo tsukanda."
+		},
+		"c1c": {
+			"ja": "五年ぶりに、超大型巨人が現れたのだ。",
+			"es": "Cinco años después, el Titán Colosal había vuelto.",
+			"romaji": "go nen buri ni, chou oogata kyojin ga arawareta no da."
+		},
+		"c1d": {
+			"ja": "その一蹴りで、トロスト区の門は粉々に砕け散った。",
+			"es": "De una sola patada, la puerta de Trost saltó en pedazos.",
+			"romaji": "sono hitokeri de, torosuto ku no mon wa konagona ni kudakechitta."
+		},
+		"c1e": {
+			"ja": "だがエレンがうなじに迫った瞬間、超大型巨人は蒸気となって消えた。シガンシナの時と同じように。",
+			"es": "Pero en cuanto Eren alcanzó su nuca, el Colosal se desvaneció en vapor… igual que en Shiganshina.",
+			"romaji": "da ga eren ga unaji ni sematta shunkan, chou oogata kyojin wa jouki to natte kieta. shiganshina no toki to onaji you ni."
+		},
+		"c2a": {
+			"ja": "穴から巨人が次々と侵入した。訓練兵たちは住民の避難が終わるまで前衛を守るよう命じられた。",
+			"es": "Por la brecha entraron los titanes. Los cadetes recibieron la orden de aguantar en la vanguardia mientras se evacuaba a los civiles.",
+			"romaji": "ana kara kyojin ga tsugitsugi to shinnyuu shita. kunrenhei tachi wa juumin no hinan ga owaru made zen ei wo mamoru you meijirareta."
+		},
+		"c2b": {
+			"ja": "第34班は前線へ飛び出した。最初に犠牲となったのはトーマス・ワグナーだった。",
+			"es": "El escuadrón 34 se lanzó al frente. Thomas Wagner fue el primero en caer.",
+			"romaji": "dai sanjuuyon han wa zensen e tobidashita. saisho ni gisei to natta no wa toomasu wagunaa datta."
+		},
+		"c2c": {
+			"ja": "エレンは巨人の口からアルミンを救い出した。だが、自らは逃れられなかった。",
+			"es": "Eren sacó a Armin de las fauces de un titán… pero él no pudo escapar.",
+			"romaji": "eren wa kyojin no kuchi kara arumin wo sukuidashita. da ga, mizukara wa nogarerarenakatta."
+		},
+		"c2d": {
+			"ja": "エレン・イェーガーは、巨人に喰われた。",
+			"es": "Eren Jaeger fue devorado.",
+			"romaji": "eren yeegaa wa, kyojin ni kuwareta."
+		},
+		"c3a": {
+			"ja": "ガスの尽きた訓練兵たちは、巨人に囲まれた補給所の前で立ち往生していた。",
+			"es": "Sin gas, los cadetes supervivientes quedaron atrapados frente al cuartel de suministros, rodeado de titanes.",
+			"romaji": "gasu no tsukita kunrenhei tachi wa, kyojin ni kakomareta hokyuujo no mae de tachioujou shite ita."
+		},
+		"c3b": {
+			"ja": "その時、誰も予想しなかったものが現れた。巨人を狩る巨人だ。",
+			"es": "Entonces apareció algo que nadie esperaba: un titán que cazaba a los demás titanes.",
+			"romaji": "sono toki, dare mo yosou shinakatta mono ga arawareta. kyojin wo karu kyojin da."
+		},
+		"c3c": {
+			"ja": "力尽きたその巨人のうなじから現れたのは、生きていたエレン・イェーガーだった。",
+			"es": "Cuando aquel titán cayó rendido, de su nuca salió Eren Jaeger. Vivo.",
+			"romaji": "chikara tsukita sono kyojin no unaji kara arawareta no wa, ikite ita eren yeegaa datta."
+		},
+		"c4a": {
+			"ja": "駐屯兵団は彼を脅威とみなした。だが、ドット・ピクシス司令は彼に希望を見出した。",
+			"es": "La Guarnición lo vio como una amenaza. Pero el comandante Dot Pixis vio en él una esperanza.",
+			"romaji": "chuuton heidan wa kare wo kyoui to minashita. da ga, dotto pikushisu shirei wa kare ni kibou wo miidashita."
+		},
+		"c4b": {
+			"ja": "作戦はこうだ。巨人化したエレンが大岩を運び、門の穴を塞ぐ。",
+			"es": "El plan: Eren, convertido en titán, cargaría con la gran roca y taparía con ella la brecha de la puerta.",
+			"romaji": "sakusen wa kou da. kyojinka shita eren ga ooiwa wo hakobi, mon no ana wo fusagu."
+		},
+		"c4c": {
+			"ja": "イアン・ディートリッヒの班がエレンを護衛し、リコとミタビの班が命を懸けて巨人を引きつける。",
+			"es": "El escuadrón de Ian Dietrich escoltaría a Eren. Los de Rico y Mitabi atraerían a los titanes lejos de la roca, al precio que fuera.",
+			"romaji": "ian diitorihhi no han ga eren wo goei shi, riko to mitabi no han ga inochi wo kakete kyojin wo hikitsukeru."
+		},
+		"c4d": {
+			"ja": "一歩、また一歩。大岩を背負ったエレンは巨人の間を進み、ついに門を塞いだ。",
+			"es": "Paso a paso, con la roca a cuestas, Eren avanzó entre los titanes… y la estrelló contra la puerta.",
+			"romaji": "ippo, mata ippo. ooiwa wo seotta eren wa kyojin no aida wo susumi, tsui ni mon wo fusaida."
+		},
+		"c4e": {
+			"ja": "リコが黄色の煙弾を撃ち上げた。人類が初めて、巨人から領土を奪還した瞬間だった。",
+			"es": "Rico disparó la bengala amarilla: por primera vez en la historia, la humanidad le había ganado terreno a los titanes.",
+			"romaji": "riko ga kiiro no endan wo uchiageta. jinrui ga hajimete, kyojin kara ryoudo wo dakkan shita shunkan datta."
+		},
+		"c5a": {
+			"ja": "力を使い果たしたエレンは、巨人のうなじに囚われたまま動けない。そこへ二体の巨人が迫る。",
+			"es": "Agotado, Eren quedó atrapado en la nuca de su titán mientras dos titanes se le acercaban.",
+			"romaji": "chikara wo tsukaihatashita eren wa, kyojin no unaji ni torawareta mama ugokenai. soko e nitai no kyojin ga semaru."
+		},
+		"c5b": {
+			"ja": "その時、調査兵団が帰還した。先頭に立つのは、リヴァイ兵士長。",
+			"es": "En ese instante regresó el Cuerpo de Exploración. Al frente, el capitán Levi.",
+			"romaji": "sono toki, chousa heidan ga kikan shita. sentou ni tatsu no wa, ribai heishichou."
+		},
+		"c5c": {
+			"ja": "トロスト区は奪還された。だが、エレンの力の謎は、まだ始まったばかりだった。",
+			"es": "Trost quedó sellada. Pero el misterio del poder de Eren no había hecho más que empezar.",
+			"romaji": "torosuto ku wa dakkan sareta. da ga, eren no chikara no nazo wa, mada hajimatta bakari datta."
+		},
+		"fail": {
+			"ja": "作戦失敗。もう一度挑め。",
+			"es": "Misión fallida. Inténtalo de nuevo.",
+			"romaji": "sakusen shippai. mou ichido idome."
+		},
+		"i1": {
+			"ja": "845年。",
+			"es": "El año 845.",
+			"romaji": "happyaku yonjuu go nen."
+		},
+		"i2": {
+			"ja": "超大型巨人と鎧の巨人が、突如として現れ…",
+			"es": "El Titán Colosal y el Titán Acorazado aparecieron de repente…",
+			"romaji": "choo oogata kyojin to yoroi no kyojin ga, totsujo to shite araware..."
+		},
+		"i3": {
+			"ja": "壁と共にあった我々の日常を、壊していった。",
+			"es": "…destruyendo la vida que llevábamos junto a la muralla.",
+			"romaji": "kabe to tomo ni atta wareware no nichijou wo, kowashite itta."
+		},
+		"i4": {
+			"ja": "人類はウォール・マリアを放棄し、人口の二割と領土の三分の一を失い…",
+			"es": "La humanidad abandonó la Muralla María, perdiendo el 20 % de su población y un tercio de su territorio…",
+			"romaji": "jinrui wa wooru maria wo houki shi, jinkou no niwari to ryoudo no sanbun no ichi wo ushinai..."
+		},
+		"i5": {
+			"ja": "ウォール・ローゼまで後退した。",
+			"es": "…hasta replegarse tras la Muralla Rose.",
+			"romaji": "wooru rooze made koutai shita."
+		},
+		"i6": {
+			"ja": "850年。五年の静寂…そして、超大型巨人が再び現れた。",
+			"es": "Año 850. Cinco años de calma… hasta que el Titán Colosal volvió a aparecer.",
+			"romaji": "happyaku gojuu nen. gonen no seijaku... soshite, choo oogata kyojin ga futatabi arawareta."
+		},
+		"i7": {
+			"ja": "人類は再び、巨人の侵攻に立ち向かうことになる。",
+			"es": "Y la humanidad tuvo que enfrentarse, una vez más, a la invasión de los titanes.",
+			"romaji": "jinrui wa futatabi, kyojin no shinkou ni tachimukau koto ni naru."
+		},
+		"m1": {
+			"ja": "その頃、トロストの別の区画で…",
+			"es": "Mientras tanto, en otro barrio de Trost…",
+			"romaji": "sono koro, torosuto no betsu no kukaku de..."
+		},
+		"m2": {
+			"ja": "マルコ・ボットは、聞いてはならないことを聞いてしまった。",
+			"es": "Marco Bott oyó algo que nunca debió oír.",
+			"romaji": "maruko botto wa, kiite wa naranai koto wo kiite shimatta."
+		},
+		"m3": {
+			"ja": "マルコがどう死んだのか、誰も知らない。",
+			"es": "Nadie supo jamás cómo murió Marco.",
+			"romaji": "maruko ga dou shinda no ka, daremo shiranai."
+		}
+	},
+	"dialogue": {
+		"jean_p": {
+			"who": "jean",
+			"ja": "俺は憲兵団に入って、内地で安全に暮らすんだ。",
+			"es": "Yo me voy a la Policía Militar. A vivir tranquilo en el interior.",
+			"romaji": "ore wa kenpeidan ni haitte, naichi de anzen ni kurasunda.",
+			"voice": "res://assets/audio/story/dialogo/jean_p.wav"
+		},
+		"eren_p": {
+			"who": "eren_jaeger",
+			"ja": "内地に逃げるのか？ 俺は調査兵団に入る。",
+			"es": "¿Huir al interior? Yo me uno al Cuerpo de Exploración.",
+			"romaji": "naichi ni nigeru no ka? ore wa chousa heidan ni hairu.",
+			"voice": "res://assets/audio/story/dialogo/eren_p.wav"
+		},
+		"armin_p": {
+			"who": "armin",
+			"ja": "エレン…僕も一緒に行くよ。",
+			"es": "Eren… yo iré contigo.",
+			"romaji": "eren... boku mo issho ni iku yo.",
+			"voice": "res://assets/audio/story/dialogo/armin_p.wav"
+		},
+		"salute": {
+			"who": "eren_jaeger",
+			"ja": "心臓を捧げよ！",
+			"es": "¡Entregad vuestro corazón!",
+			"romaji": "shinzou wo sasageyo!",
+			"voice": "res://assets/audio/story/dialogo/salute.wav"
+		},
+		"thomas_c1": {
+			"who": "thomas",
+			"ja": "エレン、本当に調査兵団に行くのか？",
+			"es": "Eren, ¿de verdad vas a pedir la Exploración?",
+			"romaji": "eren, hontou ni chousa heidan ni iku no ka?",
+			"voice": "res://assets/audio/story/dialogo/thomas_c1.wav"
+		},
+		"connie_c1": {
+			"who": "connie",
+			"ja": "な、なんだ今の…雷か？",
+			"es": "¿Q-qué ha sido eso? ¿Un rayo?",
+			"romaji": "na, nanda ima no... kaminari ka?",
+			"voice": "res://assets/audio/story/dialogo/connie_c1.wav"
+		},
+		"sasha_c1": {
+			"who": "sasha",
+			"ja": "門が…門が壊されました！",
+			"es": "¡La puerta… ha destrozado la puerta!",
+			"romaji": "mon ga... mon ga kowasaremashita!",
+			"voice": "res://assets/audio/story/dialogo/sasha_c1.wav"
+		},
+		"eren_c1": {
+			"who": "eren_jaeger",
+			"ja": "あいつだ…！ 俺たちの故郷を奪ったやつだ！ 今度は逃がさねえ！",
+			"es": "¡Es él… el que nos quitó nuestro hogar! ¡Esta vez no se me escapa!",
+			"romaji": "aitsu da...! oretachi no kokyou wo ubatta yatsu da! kondo wa nigasanee!",
+			"voice": "res://assets/audio/story/dialogo/eren_c1.wav"
+		},
+		"eren_c2": {
+			"who": "eren_jaeger",
+			"ja": "第34班、前進！ 巨人を一匹も通すな！",
+			"es": "¡Escuadrón 34, adelante! ¡Que no pase ni un titán!",
+			"romaji": "dai sanjuuyon han, zenshin! kyojin wo ippiki mo toosu na!",
+			"voice": "res://assets/audio/story/dialogo/eren_c2.wav"
+		},
+		"thomas_c2": {
+			"who": "thomas",
+			"ja": "エレン、奇行種だ！ うわあああっ！",
+			"es": "¡Eren, un anormal! ¡Aaaah!",
+			"romaji": "eren, kikoushu da! uwaaa!",
+			"voice": "res://assets/audio/story/dialogo/thomas_c2.wav"
+		},
+		"eren_c2b": {
+			"who": "eren_jaeger",
+			"ja": "トーマス！！ …駆逐してやる！ 一匹残らず！",
+			"es": "¡¡Thomas!! …¡Os voy a exterminar! ¡A todos!",
+			"romaji": "toomasu! ...kuchiku shite yaru! ippiki nokorazu!",
+			"voice": "res://assets/audio/story/dialogo/eren_c2b.wav"
+		},
+		"armin_c2": {
+			"who": "armin",
+			"ja": "エレン！ エレーン！！",
+			"es": "¡Eren! ¡¡EREEEN!!",
+			"romaji": "eren! ereeen!",
+			"voice": "res://assets/audio/story/dialogo/armin_c2.wav"
+		},
+		"jean_c3": {
+			"who": "jean",
+			"ja": "おい…あの巨人、巨人を殺してるぞ！",
+			"es": "Eh… ¡ese titán está matando a los otros titanes!",
+			"romaji": "oi... ano kyojin, kyojin wo koroshiteru zo!",
+			"voice": "res://assets/audio/story/dialogo/jean_c3.wav"
+		},
+		"armin_c3": {
+			"who": "armin",
+			"ja": "あの巨人を利用すれば、補給所に入れるかもしれない！",
+			"es": "¡Si lo aprovechamos, podremos llegar al gas del cuartel!",
+			"romaji": "ano kyojin wo riyou sureba, hokyuujo ni haireru kamoshirenai!",
+			"voice": "res://assets/audio/story/dialogo/armin_c3.wav"
+		},
+		"marco_c3": {
+			"who": "connie",
+			"ja": "みんな、今だ！ 補給所へ！",
+			"es": "¡Todos, ahora! ¡Al cuartel!",
+			"romaji": "minna, ima da! hokyuujo e!",
+			"voice": "res://assets/audio/story/dialogo/marco_c3.wav"
+		},
+		"reiner_c3": {
+			"who": "reiner",
+			"ja": "あの巨人…一体何者なんだ。",
+			"es": "Ese titán… ¿qué demonios es?",
+			"romaji": "ano kyojin... ittai nanimono nanda.",
+			"voice": "res://assets/audio/story/dialogo/reiner_c3.wav"
+		},
+		"annie_c3": {
+			"who": "annie",
+			"ja": "……。",
+			"es": "…"
+		},
+		"pixis_c4": {
+			"who": "pixis",
+			"ja": "兵士諸君！ この作戦で、我々は初めて巨人から領土を奪い返す！",
+			"es": "¡Soldados! ¡Con esta operación, por primera vez le arrebataremos terreno a los titanes!",
+			"romaji": "heishi shokun! kono sakusen de, wareware wa hajimete kyojin kara ryoudo wo ubaikaesu!",
+			"voice": "res://assets/audio/story/dialogo/pixis_c4.wav"
+		},
+		"rico_c4": {
+			"who": "rico",
+			"ja": "あいつが暴走したら、その時は私たちが始末する。",
+			"es": "Si ese chico pierde el control, lo mataremos nosotros.",
+			"romaji": "aitsu ga bousou shitara, sono toki wa watashitachi ga shimatsu suru.",
+			"voice": "res://assets/audio/story/dialogo/rico_c4.wav"
+		},
+		"ian_c4": {
+			"who": "ian",
+			"ja": "班員はエレンを守れ！ 命に代えてもだ！",
+			"es": "¡Escuadrón, proteged a Eren! ¡Aunque nos cueste la vida!",
+			"romaji": "han in wa eren wo mamore! inochi ni kaete mo da!",
+			"voice": "res://assets/audio/story/dialogo/ian_c4.wav"
+		},
+		"mitabi_c4": {
+			"who": "mitabi",
+			"ja": "巨人を壁際へ引きつけろ！ 岩に近づけるな！",
+			"es": "¡Atraed a los titanes hacia la muralla! ¡Que no se acerquen a la roca!",
+			"romaji": "kyojin wo kabegiwa e hikitsukero! iwa ni chikazukeru na!",
+			"voice": "res://assets/audio/story/dialogo/mitabi_c4.wav"
+		},
+		"eren_c4": {
+			"who": "eren_titan",
+			"ja": "この岩で…門を塞ぐ！",
+			"es": "Con esta roca… ¡sellaré la puerta!",
+			"romaji": "kono iwa de... mon wo fusagu!",
+			"voice": "res://assets/audio/story/dialogo/eren_c4.wav"
+		},
+		"rico_c4b": {
+			"who": "rico",
+			"ja": "作戦成功だ…！ 黄色の煙弾を上げろ！",
+			"es": "¡La operación ha tenido éxito…! ¡Bengala amarilla!",
+			"romaji": "sakusen seikou da...! kiiro no endan wo agero!",
+			"voice": "res://assets/audio/story/dialogo/rico_c4b.wav"
+		},
+		"levi_c5": {
+			"who": "levi",
+			"ja": "チッ…ひでえ有様だ。おい、ガキ。そこを動くな。",
+			"es": "Tch. Menudo desastre. Mocoso, no te muevas de ahí.",
+			"romaji": "chi... hidee arisama da. oi, gaki. soko wo ugoku na.",
+			"voice": "res://assets/audio/story/dialogo/levi_c5.wav"
+		},
+		"levi_end": {
+			"who": "levi",
+			"ja": "調査兵団、生存者を捜せ。それと、そのガキを運べ。",
+			"es": "Cuerpo de Exploración, buscad supervivientes. Y que alguien se lleve a este chico.",
+			"romaji": "chousa heidan, seizonsha wo sagase. sore to, sono gaki wo hakobe.",
+			"voice": "res://assets/audio/story/dialogo/levi_end.wav"
+		},
+		"connie_help": {
+			"who": "connie",
+			"ja": "エレン！ 助けてくれ、囲まれちまった！",
+			"es": "¡Eren! ¡Ayúdame, me tienen rodeado!"
+		},
+		"connie_thanks": {
+			"who": "connie",
+			"ja": "助かった…借りができたな！ 本部に行くぜ！",
+			"es": "Me has salvado… ¡te debo una! ¡Me voy al cuartel!"
+		},
+		"jean_help": {
+			"who": "jean",
+			"ja": "くそっ、ガスがねえ…！ 誰か！",
+			"es": "¡Mierda, no me queda gas…! ¡Que alguien me ayude!"
+		},
+		"jean_thanks": {
+			"who": "jean",
+			"ja": "…あの巨人に助けられたのか？",
+			"es": "…¿Me ha salvado ese titán?"
+		},
+		"armin_gas": {
+			"who": "armin",
+			"ja": "エレン、ガスが足りない！ 屋根の上の補給用ボンベを集めよう！",
+			"es": "¡Eren, nos falta gas! ¡Recojamos las bombonas de los tejados!"
+		},
+		"mikasa_p": {
+			"who": "mikasa",
+			"ja": "エレン、あなたが調査兵団に行くなら、私も行く。",
+			"es": "Eren, si tú vas a la Exploración, yo también.",
+			"romaji": "eren, anata ga chousa heidan ni iku nara, watashi mo iku.",
+			"voice": "res://assets/audio/story/dialogo/mikasa_p.wav"
+		},
+		"mikasa_c3": {
+			"who": "mikasa",
+			"ja": "私は…強い。だから、戦う！",
+			"es": "Soy fuerte… por eso, lucharé.",
+			"romaji": "watashi wa... tsuyoi. dakara, tatakau!",
+			"voice": "res://assets/audio/story/dialogo/mikasa_c3.wav"
+		},
+		"mikasa_c4": {
+			"who": "mikasa",
+			"ja": "エレンは私が守る。",
+			"es": "Yo protegeré a Eren.",
+			"romaji": "eren wa watashi ga mamoru.",
+			"voice": "res://assets/audio/story/dialogo/mikasa_c4.wav"
+		},
+		"thomas_c2b": {
+			"who": "thomas",
+			"ja": "離せ！ エレン！！ 助けてくれ！！",
+			"es": "¡Suéltame! ¡¡Eren!! ¡¡Ayuda!!",
+			"romaji": "hanase! eren!! tasukete kure!!",
+			"voice": "res://assets/audio/story/dialogo/thomas_c2b.wav"
+		},
+		"marco_m1": {
+			"who": "marco",
+			"ja": "ライナー、ベルトルト…今の話は何だ？ 鎧の巨人…？",
+			"es": "Reiner, Bertholdt… ¿de qué estabais hablando? ¿El Titán Acorazado…?",
+			"romaji": "rainaa, berutoruto... ima no hanashi wa nan da? yoroi no kyojin...?",
+			"voice": "res://assets/audio/story/dialogo/marco_m1.wav"
+		},
+		"reiner_m1": {
+			"who": "reiner",
+			"ja": "すまない、マルコ。話されるわけにはいかない。",
+			"es": "Lo siento, Marco. No podemos dejar que lo cuentes.",
+			"romaji": "sumanai, maruko. hanasareru wake ni wa ikanai.",
+			"voice": "res://assets/audio/story/dialogo/reiner_m1.wav"
+		},
+		"annie_m1": {
+			"who": "annie",
+			"ja": "…立体機動装置を外す。早く。",
+			"es": "…Su equipo de maniobras. Rápido.",
+			"romaji": "...rittai kidou souchi wo hazusu. hayaku.",
+			"voice": "res://assets/audio/story/dialogo/annie_m1.wav"
+		},
+		"marco_m2": {
+			"who": "marco",
+			"ja": "アニ！ なんで…！ 待ってくれ！ まだ話し合ってないだろ！",
+			"es": "¡Annie! ¿Por qué…? ¡Esperad! ¡Todavía podemos hablarlo!",
+			"romaji": "ani! nande...! matte kure! mada hanashiatte nai daro!",
+			"voice": "res://assets/audio/story/dialogo/marco_m2.wav"
+		},
+		"bertholdt_m1": {
+			"who": "bertholdt",
+			"ja": "ライナー…来るぞ。",
+			"es": "Reiner… ya viene.",
+			"romaji": "rainaa... kuru zo.",
+			"voice": "res://assets/audio/story/dialogo/bertholdt_m1.wav"
+		},
+		"armin_c2a": {
+			"who": "armin",
+			"ja": "は、放せ…！ いやだ…！ エレン…！",
+			"es": "¡Suéltame…! ¡No…! ¡Eren…!",
+			"romaji": "ha, hanase...! iya da...! eren...!",
+			"voice": "res://assets/audio/story/dialogo/armin_c2a.wav"
+		},
+		"eren_armin": {
+			"who": "eren_jaeger",
+			"ja": "アルミン！ こんな所で死なせてたまるか！",
+			"es": "¡No voy a dejar que mueras aquí, Armin!",
+			"romaji": "arumin! konna tokoro de shinasete tamaru ka!",
+			"voice": "res://assets/audio/story/dialogo/eren_armin.wav"
+		},
+		"eren_rock": {
+			"who": "eren_titan",
+			"ja": "うおおおおおおっ！！",
+			"es": "¡¡GRAAAAAAH!!",
+			"romaji": "uooooooo!!",
+			"voice": "res://assets/audio/story/dialogo/eren_rock.wav"
+		}
+	}
+}

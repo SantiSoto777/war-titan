@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dwowdcfskximi"
+path="res://.godot/imported/IAN DIETRECH_texture_metallic-texture_roughness.png-3f58ac5062498cd8a754c20491db3be2.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "44eb050ea46b6a4a42a0cbd3ae342f3b"
+}
+
+[deps]
+
+source_file="res://assets/characters/Ian Dietrech/IAN DIETRECH_texture_metallic-texture_roughness.png"
+dest_files=["res://.godot/imported/IAN DIETRECH_texture_metallic-texture_roughness.png-3f58ac5062498cd8a754c20491db3be2.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

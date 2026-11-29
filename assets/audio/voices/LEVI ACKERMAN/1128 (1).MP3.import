@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c88k7mf45qn6c"
+path="res://.godot/imported/1128 (1).MP3-0f14e29285e02e55ec73ce0ddc1be5bd.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/voices/LEVI ACKERMAN/1128 (1).MP3"
+dest_files=["res://.godot/imported/1128 (1).MP3-0f14e29285e02e55ec73ce0ddc1be5bd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

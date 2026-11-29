@@ -1,0 +1,1617 @@
+{
+	"levi": {
+		"name": "LEVI",
+		"portrait": "res://assets/ui/retratos/LEVI CHARACTER.jpg",
+		"portrait_region": [
+			190,
+			70,
+			640,
+			640
+		],
+		"voice": {
+			"f0": 108,
+			"formant_scale": 1.0,
+			"pitch": 1.0,
+			"tts_rate": 0.95,
+			"tts_pitch": 0.9
+		},
+		"voice_clips_note": "Frases reales cortadas de assets/dialoges japanse/levi voice.mp3 con tools/split_voice_clips.py. Con prefer_clips=true la burbuja muestra el consejo en español y suena una de estas frases al azar (se oculta el texto japonés porque no coincide con el audio).",
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08"
+		],
+		"events": {
+			"intro": [
+				"intro"
+			],
+			"tip": [
+				"tip_nape",
+				"tip_trees",
+				"tip_assist",
+				"tip_burst",
+				"tip_boss"
+			],
+			"hook": [
+				"hook"
+			],
+			"gas_low": [
+				"gas_low"
+			],
+			"hurt": [
+				"hurt"
+			],
+			"kill": [
+				"kill_1",
+				"kill_2"
+			],
+			"death": [
+				"death"
+			]
+		},
+		"lines": {
+			"intro": {
+				"ja": "準備はいいか。うなじを狙え。",
+				"romaji": "junbi wa ii ka. unaji wo nerae.",
+				"es": "¿Listo? Apunta a la nuca."
+			},
+			"tip_nape": {
+				"ja": "正面からは無理だ。背後に回れ。",
+				"romaji": "shoumen kara wa muri da. haigo ni maware.",
+				"es": "De frente no hay manera. Rodéalo por detrás."
+			},
+			"tip_trees": {
+				"ja": "木を使え。上から仕掛けろ。",
+				"romaji": "ki wo tsukae. ue kara shikakero.",
+				"es": "Usa los árboles con Q/E y ataca desde arriba."
+			},
+			"tip_assist": {
+				"ja": "焦るな。狙いを定めろ。",
+				"romaji": "aseru na. nerai wo sadamero.",
+				"es": "No te precipites. Con F tienes la asistencia de nuca."
+			},
+			"tip_burst": {
+				"ja": "一気に詰めろ。",
+				"romaji": "ikki ni tsumero.",
+				"es": "Acorta distancia de golpe: C hace un impulso vertical."
+			},
+			"tip_boss": {
+				"ja": "でかいのは最後だ。",
+				"romaji": "dekai no wa saigo da.",
+				"es": "El grande se mueve cuando cae otro titán. Prepárate."
+			},
+			"hook": {
+				"ja": "アンカーは確実に刺せ。",
+				"romaji": "ankaa wa kakujitsu ni sase.",
+				"es": "Clava bien los ganchos: mira el marcador antes de disparar."
+			},
+			"gas_low": {
+				"ja": "ガスを無駄にするな。",
+				"romaji": "gasu wo muda ni suru na.",
+				"es": "No desperdicies el gas. Recarga con R."
+			},
+			"hurt": {
+				"ja": "下がれ。死に急ぐな。",
+				"romaji": "sagare. shini isogu na.",
+				"es": "Retrocede. No tengas prisa por morir."
+			},
+			"kill_1": {
+				"ja": "悪くない。次だ。",
+				"romaji": "waruku nai. tsugi da.",
+				"es": "Nada mal. El siguiente."
+			},
+			"kill_2": {
+				"ja": "その調子だ。油断するな。",
+				"romaji": "sono choushi da. yudan suru na.",
+				"es": "Así se hace. No bajes la guardia."
+			},
+			"death": {
+				"ja": "立て。まだ終わってない。",
+				"romaji": "tate. mada owatte nai.",
+				"es": "Levántate. Esto no ha terminado."
+			}
+		}
+	},
+	"beast_titan": {
+		"name": "TITÁN BESTIA",
+		"portrait": "res://assets/ui/retratos/TITAN BOSS DIALOGUES.jpg",
+		"portrait_region": [
+			192,
+			150,
+			640,
+			640
+		],
+		"portrait_alternatives": [
+			"res://assets/ui/retratos/BEAST TITAN.png",
+			"res://assets/ui/retratos/BEAST TITAN.jpg"
+		],
+		"portrait_live": true,
+		"voice_clips_note": "Frases reales cortadas de assets/dialoges japanse/titan boss voice.mp3. Las dice el boss (TITAN3) a través de la burbuja del jugador; el retrato es una cámara en directo apuntando a su cara.",
+		"prefer_clips": true,
+		"voice_clips": [
+			"beast_01",
+			"beast_02",
+			"beast_03",
+			"beast_04",
+			"beast_05",
+			"beast_06",
+			"beast_07",
+			"beast_08",
+			"beast_09",
+			"beast_10",
+			"beast_11",
+			"beast_12",
+			"beast_13",
+			"beast_14",
+			"beast_15"
+		],
+		"voice": {
+			"pitch": 1.0
+		},
+		"events": {
+			"wake": [
+				"wake"
+			],
+			"attack": [
+				"attack_1",
+				"attack_2",
+				"attack_3",
+				"attack_4"
+			],
+			"hurt": [
+				"hurt"
+			],
+			"eren": [
+				"eren"
+			]
+		},
+		"lines": {
+			"wake": {
+				"ja": "",
+				"es": "Vaya… habéis acabado con uno de los míos. Ahora me toca a mí."
+			},
+			"attack_1": {
+				"ja": "",
+				"es": "Quédate quieto, pequeño soldado. No tardaré nada."
+			},
+			"attack_2": {
+				"ja": "",
+				"es": "¿Corres? Qué tierno. Eso lo hace más divertido."
+			},
+			"attack_3": {
+				"ja": "",
+				"es": "Lo siento, pero esto va a doler un poco."
+			},
+			"attack_4": {
+				"ja": "",
+				"es": "¿Sabes lanzar? Yo sí. Y nunca fallo."
+			},
+			"hurt": {
+				"ja": "",
+				"es": "Hmm… no está mal para un humano."
+			},
+			"eren": {
+				"ja": "",
+				"es": "Hermanito… ¿de verdad quieres pelear conmigo?"
+			}
+		}
+	},
+	"eren_titan": {
+		"name": "EREN (TITÁN)",
+		"portrait": "res://assets/ui/retratos/EREN CHARACTER.jpg",
+		"portrait_region": [
+			190,
+			90,
+			640,
+			640
+		],
+		"voice": {
+			"f0": 72,
+			"formant_scale": 0.72,
+			"pitch": 1.0,
+			"titan": true,
+			"tts_rate": 0.85,
+			"tts_pitch": 0.6
+		},
+		"events": {
+			"tatakae": [
+				"tatakae_1",
+				"tatakae_2"
+			]
+		},
+		"lines": {
+			"tatakae_1": {
+				"ja": "戦え…戦え！",
+				"romaji": "tatakae... tatakae!",
+				"es": "¡Lucha… lucha!"
+			},
+			"tatakae_2": {
+				"ja": "戦え！戦え！",
+				"romaji": "tatakae! tatakae!",
+				"es": "¡Lucha! ¡Lucha!"
+			}
+		}
+	},
+	"mikasa": {
+		"name": "MIKASA ACKERMAN",
+		"portrait": "res://assets/ui/retratos/MIKASA CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/mikasa.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09",
+			"voz_10",
+			"voz_11",
+			"voz_12"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1",
+				"kill_2"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1",
+				"tip_2"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "戦え…戦うのよ！",
+				"es": "¡Lucha…! ¡Tienes que luchar!",
+				"romaji": "tatakae... tatakau no yo!"
+			},
+			"hook_1": {
+				"ja": "行く。",
+				"es": "Voy.",
+				"romaji": "iku."
+			},
+			"kill_1": {
+				"ja": "一体。次。",
+				"es": "Uno. El siguiente.",
+				"romaji": "ittai. tsugi."
+			},
+			"kill_2": {
+				"ja": "削ぐ。",
+				"es": "Lo corto.",
+				"romaji": "sogu."
+			},
+			"hurt_1": {
+				"ja": "…まだ戦える。",
+				"es": "…Aún puedo luchar.",
+				"romaji": "mada tatakaeru."
+			},
+			"gas_low_1": {
+				"ja": "ガスが少ない…節約しないと。",
+				"es": "Me queda poco gas… tengo que ahorrarlo.",
+				"romaji": "gasu ga sukunai... setsuyaku shinai to."
+			},
+			"death_1": {
+				"ja": "エレン…マフラー巻いてくれて、ありがとう。",
+				"es": "Eren… gracias por ponerme la bufanda.",
+				"romaji": "eren... mafuraa maite kurete, arigatou."
+			},
+			"tip_1": {
+				"ja": "この世界は残酷だ…そして、とても美しい。",
+				"es": "Este mundo es cruel… y también muy hermoso.",
+				"romaji": "kono sekai wa zankoku da... soshite, totemo utsukushii."
+			},
+			"tip_2": {
+				"ja": "勝てば生きる。戦わなければ勝てない。",
+				"es": "Si ganas, vives. Si no luchas, no puedes ganar.",
+				"romaji": "kateba ikiru. tatakawanakereba katenai."
+			},
+			"ability_1": {
+				"ja": "私は強い…あなた達より強い。すごく強い！",
+				"es": "Soy fuerte… más que todos vosotros. ¡Muchísimo más!",
+				"romaji": "watashi wa tsuyoi... anatatachi yori tsuyoi. sugoku tsuyoi!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"eren_jaeger": {
+		"name": "EREN JAEGER",
+		"portrait": "res://assets/ui/retratos/EREN CHILD CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/eren_jaeger.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09",
+			"voz_10",
+			"voz_11"
+		],
+		"events": {
+			"intro": [
+				"intro_1",
+				"intro_2"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1",
+				"kill_2"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1",
+				"tip_2"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "駆逐してやる…この世から一匹残らず！",
+				"es": "Los voy a exterminar… ¡a todos y cada uno!",
+				"romaji": "kuchiku shite yaru... kono yo kara ippiki nokorazu!"
+			},
+			"intro_2": {
+				"ja": "俺は調査兵団に入って、壁の外に行くんだ！",
+				"es": "¡Entraré en la Exploración y saldré fuera de las murallas!",
+				"romaji": "ore wa chousa heidan ni haitte, kabe no soto ni ikunda!"
+			},
+			"hook_1": {
+				"ja": "行くぞ！",
+				"es": "¡Vamos!",
+				"romaji": "iku zo!"
+			},
+			"kill_1": {
+				"ja": "一匹やった！ 次だ！",
+				"es": "¡Uno menos! ¡El siguiente!",
+				"romaji": "ippiki yatta! tsugi da!"
+			},
+			"kill_2": {
+				"ja": "まだだ…まだ足りねえ！",
+				"es": "Aún no… ¡no es suficiente!",
+				"romaji": "mada da... mada tarinee!"
+			},
+			"hurt_1": {
+				"ja": "くそっ…こんなところで死ねるか！",
+				"es": "Maldita sea… ¡no puedo morir aquí!",
+				"romaji": "kuso... konna tokoro de shineru ka!"
+			},
+			"gas_low_1": {
+				"ja": "ガスが…補給しねえと！",
+				"es": "El gas… ¡tengo que recargar!",
+				"romaji": "gasu ga... hokyuu shinee to!"
+			},
+			"death_1": {
+				"ja": "母さん…",
+				"es": "Mamá…",
+				"romaji": "kaasan..."
+			},
+			"tip_1": {
+				"ja": "戦わなければ勝てない！",
+				"es": "¡Si no luchas, no puedes ganar!",
+				"romaji": "tatakawanakereba katenai!"
+			},
+			"tip_2": {
+				"ja": "うなじを削げ！ 一撃で仕留めろ！",
+				"es": "¡Corta la nuca! ¡Acaba de un solo golpe!",
+				"romaji": "unaji wo soge! ichigeki de shitomero!"
+			},
+			"ability_1": {
+				"ja": "うおおおおっ！",
+				"es": "¡¡Aaaaah!!",
+				"romaji": "uoooo!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"armin": {
+		"name": "ARMIN ARLERT",
+		"portrait": "res://assets/ui/retratos/ARMIN CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/armin.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09",
+			"voz_10",
+			"voz_11",
+			"voz_12"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1",
+				"tip_2"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "落ち着け…考えるんだ。必ず道はある。",
+				"es": "Calma… piensa. Siempre hay una salida.",
+				"romaji": "ochitsuke... kangaerunda. kanarazu michi wa aru."
+			},
+			"hook_1": {
+				"ja": "アンカー、刺さった！",
+				"es": "¡Anclaje fijado!",
+				"romaji": "ankaa, sasatta!"
+			},
+			"kill_1": {
+				"ja": "やった…僕にもできた！",
+				"es": "¡Lo hice… yo también puedo!",
+				"romaji": "yatta... boku ni mo dekita!"
+			},
+			"hurt_1": {
+				"ja": "ごめん…足手まといで…",
+				"es": "Perdón… solo soy un estorbo…",
+				"romaji": "gomen... ashidematoi de..."
+			},
+			"gas_low_1": {
+				"ja": "ガスの残りが少ない…計算しないと。",
+				"es": "Me queda poco gas… tengo que calcularlo.",
+				"romaji": "gasu no nokori ga sukunai... keisan shinai to."
+			},
+			"death_1": {
+				"ja": "エレン…",
+				"es": "Eren…",
+				"romaji": "eren..."
+			},
+			"tip_1": {
+				"ja": "何かを変えられるのは、何かを捨てることができる人だ。",
+				"es": "Quien puede cambiar algo es quien es capaz de sacrificar algo.",
+				"romaji": "nanika wo kaerareru no wa, nanika wo suteru koto ga dekiru hito da."
+			},
+			"tip_2": {
+				"ja": "巨人は人間を食べることしか考えていない。そこを突くんだ。",
+				"es": "Los titanes solo piensan en comer. Aprovéchalo.",
+				"romaji": "kyojin wa ningen wo taberu koto shika kangaete inai. soko wo tsukunda."
+			},
+			"ability_1": {
+				"ja": "作戦がある！",
+				"es": "¡Tengo un plan!",
+				"romaji": "sakusen ga aru!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"jean": {
+		"name": "JEAN KIRSTEIN",
+		"portrait": "res://assets/ui/retratos/JEAN CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/jean.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09",
+			"voz_10",
+			"voz_11",
+			"voz_12"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "俺は…ここで死ぬわけにはいかねえ。",
+				"es": "Yo… no puedo morir aquí.",
+				"romaji": "ore wa... koko de shinu wake ni wa ikanee."
+			},
+			"hook_1": {
+				"ja": "立体機動、問題なし！",
+				"es": "¡Equipo de maniobras, todo en orden!",
+				"romaji": "rittai kidou, mondai nashi!"
+			},
+			"kill_1": {
+				"ja": "見たか！ これが俺の実力だ！",
+				"es": "¡¿Lo has visto?! ¡Esto es lo que valgo!",
+				"romaji": "mita ka! kore ga ore no jitsuryoku da!"
+			},
+			"hurt_1": {
+				"ja": "ちくしょう…！",
+				"es": "¡Mierda…!",
+				"romaji": "chikushou...!"
+			},
+			"gas_low_1": {
+				"ja": "ガスがやべえ…本部に戻らねえと！",
+				"es": "El gas está fatal… ¡hay que volver al cuartel!",
+				"romaji": "gasu ga yabee... honbu ni modoranee to!"
+			},
+			"death_1": {
+				"ja": "マルコ…俺も…",
+				"es": "Marco… yo también…",
+				"romaji": "maruko... ore mo..."
+			},
+			"tip_1": {
+				"ja": "仲間の動きをよく見ろ。一人で突っ込むな。",
+				"es": "Fíjate en tus compañeros. No te lances solo.",
+				"romaji": "nakama no ugoki wo yoku miro. hitori de tsukkomu na."
+			},
+			"ability_1": {
+				"ja": "全員、俺に続け！",
+				"es": "¡Todos, seguidme!",
+				"romaji": "zenin, ore ni tsuzuke!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"connie": {
+		"name": "CONNIE SPRINGER",
+		"portrait": "res://assets/ui/retratos/CONNIE CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/connie.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "俺は天才だからな！ 任せとけ！",
+				"es": "¡Soy un genio! ¡Déjamelo a mí!",
+				"romaji": "ore wa tensai dakara na! makasetoke!"
+			},
+			"hook_1": {
+				"ja": "よっしゃ、飛ぶぜ！",
+				"es": "¡Allá voy, a volar!",
+				"romaji": "yossha, tobu ze!"
+			},
+			"kill_1": {
+				"ja": "やったぞ！ 見てたか、サシャ！",
+				"es": "¡Lo hice! ¿Lo has visto, Sasha?",
+				"romaji": "yatta zo! miteta ka, sasha!"
+			},
+			"hurt_1": {
+				"ja": "痛ってえ！",
+				"es": "¡Ay, cómo duele!",
+				"romaji": "ittee!"
+			},
+			"gas_low_1": {
+				"ja": "やべっ、ガスがねえ！",
+				"es": "¡Ostras, me quedo sin gas!",
+				"romaji": "yabe, gasu ga nee!"
+			},
+			"death_1": {
+				"ja": "母ちゃん…",
+				"es": "Mamá…",
+				"romaji": "kaachan..."
+			},
+			"tip_1": {
+				"ja": "速さなら負けねえ！ 動き回れ！",
+				"es": "¡En velocidad no me gana nadie! ¡No dejes de moverte!",
+				"romaji": "hayasa nara makenee! ugoki maware!"
+			},
+			"ability_1": {
+				"ja": "全力で行くぜ！",
+				"es": "¡A toda velocidad!",
+				"romaji": "zenryoku de iku ze!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"sasha": {
+		"name": "SASHA BLOUSE",
+		"portrait": "res://assets/ui/retratos/SASHA CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/sasha.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "お腹すきました…でも、やります！",
+				"es": "Tengo hambre… ¡pero lo haré!",
+				"romaji": "onaka sukimashita... demo, yarimasu!"
+			},
+			"hook_1": {
+				"ja": "狩りの時間です！",
+				"es": "¡Hora de cazar!",
+				"romaji": "kari no jikan desu!"
+			},
+			"kill_1": {
+				"ja": "仕留めました！",
+				"es": "¡Lo he cazado!",
+				"romaji": "shitomemashita!"
+			},
+			"hurt_1": {
+				"ja": "痛いです…！",
+				"es": "¡Me duele…!",
+				"romaji": "itai desu...!"
+			},
+			"gas_low_1": {
+				"ja": "ガスが…もうありません！",
+				"es": "El gas… ¡ya no queda!",
+				"romaji": "gasu ga... mou arimasen!"
+			},
+			"death_1": {
+				"ja": "肉…",
+				"es": "Carne…",
+				"romaji": "niku..."
+			},
+			"tip_1": {
+				"ja": "獲物の動きをよく見て。隙は必ずあります。",
+				"es": "Observa a la presa. Siempre deja un hueco.",
+				"romaji": "emono no ugoki wo yoku mite. suki wa kanarazu arimasu."
+			},
+			"ability_1": {
+				"ja": "森の狩人をなめないでください！",
+				"es": "¡No subestimes a una cazadora del bosque!",
+				"romaji": "mori no kariudo wo namenaide kudasai!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"marco": {
+		"name": "MARCO BOTT",
+		"portrait": "res://assets/ui/retratos/MARCO CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/marco.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "みんな、落ち着いて。一緒に生き残ろう。",
+				"es": "Tranquilos todos. Saldremos de esta juntos.",
+				"romaji": "minna, ochitsuite. issho ni ikinokorou."
+			},
+			"hook_1": {
+				"ja": "援護する！",
+				"es": "¡Te cubro!",
+				"romaji": "engo suru!"
+			},
+			"kill_1": {
+				"ja": "よし、一体倒した！",
+				"es": "¡Bien, uno abatido!",
+				"romaji": "yoshi, ittai taoshita!"
+			},
+			"hurt_1": {
+				"ja": "大丈夫…まだ戦える。",
+				"es": "Estoy bien… aún puedo luchar.",
+				"romaji": "daijoubu... mada tatakaeru."
+			},
+			"gas_low_1": {
+				"ja": "ガスを節約しよう。",
+				"es": "Hay que ahorrar gas.",
+				"romaji": "gasu wo setsuyaku shiyou."
+			},
+			"death_1": {
+				"ja": "まだ…話したいことが…",
+				"es": "Aún… tenía cosas que decir…",
+				"romaji": "mada... hanashitai koto ga..."
+			},
+			"tip_1": {
+				"ja": "ジャンは指揮に向いてる。君も仲間を信じて。",
+				"es": "Jean sirve para mandar. Tú confía en tus compañeros.",
+				"romaji": "jan wa shiki ni muiteru. kimi mo nakama wo shinjite."
+			},
+			"ability_1": {
+				"ja": "みんな、少し休んで！",
+				"es": "¡Todos, recuperad el aliento!",
+				"romaji": "minna, sukoshi yasunde!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"reiner": {
+		"name": "REINER BRAUN",
+		"portrait": "res://assets/ui/retratos/REINER CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/reiner.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "俺が前に出る。お前らは後ろを頼む。",
+				"es": "Yo voy delante. Vosotros cubrid la retaguardia.",
+				"romaji": "ore ga mae ni deru. omaera wa ushiro wo tanomu."
+			},
+			"hook_1": {
+				"ja": "行くぞ。",
+				"es": "Vamos.",
+				"romaji": "iku zo."
+			},
+			"kill_1": {
+				"ja": "一体仕留めた。",
+				"es": "Uno menos.",
+				"romaji": "ittai shitometa."
+			},
+			"hurt_1": {
+				"ja": "この程度…なんともない。",
+				"es": "Esto… no es nada.",
+				"romaji": "kono teido... nan to mo nai."
+			},
+			"gas_low_1": {
+				"ja": "ガスが切れそうだ。",
+				"es": "Me estoy quedando sin gas.",
+				"romaji": "gasu ga kiresou da."
+			},
+			"death_1": {
+				"ja": "俺は…戦士…",
+				"es": "Yo soy… un guerrero…",
+				"romaji": "ore wa... senshi..."
+			},
+			"tip_1": {
+				"ja": "兵士なら、最後まで戦い抜け。",
+				"es": "Si eres soldado, lucha hasta el final.",
+				"romaji": "heishi nara, saigo made tatakai nuke."
+			},
+			"ability_1": {
+				"ja": "俺の体は簡単には壊れない！",
+				"es": "¡Mi cuerpo no se rompe tan fácilmente!",
+				"romaji": "ore no karada wa kantan ni wa kowarenai!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"bertholdt": {
+		"name": "BERTHOLDT HOOVER",
+		"portrait": "res://assets/ui/retratos/BERTHOLD CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/bertholdt.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "…僕も、行くよ。",
+				"es": "…Yo también voy.",
+				"romaji": "boku mo, iku yo."
+			},
+			"hook_1": {
+				"ja": "うん。",
+				"es": "Sí.",
+				"romaji": "un."
+			},
+			"kill_1": {
+				"ja": "…やった。",
+				"es": "…Lo conseguí.",
+				"romaji": "yatta."
+			},
+			"hurt_1": {
+				"ja": "うっ…！",
+				"es": "¡Ugh…!",
+				"romaji": "u...!"
+			},
+			"gas_low_1": {
+				"ja": "ガスが…少ない。",
+				"es": "El gas… se acaba.",
+				"romaji": "gasu ga... sukunai."
+			},
+			"death_1": {
+				"ja": "ライナー…",
+				"es": "Reiner…",
+				"romaji": "rainaa..."
+			},
+			"tip_1": {
+				"ja": "高い所から狙えば、うなじは見える。",
+				"es": "Desde arriba se ve bien la nuca.",
+				"romaji": "takai tokoro kara neraeba, unaji wa mieru."
+			},
+			"ability_1": {
+				"ja": "…熱い。",
+				"es": "…Qué calor.",
+				"romaji": "atsui."
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"annie": {
+		"name": "ANNIE LEONHART",
+		"portrait": "res://assets/ui/retratos/ANNIE CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/annie.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09",
+			"voz_10",
+			"voz_11",
+			"voz_12"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "…別に。やるだけだよ。",
+				"es": "…Me da igual. Solo hay que hacerlo.",
+				"romaji": "betsu ni. yaru dake da yo."
+			},
+			"hook_1": {
+				"ja": "…ふん。",
+				"es": "…Hmph.",
+				"romaji": "fun."
+			},
+			"kill_1": {
+				"ja": "…終わり。",
+				"es": "…Se acabó.",
+				"romaji": "owari."
+			},
+			"hurt_1": {
+				"ja": "…っ。",
+				"es": "…Tch.",
+				"romaji": "tsu..."
+			},
+			"gas_low_1": {
+				"ja": "ガスが切れる…面倒だね。",
+				"es": "Se me acaba el gas… qué fastidio.",
+				"romaji": "gasu ga kireru... mendou da ne."
+			},
+			"death_1": {
+				"ja": "…お父さん。",
+				"es": "…Papá.",
+				"romaji": "otousan."
+			},
+			"tip_1": {
+				"ja": "足を狙えば、でかいのも倒れる。",
+				"es": "Si apuntas a las piernas, hasta los grandes caen.",
+				"romaji": "ashi wo neraeba, dekai no mo taoreru."
+			},
+			"ability_1": {
+				"ja": "…そこ。",
+				"es": "…Ahí.",
+				"romaji": "soko."
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"thomas": {
+		"name": "THOMAS WAGNER",
+		"portrait": "res://assets/ui/retratos/THOMAS CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/thomas.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "エレン、俺も一緒に戦うぞ！",
+				"es": "¡Eren, yo también lucharé contigo!",
+				"romaji": "eren, ore mo issho ni tatakau zo!"
+			},
+			"hook_1": {
+				"ja": "行くぞ！",
+				"es": "¡Vamos!",
+				"romaji": "iku zo!"
+			},
+			"kill_1": {
+				"ja": "やった、やったぞ！",
+				"es": "¡Lo hice, lo hice!",
+				"romaji": "yatta, yatta zo!"
+			},
+			"hurt_1": {
+				"ja": "う、うわあっ！",
+				"es": "¡Aaah!",
+				"romaji": "u, uwaa!"
+			},
+			"gas_low_1": {
+				"ja": "ガスが少ない…！",
+				"es": "¡Me queda poco gas…!",
+				"romaji": "gasu ga sukunai...!"
+			},
+			"death_1": {
+				"ja": "エレン…助け…",
+				"es": "Eren… ayúda…",
+				"romaji": "eren... tasuke..."
+			},
+			"tip_1": {
+				"ja": "奇行種に気をつけろ！ 動きが読めない！",
+				"es": "¡Cuidado con los anormales! ¡No se puede prever lo que hacen!",
+				"romaji": "kikoushu ni ki wo tsukero! ugoki ga yomenai!"
+			},
+			"ability_1": {
+				"ja": "負けるもんか！",
+				"es": "¡No pienso perder!",
+				"romaji": "makeru mon ka!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"ian": {
+		"name": "IAN DIETRICH",
+		"portrait": "res://assets/ui/retratos/IAN CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/ian.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09",
+			"voz_10",
+			"voz_11",
+			"voz_12"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "精鋭班、配置につけ！",
+				"es": "¡Escuadrón de élite, a vuestros puestos!",
+				"romaji": "seiei han, haichi ni tsuke!"
+			},
+			"hook_1": {
+				"ja": "前進！",
+				"es": "¡Adelante!",
+				"romaji": "zenshin!"
+			},
+			"kill_1": {
+				"ja": "一体排除！",
+				"es": "¡Uno eliminado!",
+				"romaji": "ittai haijo!"
+			},
+			"hurt_1": {
+				"ja": "まだだ…持ちこたえろ！",
+				"es": "Aún no… ¡aguantad!",
+				"romaji": "mada da... mochikotaero!"
+			},
+			"gas_low_1": {
+				"ja": "ガス残量わずか！",
+				"es": "¡Queda poco gas!",
+				"romaji": "gasu zanryou wazuka!"
+			},
+			"death_1": {
+				"ja": "作戦を…続けろ…",
+				"es": "Seguid… con la operación…",
+				"romaji": "sakusen wo... tsuzukero..."
+			},
+			"tip_1": {
+				"ja": "仲間が引きつけている間に、確実にうなじを狙え。",
+				"es": "Mientras otros los distraen, ve a por la nuca sin fallar.",
+				"romaji": "nakama ga hikitsukete iru aida ni, kakujitsu ni unaji wo nerae."
+			},
+			"ability_1": {
+				"ja": "精鋭班、続け！",
+				"es": "¡Élite, conmigo!",
+				"romaji": "seiei han, tsuzuke!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"rico": {
+		"name": "RICO BRZENSKA",
+		"portrait": "res://assets/ui/retratos/RIKO CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/rico.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "命令は絶対だ。気を抜くな。",
+				"es": "Las órdenes son absolutas. No bajes la guardia.",
+				"romaji": "meirei wa zettai da. ki wo nuku na."
+			},
+			"hook_1": {
+				"ja": "行く。",
+				"es": "Voy.",
+				"romaji": "iku."
+			},
+			"kill_1": {
+				"ja": "一体。次。",
+				"es": "Uno. El siguiente.",
+				"romaji": "ittai. tsugi."
+			},
+			"hurt_1": {
+				"ja": "っ…まだやれる。",
+				"es": "Tch… aún puedo.",
+				"romaji": "mada yareru."
+			},
+			"gas_low_1": {
+				"ja": "ガスが少ない。補給する。",
+				"es": "Poco gas. Voy a recargar.",
+				"romaji": "gasu ga sukunai. hokyuu suru."
+			},
+			"death_1": {
+				"ja": "…ここまでか。",
+				"es": "…Hasta aquí.",
+				"romaji": "koko made ka."
+			},
+			"tip_1": {
+				"ja": "感情で動くな。仲間の死を無駄にするな。",
+				"es": "No actúes por impulso. Que la muerte de los compañeros no sea en vano.",
+				"romaji": "kanjou de ugoku na. nakama no shi wo muda ni suru na."
+			},
+			"ability_1": {
+				"ja": "煙弾を上げる！",
+				"es": "¡Lanzo la bengala!",
+				"romaji": "endan wo ageru!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"mitabi": {
+		"name": "MITABI JARNACH",
+		"portrait": "res://assets/ui/retratos/MITABI CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/mitabi.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05",
+			"voz_06",
+			"voz_07",
+			"voz_08",
+			"voz_09",
+			"voz_10"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "俺たちが巨人を引きつける！ 任せろ！",
+				"es": "¡Nosotros atraeremos a los titanes! ¡Déjanoslo!",
+				"romaji": "oretachi ga kyojin wo hikitsukeru! makasero!"
+			},
+			"hook_1": {
+				"ja": "こっちだ、デカブツ！",
+				"es": "¡Por aquí, grandullón!",
+				"romaji": "kocchi da, dekabutsu!"
+			},
+			"kill_1": {
+				"ja": "一体仕留めたぞ！",
+				"es": "¡Uno abatido!",
+				"romaji": "ittai shitometa zo!"
+			},
+			"hurt_1": {
+				"ja": "ぐっ…！",
+				"es": "¡Agh…!",
+				"romaji": "gu...!"
+			},
+			"gas_low_1": {
+				"ja": "ガスが…壁際まで持つか？",
+				"es": "El gas… ¿llegaré hasta la muralla?",
+				"romaji": "gasu ga... kabegiwa made motsu ka?"
+			},
+			"death_1": {
+				"ja": "あとは…頼んだ…",
+				"es": "Os lo dejo… a vosotros…",
+				"romaji": "ato wa... tanonda..."
+			},
+			"tip_1": {
+				"ja": "壁際に誘い込め。巨人は人の多い方に寄ってくる。",
+				"es": "Llévalos hacia la muralla. Van donde hay más gente.",
+				"romaji": "kabegiwa ni sasoikome. kyojin wa hito no ooi hou ni yotte kuru."
+			},
+			"ability_1": {
+				"ja": "全部こっちに来い！",
+				"es": "¡Venid todos a por mí!",
+				"romaji": "zenbu kocchi ni koi!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	},
+	"pixis": {
+		"name": "DOT PIXIS",
+		"portrait": "res://assets/ui/retratos/PIXIS CHARACTER.jpg",
+		"portrait_fallback": "res://assets/ui/retratos/cast/pixis.png",
+		"voice": {
+			"pitch": 1.0
+		},
+		"prefer_clips": true,
+		"voice_clips": [
+			"voz_01",
+			"voz_02",
+			"voz_03",
+			"voz_04",
+			"voz_05"
+		],
+		"events": {
+			"intro": [
+				"intro_1"
+			],
+			"hook": [
+				"hook_1"
+			],
+			"kill": [
+				"kill_1"
+			],
+			"hurt": [
+				"hurt_1"
+			],
+			"gas_low": [
+				"gas_low_1"
+			],
+			"death": [
+				"death_1"
+			],
+			"tip": [
+				"tip_1"
+			],
+			"ability": [
+				"ability_1"
+			]
+		},
+		"lines": {
+			"intro_1": {
+				"ja": "さて、若者たちよ。人類の反撃を始めようか。",
+				"es": "Bien, jóvenes. Empecemos el contraataque de la humanidad.",
+				"romaji": "sate, wakamonotachi yo. jinrui no hangeki wo hajimeyou ka."
+			},
+			"hook_1": {
+				"ja": "年寄りにはこたえるのう。",
+				"es": "Esto le cuesta a un viejo.",
+				"romaji": "toshiyori ni wa kotaeru nou."
+			},
+			"kill_1": {
+				"ja": "ほう、見事じゃ。",
+				"es": "Oh, espléndido.",
+				"romaji": "hou, migoto ja."
+			},
+			"hurt_1": {
+				"ja": "まだまだ若い者には負けんぞ。",
+				"es": "Todavía no me ganan los jóvenes.",
+				"romaji": "madamada wakai mono ni wa maken zo."
+			},
+			"gas_low_1": {
+				"ja": "酒もガスも、切れると困るのう。",
+				"es": "Ni el licor ni el gas deben faltar.",
+				"romaji": "sake mo gasu mo, kireru to komaru nou."
+			},
+			"death_1": {
+				"ja": "人類を…頼んだぞ…",
+				"es": "La humanidad… os la confío…",
+				"romaji": "jinrui wo... tanonda zo..."
+			},
+			"tip_1": {
+				"ja": "巨人に食われる恐怖を、家族に味わわせたいか？",
+				"es": "¿Queréis que vuestras familias sientan el miedo a ser devoradas?",
+				"romaji": "kyojin ni kuwareru kyoufu wo, kazoku ni ajiwawasetai ka?"
+			},
+			"ability_1": {
+				"ja": "全員、聞け！ これは命令じゃ！",
+				"es": "¡Escuchad todos! ¡Es una orden!",
+				"romaji": "zenin, kike! kore wa meirei ja!"
+			}
+		},
+		"voice_note": "Frases pronunciadas a partir del texto (tools/transcribed_voices.py); los clips reales quedan como referencia."
+	}
+}
