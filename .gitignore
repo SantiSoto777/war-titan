@@ -6,3 +6,7 @@
 
 # Generated voice task manifest
 /tools/_voice_jobs.json
+
+# Editor temporary/backup files
+*~
+*.tmp

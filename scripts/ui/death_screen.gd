@@ -42,6 +42,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("death_screen")
 	_prev_cam = get_viewport().get_camera_3d()
+	# Si la KillCam seguía activa, no la devolvamos como cámara del jugador al
+	# revivir: se libera al terminar y dejaría la escena sin cámara.
+	if _prev_cam != null and _prev_cam.get_parent() != null \
+			and _prev_cam.get_parent().name == "KillCam":
+		_prev_cam = player.get("camera") as Camera3D
 	_from = _prev_cam.global_position if _prev_cam != null else player.global_position + Vector3(0, 3, 5)
 	var d := _from - player.global_position
 	_yaw0 = atan2(d.x, d.z)
@@ -57,9 +62,12 @@ func _ready() -> void:
 	# Plano limpio: fuera HUD (y su letrero de muerte antiguo), burbuja y mira.
 	for n: String in ["HUD", "NapeAssist", "CharacterQuips"]:
 		var ov := player.get_node_or_null(NodePath(n))
-		if ov != null and bool(ov.get("visible")):
-			ov.set("visible", false)
-			_hidden.append(ov)
+		if ov == null:
+			continue
+		# Puede que la KillCam ya los ocultara: hay que registrarlos igual
+		# para devolverlos al revivir.
+		ov.set("visible", false)
+		_hidden.append(ov)
 	_build_ui()
 	var snd := get_node_or_null("/root/AotSound")
 	if snd != null:

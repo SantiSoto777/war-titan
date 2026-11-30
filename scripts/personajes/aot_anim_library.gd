@@ -40,17 +40,28 @@ static func _load_templates() -> void:
 		if ap == null:
 			inst.free()
 			continue
+		var source_skeleton := inst.find_child("Skeleton3D", true, false) as Skeleton3D
 		var names: Dictionary = SOURCES[path]
 		for key in names.keys():
 			var clip_name := StringName(names[key])
 			if not ap.has_animation(clip_name):
 				continue
 			var clip := ap.get_animation(clip_name).duplicate(true) as Animation
-			for t in clip.get_track_count():
+			# Los clips que vienen de GLB apuntan a los nodos de hueso del rig
+			# original. Conserva solo esas pistas y marca el hueso, en vez de
+			# reescribir cualquier propiedad con subnombre como si fuera un hueso.
+			for t in range(clip.get_track_count() - 1, -1, -1):
 				var p := String(clip.track_get_path(t))
 				var sep := p.find(":")
 				if sep >= 0:
-					clip.track_set_path(t, NodePath("SKEL" + p.substr(sep)))
+					var bone_path := p.substr(sep + 1)
+					if source_skeleton != null:
+						var source_bone := _find_compatible_bone(source_skeleton, bone_path)
+						if source_bone < 0:
+							clip.remove_track(t)
+							continue
+						bone_path = source_skeleton.get_bone_name(source_bone)
+					clip.track_set_path(t, NodePath("SKEL:" + bone_path))
 				if clip.track_get_type(t) == Animation.TYPE_ROTATION_3D:
 					for k in clip.track_get_key_count(t):
 						var q: Quaternion = clip.track_get_key_value(t, k)
@@ -90,6 +101,26 @@ static func _flatten_root_motion(clip: Animation) -> void:
 			clip.track_set_key_value(t, i, v)
 
 
+## Resuelve rigs que comparten nombres Mixamo aunque uno use prefijo o separador
+## distinto (por ejemplo, `mixamorig_Hips` y `mixamorig:Hips`).
+static func _find_compatible_bone(skeleton: Skeleton3D, requested: String) -> int:
+	var exact := skeleton.find_bone(requested)
+	if exact >= 0:
+		return exact
+	var short_name := requested
+	var colon := short_name.rfind(":")
+	if colon >= 0:
+		short_name = short_name.substr(colon + 1)
+	var underscore := short_name.rfind("_")
+	if underscore >= 0:
+		short_name = short_name.substr(underscore + 1)
+	for i in skeleton.get_bone_count():
+		var candidate := skeleton.get_bone_name(i)
+		if candidate == short_name or candidate.ends_with("_" + short_name) or candidate.ends_with(":" + short_name):
+			return i
+	return -1
+
+
 ## Librería con todos los clips apuntando al esqueleto de este modelo.
 static func library_for(anim_player: AnimationPlayer, skeleton: Skeleton3D) -> AnimationLibrary:
 	_load_templates()
@@ -97,13 +128,27 @@ static func library_for(anim_player: AnimationPlayer, skeleton: Skeleton3D) -> A
 	if root == null:
 		root = anim_player.get_parent()
 	var skel_path := String(root.get_path_to(skeleton))
-	if _cache.has(skel_path):
-		return _cache[skel_path]
+	# El path puede ser igual para modelos con rigs distintos. Incluye sus huesos
+	# en la clave para que la primera malla cargada no imponga su rig a las demás.
+	var cache_key := skel_path
+	for i in skeleton.get_bone_count():
+		cache_key += "|" + skeleton.get_bone_name(i)
+	if _cache.has(cache_key):
+		return _cache[cache_key]
 	var lib := AnimationLibrary.new()
 	for key in _templates.keys():
 		var clip := (_templates[key] as Animation).duplicate(true) as Animation
-		for t in clip.get_track_count():
-			clip.track_set_path(t, NodePath(String(clip.track_get_path(t)).replace("SKEL", skel_path)))
+		for t in range(clip.get_track_count() - 1, -1, -1):
+			var track_path := String(clip.track_get_path(t))
+			if not track_path.begins_with("SKEL:"):
+				continue
+			var requested_bone := track_path.substr(track_path.find(":") + 1)
+			var target_bone := _find_compatible_bone(skeleton, requested_bone)
+			if target_bone < 0:
+				# Una pista a un hueso inexistente provoca warnings y poses rotas.
+				clip.remove_track(t)
+				continue
+			clip.track_set_path(t, NodePath(skel_path + ":" + skeleton.get_bone_name(target_bone)))
 		lib.add_animation(StringName(key), clip)
-	_cache[skel_path] = lib
+	_cache[cache_key] = lib
 	return lib

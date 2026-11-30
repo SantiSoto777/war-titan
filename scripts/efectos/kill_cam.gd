@@ -34,6 +34,10 @@ static func play(tree: SceneTree, titan: Node3D, player: Node3D) -> void:
 	# cámara activa no es la del jugador).
 	if scene.get_node_or_null(^"KillCam") != null:
 		return
+	# La pantalla de muerte ya controla cámara y time_scale: una KillCam encima
+	# se los pisaría al terminar.
+	if tree.get_first_node_in_group("death_screen") != null:
+		return
 	var viewport_cam := scene.get_viewport().get_camera_3d()
 	var player_cam := player.get("camera") as Camera3D
 	if viewport_cam == null or player_cam == null or viewport_cam != player_cam:
@@ -159,17 +163,23 @@ func _process(_delta: float) -> void:
 
 func _finish() -> void:
 	set_process(false)
-	Engine.time_scale = _prev_scale if _prev_scale > 0.05 else 1.0
-	for ov in _hidden:
-		if is_instance_valid(ov):
-			ov.set("visible", true)
-	if is_instance_valid(_prev_cam):
-		_prev_cam.current = true
+	# Si apareció la pantalla de muerte durante la toma, ella es la dueña del
+	# time_scale, la cámara y los overlays hasta que el jugador elija.
+	var death_active := get_tree().get_first_node_in_group("death_screen") != null
+	if not death_active:
+		Engine.time_scale = _prev_scale if _prev_scale > 0.05 else 1.0
+		for ov in _hidden:
+			if is_instance_valid(ov):
+				ov.set("visible", true)
+		if is_instance_valid(_prev_cam):
+			_prev_cam.current = true
 	if is_instance_valid(_cam):
 		_cam.queue_free()
 	queue_free()
 
 
 func _exit_tree() -> void:
+	if get_tree().get_first_node_in_group("death_screen") != null:
+		return
 	if Engine.time_scale < 0.5:
 		Engine.time_scale = 1.0

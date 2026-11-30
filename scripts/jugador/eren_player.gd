@@ -3,8 +3,9 @@ class_name ErenPlayer
 
 ## Eren Jaeger comparte el controlador de movimiento/cámara con Levi, pero NO
 ## usa ODM: los ganchos, gas, espadas y recarga quedan desactivados aquí.
-## Con G intercambia el modelo base por Eren Titan y recarga el mapa de clips
+## Con H alterna entre Eren humano y Eren Titan, recargando el mapa de clips
 ## para que correr, caminar, saltar y golpear sigan funcionando en ambos estados.
+## Ya transformado, G ruge y detiene a los titanes cercanos.
 ## En titán: clic izquierdo = Boxing 1/2, clic derecho = Drop Kick/Mma Kick.
 
 const GLB_BASE := "res://assets/characters/EREN BASE/EREN BASE.glb"
@@ -311,12 +312,23 @@ const BASE_GLB_SCALE_FIX: float = 100.0
 ## con audio, convertido a Theora porque Godot 4.2 no importa MP4/WebM.
 const TRANSFORMATION_VIDEO_PATH := "res://assets/video/eren_transformation.ogv"
 const TRANSFORMATION_THEME_PATH := "res://assets/audio/eren_transformation_theme.mp3"
+const ROAR_SOUND_PATH := "res://assets/audio/titans/titan_roar_1.wav"
+const FX := preload("res://scripts/efectos/titan_fx.gd")
 
+## Rugido de Eren Titán (G en forma titán): detiene a los titanes cercanos.
+@export var roar_radius: float = 70.0
+@export var roar_duration: float = 5.0
+## El Titán Bestia aguanta menos tiempo detenido.
+@export var roar_boss_duration_factor: float = 0.5
+@export var roar_cooldown: float = 12.0
+
+var _roar_cooldown_left: float = 0.0
 var _form: String = "base"
 var _transformation_layer: CanvasLayer = null
 var _transformation_video: VideoStreamPlayer = null
 var _background_music: AudioStreamPlayer = null
 var _theme_player: AudioStreamPlayer = null
+var _video_paused_background: bool = false
 var _clip_aliases: Dictionary = {}
 var _visual_scene_path: String = GLB_BASE
 var _light_attack_index: int = 0
@@ -348,7 +360,7 @@ func _ready() -> void:
 	_apply_hud_identity()
 
 	# Se registra el Visual base y se prepara el titán una sola vez. Así pulsar
-	# G no vuelve a instanciar un GLB de 9 MB.
+	# H no vuelve a instanciar un GLB de 9 MB.
 	_visual_nodes["base"] = get_node_or_null(^"Visual")
 	_animation_players["base"] = animation_player
 	_prebuild_inactive_visual()
@@ -363,20 +375,24 @@ func _physics_process(delta: float) -> void:
 	_block_flash_left = maxf(_block_flash_left - delta, 0.0)
 	# El padre ya dispara attack() con el clic izquierdo.
 	super._physics_process(delta)
+	_roar_cooldown_left = maxf(_roar_cooldown_left - delta, 0.0)
 	if dead:
 		return
-	if Input.is_action_just_pressed("transform"):
+	# H alterna entre humano y titán; G solo ruge cuando ya es titán.
+	if Input.is_action_just_pressed("eren_transform"):
 		toggle_transform()
+	elif Input.is_action_just_pressed("roar") and _form == "titan":
+		roar()
 	if Input.is_action_just_pressed("attack_heavy"):
 		heavy_attack()
 
 
-## Modo historia (Trost): Eren se queda en forma titán; G no le devuelve a la
+## Modo historia (Trost): Eren se queda en forma titán; H no le devuelve a la
 ## forma humana (en ese arco se juega el Eren cadete por separado).
 var lock_form: bool = false
 
 
-## G: alterna entre Eren Jaeger y Eren Titan. La ida al titán muestra el video.
+## H alterna humano/titán (con vídeo al transformarse). G llama a `roar()`.
 func toggle_transform() -> void:
 	if dead or (lock_form and _form == "titan"):
 		return
@@ -386,6 +402,52 @@ func toggle_transform() -> void:
 	else:
 		_hide_transformation_video()
 	_switch_form("titan" if going_to_titan else "base")
+
+
+## G en forma titán: rugido que inmoviliza a los titanes cercanos. Respeta la
+## distancia y reduce el tiempo sobre el jefe, para que no sea absoluto.
+func roar() -> void:
+	if dead or _form != "titan" or _roar_cooldown_left > 0.0:
+		return
+	_roar_cooldown_left = roar_cooldown
+	_play_roar_sound()
+	FX.steam(get_tree(), global_position + Vector3.UP * 2.0, 12.0, 1.8, 2.0)
+	var quips := get_node_or_null(^"CharacterQuips")
+	if quips != null and quips.has_method("say_text"):
+		quips.call("say_text", "eren", "¡RUGIDO!", "", self)
+	for titan in get_tree().get_nodes_in_group("titan"):
+		if not is_instance_valid(titan):
+			continue
+		var t := titan as Node3D
+		if t == null:
+			continue
+		var dead_flag: Variant = t.get("is_dead")
+		if dead_flag != null and bool(dead_flag):
+			continue
+		if global_position.distance_to(t.global_position) > roar_radius:
+			continue
+		var duration := roar_duration
+		var boss_flag: Variant = t.get("is_boss")
+		if boss_flag != null and bool(boss_flag):
+			duration *= roar_boss_duration_factor
+		if t.has_method("freeze"):
+			t.call("freeze", duration)
+		elif t.has_method("apply_hit_reaction"):
+			t.call("apply_hit_reaction", t.global_position - global_position, 1.5)
+
+
+func _play_roar_sound() -> void:
+	var snd := get_node_or_null(^"ErenRoarPlayer") as AudioStreamPlayer3D
+	if snd == null and ResourceLoader.exists(ROAR_SOUND_PATH):
+		snd = AudioStreamPlayer3D.new()
+		snd.name = "ErenRoarPlayer"
+		snd.stream = load(ROAR_SOUND_PATH) as AudioStream
+		snd.volume_db = -2.0
+		snd.max_distance = 140.0
+		add_child(snd)
+	if snd != null:
+		snd.global_position = global_position
+		snd.play()
 
 
 ## Crea una capa a pantalla completa para el vídeo de transformación. Se hace
@@ -427,7 +489,8 @@ func _play_transformation_video() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	# Se corta la música de fondo para que se escuche el audio del video.
-	if _background_music != null:
+	_video_paused_background = _background_music != null and _background_music.playing
+	if _video_paused_background:
 		_background_music.stop()
 	if _theme_player != null:
 		_theme_player.stop()
@@ -437,10 +500,24 @@ func _play_transformation_video() -> void:
 
 
 func _hide_transformation_video() -> void:
+	# Si se interrumpe (volver a base antes del final), `stop()` no emite
+	# `finished`: hay que devolver la música que se silenció al empezar.
+	# VideoStreamPlayer no expone la propiedad `playing`: hay que preguntar con
+	# is_playing(). Usar `.playing` lanzaba "Invalid get index 'playing'" al
+	# volver a humano o al terminar el vídeo.
+	var interrupted: bool = _transformation_video != null and _transformation_video.is_playing()
 	if _transformation_layer != null:
 		_transformation_layer.visible = false
 	if _transformation_video != null:
 		_transformation_video.stop()
+	if interrupted:
+		_restore_background_after_video()
+
+
+func _restore_background_after_video() -> void:
+	if _video_paused_background and _background_music != null:
+		_background_music.play()
+	_video_paused_background = false
 
 
 func _on_transformation_video_finished() -> void:
@@ -635,14 +712,18 @@ func _prepare_locomotion_clips() -> void:
 		locomotion_sources = ["Idle", "Walk", "Running"]
 	else:
 		locomotion_sources = ["Idle", "Walking", "Fast Run"]
+	# Los saltos también tienen root motion: sin normalizar, la cadera del
+	# clip de salto se separa ~7 m de la cámara (base) y el modelo desaparece.
+	var jump_sources: Array[String] = ["Jumping", "Drop Kick"]
 
 	var clip_names: Array[StringName] = [
 		idle_animation, walk_animation, run_animation, slide_animation,
+		jump_animation,
 	]
 	for alias in _clip_aliases.keys():
 		var alias_name := alias as StringName
 		var source := String(_clip_aliases[alias])
-		if locomotion_sources.has(source):
+		if locomotion_sources.has(source) or jump_sources.has(source):
 			clip_names.append(alias_name)
 
 	var normalized: Dictionary = {}
@@ -750,6 +831,9 @@ func _switch_form(form: String) -> void:
 		if old_ap != null:
 			old_ap.stop()
 
+	# No arrastrar estados del controlador base (recarga, slide, gancho,
+	# override de animación) de una forma a la otra.
+	_reset_transient_state()
 	visual = _visual_nodes[form] as Node3D
 	visual.visible = true
 	animation_player = _animation_players[form] as AnimationPlayer
@@ -869,14 +953,12 @@ const TITAN_CAPSULE_HEIGHT: float = 15.0
 const TITAN_CAMERA_DISTANCE_FACTOR: float = 0.62
 const TITAN_CAMERA_HEIGHT_FACTOR: float = 0.9
 
-## Identidad del HUD. La foto se deja vacía hasta que el usuario coloque el
-## archivo; cuando exista en alguna de estas rutas se cargará automáticamente.
+## Identidad del HUD. El Eren transformable usa el retrato adulto; el cadete
+## `eren_jaeger` usa EREN CHILD CHARACTER en el roster arcade.
 @export var hud_character_name: String = "EREN JAEGER"
-@export var hud_portrait_path: String = "res://assets/ui/retratos/EREN JAEGER.jpg"
+@export var hud_portrait_path: String = "res://assets/ui/retratos/EREN CHARACTER.jpg"
 
 const HUD_PORTRAIT_CANDIDATES: Array[String] = [
-	"res://assets/ui/retratos/EREN JAEGER.jpg",
-	"res://assets/ui/retratos/EREN JAEGER.png",
 	"res://assets/ui/retratos/EREN CHARACTER.jpg",
 	"res://assets/ui/retratos/EREN CHARACTER.png",
 	"res://assets/ui/retratos/EREN BASE.jpg",
@@ -1059,9 +1141,9 @@ func _load_original_animation_aliases() -> void:
 # ==========================================
 # EREN SIN ODM
 # ==========================================
-# El controlador base sigue gestionando movimiento, cámara, daño e insta-kill,
-# pero Eren no tiene ganchos, gas, espadas ni equipo ODM. Estos overrides
-# cortan todas las entradas y la creación de nodos relacionados.
+# El controlador base sigue gestionando movimiento, cámara y daño, pero Eren
+# no tiene ganchos, gas, espadas ni equipo ODM. Estos overrides cortan todas
+# las entradas y la creación de nodos relacionados.
 
 func _setup_attachments() -> void:
 	pass

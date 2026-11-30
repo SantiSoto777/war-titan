@@ -1,19 +1,21 @@
 extends CanvasLayer
 ## Burbujas de diálogo con la cara del personaje y su voz en japonés.
 ##
-## - Levi: cada cierto tiempo da un consejo, y también reacciona a lo que
-##   pasa (poco gas, poca vida, gancho, titán abatido, muerte).
+## - El reparto del arcade reproduce el audio de la línea exacta en japonés,
+##   con su subtítulo en español, antes de recurrir a clips antiguos.
 ## - Eren: SOLO transformado en titán grita «¡Tatakae, tatakae!» al
 ##   transformarse, cada cierto tiempo y al tumbar titanes.
 ##
-## Los textos y voces salen de assets/audio/voices/voice_lines.json y de
-## assets/audio/voices/<personaje>/<id>.wav (.ogg/.mp3 también valen): si
-## pones ahí tus propios clips con el mismo nombre, se usan esos.
+## Los textos salen de voice_lines.json. La voz busca primero en
+## assets/audio/arcade_voice/<personaje>/<id>.mp3 y después en
+## assets/audio/voices/<personaje>/<id>.wav; solo usa clips aleatorios como
+## último recurso cuando no existe el audio de la línea.
 ##
 ## world_character_selector.gd lo añade al jugador al empezar la partida.
 
 const LINES_PATH := "res://assets/audio/voices/voice_lines.json"
 const VOICE_DIR := "res://assets/audio/voices/"
+const ARCADE_VOICE_DIR := "res://assets/audio/arcade_voice/"
 ## Fuentes del sistema con glifos japoneses (si no, saldrían cuadraditos).
 const CJK_FONTS: PackedStringArray = [
 	"Yu Gothic UI", "Yu Gothic", "Meiryo", "MS Gothic", "Noto Sans CJK JP", "Noto Sans JP",
@@ -42,6 +44,7 @@ var _profile: String = ""
 var _data: Dictionary = {}
 var _voice: AudioStreamPlayer = null
 var _streams: Dictionary = {}
+var _arcade_streams: Dictionary = {}
 
 var _root: Control = null
 var _bubble: PanelContainer = null
@@ -608,11 +611,15 @@ func _boss_event(seen_ev: String, hit_ev: String, kill_ev: String, seen_range: f
 ## El Titán Bestia contesta unos segundos después.
 func _queue_boss_reply(event: String) -> void:
 	_boss_reply_event = event
+	var self_ref: WeakRef = weakref(self)
 	get_tree().create_timer(5.5, false).timeout.connect(func() -> void:
-		var b := _boss()
-		if b != null and not bool(b.get("is_dead")) and _boss_reply_event == event:
-			_boss_reply_event = ""
-			_gap_left = 0.0
+		var owner := self_ref.get_ref() as CanvasLayer
+		if not is_instance_valid(owner):
+			return
+		var b: Node3D = owner._boss()
+		if b != null and not bool(b.get("is_dead")) and owner._boss_reply_event == event:
+			owner._boss_reply_event = ""
+			owner._gap_left = 0.0
 			b.call("_beast_say", event, 20.0))
 
 
@@ -679,6 +686,23 @@ func _voice_stream(line_id: String) -> AudioStream:
 	return stream
 
 
+## Clips ElevenLabs del arcade, con el mismo id que cada entrada de
+## voice_lines.json. Esta carpeta no pisa los audios originales del proyecto.
+func _arcade_voice_stream(profile: String, line_id: String) -> AudioStream:
+	var key := profile + "/" + line_id
+	if _arcade_streams.has(key):
+		return _arcade_streams[key]
+	var stream: AudioStream = null
+	for ext: String in ["mp3", "ogg", "wav"]:
+		var path: String = ARCADE_VOICE_DIR + key + "." + ext
+		if ResourceLoader.exists(path):
+			stream = load(path) as AudioStream
+			if stream != null:
+				break
+	_arcade_streams[key] = stream
+	return stream
+
+
 func _show_line(info: Dictionary, line_id: String, line: Dictionary, voice_override: AudioStream = null) -> void:
 	_set_portrait(info)
 	_name_label.text = String(info.get("name", ""))
@@ -686,22 +710,27 @@ func _show_line(info: Dictionary, line_id: String, line: Dictionary, voice_overr
 	_es_label.text = String(line.get("es", ""))
 
 	var duration := 2.5 + _es_label.text.length() * 0.045
-	# Frases reales del personaje (cortadas de un audio aportado): suena una al
-	# azar y se oculta el texto japonés, que no coincidiría con lo que se oye.
-	# La frase dicha tal cual (modo historia) manda sobre los clips al azar.
-	var stream: AudioStream = null
+	# Prioriza la frase exacta en ElevenLabs. Si todavía no hay ese archivo,
+	# usa la línea japonesa existente del perfil antes de recurrir a clips al azar.
+	var stream: AudioStream = voice_override
+	var exact_line_audio := voice_override != null
+	if stream == null and line_id != "":
+		stream = _arcade_voice_stream(_speaking_profile, line_id)
+		exact_line_audio = stream != null
+	if stream == null and line_id != "":
+		stream = _voice_stream(line_id)
+		exact_line_audio = stream != null
 	var clips: Array = info.get("voice_clips", [])
-	# Voz real del personaje (frases limpias de tools/curate_real_voices.py).
-	if bool(info.get("prefer_clips", false)) and not clips.is_empty():
+	# Los clips históricos solo se usan cuando no existe audio de la línea exacta.
+	if stream == null and bool(info.get("prefer_clips", false)) and not clips.is_empty():
 		var last := int(_last_clip_by_profile.get(_speaking_profile, -1))
 		var pick := randi() % clips.size()
 		if clips.size() > 1 and pick == last:
 			pick = (pick + 1 + randi() % (clips.size() - 1)) % clips.size()
 		_last_clip_by_profile[_speaking_profile] = pick
 		stream = _voice_stream(String(clips[pick]))
-	_ja_label.visible = stream == null and _ja_label.text != ""
-	if stream == null:
-		stream = voice_override if voice_override != null else _voice_stream(line_id)
+	# El japonés se mantiene visible siempre que el clip corresponda a esa línea.
+	_ja_label.visible = (exact_line_audio or stream == null) and _ja_label.text != ""
 	if stream != null:
 		var voice_cfg: Dictionary = info.get("voice", {})
 		_voice.stream = stream

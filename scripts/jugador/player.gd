@@ -2617,6 +2617,7 @@ func die() -> void:
 		return
 
 	dead = true
+	_reset_transient_state()
 	velocity = Vector3.ZERO
 	_retract_addon_hook(true)
 	_retract_addon_hook(false)
@@ -2672,7 +2673,45 @@ func revive_here(health_fraction: float = 0.5) -> void:
 	update_movement_animation(Vector2.ZERO)
 
 
+## Los estados transitorios se congelan al morir (el physics loop sale pronto).
+## Limpiarlos aquí evita que reaparecer arrastre un slide, una recarga, un
+## gancho o un override de animación antiguo.
+func _reset_transient_state() -> void:
+	_reload_left = 0.0
+	_salute_left = 0.0
+	blades_ready = true
+	sliding = false
+	_slide_time_left = 0.0
+	_slide_cooldown_left = 0.0
+	_slide_dir = Vector3.ZERO
+	_slide_state = 0
+	_left_hook_retract = 0.0
+	_right_hook_retract = 0.0
+	_left_hook_retract_point = Vector3.ZERO
+	_right_hook_retract_point = Vector3.ZERO
+	_hook_boost_left = 0.0
+	_boost_cooldown_left = 0.0
+	_boost_fov_left = 0.0
+	_nape_burst_left = 0.0
+	_nape_burst_hold_left = 0.0
+	_nape_burst_target = Vector3.ZERO
+	_land_anim_timer = 0.0
+	_boost_air_anim_timer = 0.0
+	_air_brake_anim_left = 0.0
+	_hard_land = false
+	_wind_loop_on = false
+	aot_burst_type = -1
+	aot_burst_frames_left = 0
+	aot_burst_tail_left = 0
+	burst_tank_draining = false
+	burst_tank_refuel_at = 0.0
+	anim_override = &""
+	anim_override_speed = 1.0
+	_current_animation_state = &""
+
+
 func respawn() -> void:
+	_reset_transient_state()
 	global_transform = _spawn_transform
 	velocity = Vector3.ZERO
 	gas = clampf(gas_start, 0.0, gas_max)
@@ -2681,17 +2720,14 @@ func respawn() -> void:
 	dead = false
 	_invulnerability = 0.0
 	attack_timer = 0.0
-	_nape_burst_left = 0.0
-	_land_anim_timer = 0.0
-	_boost_air_anim_timer = 0.0
-	_air_brake_anim_left = 0.0
-	_hard_land = false
 	_caught_by_titan = false
 	_was_on_floor = true
 
 	if _death_label:
 		_death_label.visible = false
 
+	update_hook_lines()
+	update_movement_animation(Vector2.ZERO)
 	_update_health_hud()
 
 
@@ -2759,7 +2795,7 @@ func _create_health_hud() -> void:
 
 	_death_label = Label.new()
 	_death_label.name = "DeathLabel"
-	_death_label.text = "HAS CA�DO"
+	_death_label.text = "HAS CAÍDO"
 	_death_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_death_label.add_theme_font_size_override("font_size", 44)
 	_death_label.position = Vector2(0.0, 120.0)
@@ -3734,6 +3770,8 @@ func _apply_nape_burst() -> bool:
 ## Mientras dura el impulso, corrige la trayectoria para llegar exacto a la nuca
 ## (la gravedad y el tirón del gancho no lo desvían).
 func _update_nape_burst(delta: float) -> void:
+	if dead:
+		return
 	# Ventana de agarre: mantiene al jugador pegado a la nuca un instante para
 	# que el golpe de insta-kill entre (los ganchos siguen clavados). Se sigue
 	# el destino vivo porque la nuca se mueve con la animación del titán.

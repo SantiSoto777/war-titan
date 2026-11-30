@@ -18,7 +18,7 @@ extends Node
 ## adulto: la forma titán se juega con eren.tscn, bloqueada en titán.
 ##
 ## Textos: assets/story/trost_story.json · Voz del narrador:
-## assets/audio/story/ja/<id>.* (japonés) o assets/audio/story/<id>.wav.
+## assets/audio/story/heygen/ja/<id>.wav primero, y luego el respaldo local.
 
 const UI_SCRIPT := preload("res://scripts/historia/story_ui.gd")
 const COLOSSAL_SCRIPT := preload("res://scripts/historia/colossal_titan.gd")
@@ -39,7 +39,7 @@ const MUSIC_TENSE := "res://assets/audio/UI MUSIC/Shingeki no Kyojin - Attack on
 ## Valores por defecto (si la escena no trae StoryPoints).
 var GATE := Vector3(6.0, 0.0, -226.0)
 var GATE_OUTSIDE := Vector3(6.0, 0.0, -310.0)
-var EREN_START := Vector3(70.0, 0.0, -251.9)
+var EREN_START := Vector3(6.0, 0.0, -245.9)
 var VANGUARD := Vector3(6.0, 0.0, -175.0)
 var HQ := Vector3(54.0, 0.0, -45.0)
 var BOULDER_START := Vector3(6.0, 0.0, -120.0)
@@ -55,6 +55,7 @@ var _music: AudioStreamPlayer
 var _cam: Camera3D
 var _world: Node3D
 var _player: CharacterBody3D
+var _in_cinematic: bool = false
 var _colossal: COLOSSAL_SCRIPT = null
 var _boulder: BOULDER_SCRIPT = null
 var _eren_prop_pos: Vector3 = Vector3.ZERO
@@ -206,6 +207,7 @@ func _prepare_world() -> void:
 func _setup_player_for_story() -> void:
 	if _player == null:
 		return
+	_set_player_blades_deployed(not _in_cinematic)
 	# Al morir: pantalla de muerte (revivir / reintentar misión / menú).
 	_player.set("auto_respawn", false)
 	if _player.has_signal("player_died") and not _player.is_connected("player_died", _on_player_died):
@@ -214,6 +216,14 @@ func _setup_player_for_story() -> void:
 	if quips != null:
 		quips.set("story_mode", true)
 		quips.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _set_player_blades_deployed(value: bool) -> void:
+	if _player == null or not is_instance_valid(_player):
+		return
+	var attachments := _player.get_node_or_null(^"PlayerAttachments")
+	if attachments != null and attachments.has_method("set_blades_deployed"):
+		attachments.call("set_blades_deployed", value)
 
 
 ## Cambia de personaje jugable: "eren_jaeger" (cadete), "eren_titan" o "levi".
@@ -279,21 +289,29 @@ func _overlay_nodes() -> Array:
 
 ## Modo cine: cámara propia, franjas negras, sin HUD y el jugador congelado.
 func _cinematic(on: bool) -> void:
+	_in_cinematic = on
 	ui.letterbox(on)
 	# Fuera de cámara los personajes viven: suben a tejados, miran, señalan...
 	for a in _actors.values():
+		if is_instance_valid(a) and a.has_method("set_swords_visible"):
+			a.call("set_swords_visible", not on)
 		if is_instance_valid(a) and a.has_method("set_ambient"):
 			a.call("set_ambient", not on)
 	for node in _overlay_nodes():
 		node.set("visible", not on)
 	if _player != null and is_instance_valid(_player):
+		_set_player_blades_deployed(not on)
 		# Quieto pero respirando en su animación de reposo (si no, pose T).
 		var ap := _player.get("animation_player") as AnimationPlayer
-		if on and _player.has_method("update_movement_animation") and _player.process_mode != Node.PROCESS_MODE_DISABLED:
+		if on and _player.has_method("update_movement_animation") and _player.is_physics_processing():
 			_player.call("update_movement_animation", Vector2.ZERO)
 		if ap != null:
 			ap.process_mode = Node.PROCESS_MODE_PAUSABLE if on else Node.PROCESS_MODE_INHERIT
-		_player.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+		# Congelar el cuerpo físico mantiene al AnimationPlayer y a los adjuntos
+		# activos; desactivar process_mode en todo el jugador dejaba a los actores
+		# congelados en una pose rígida durante las cinemáticas.
+		_player.process_mode = Node.PROCESS_MODE_INHERIT
+		_player.set_physics_process(not on)
 		var quips := _player.get_node_or_null(^"CharacterQuips")
 		if quips != null:
 			quips.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -371,19 +389,27 @@ func _narration_line(id: String) -> Dictionary:
 	return {"es": String(v), "ja": ""}
 
 
-## Voz japonesa del narrador si existe (subtítulo en español); si no, la
-## española generada con TTS.
+## Prioridad: HeyGen en japonés, luego voces japonesas locales, y por último
+## la pista española anterior. El subtítulo siempre permanece en español.
 func _narration_voice(id: String) -> Array:
-	# 1) Voz real del narrador (assets/audio/voices/NARRADOR, frases limpias
-	#    montadas por tools/build_narrator_voice.py): subtítulo en español.
-	var own := NARRATION_DIR + "narrador/" + id + ".wav"
-	if ResourceLoader.exists(own):
-		return [load(own), false]
-	# 2) Respaldo: narración sintética a partir del texto japonés.
+	# Fragmentos HeyGen con la misma voz y tiempos del guion original.
+	var heygen_path := NARRATION_DIR + "heygen/ja/" + id + ".wav"
+	if ResourceLoader.exists(heygen_path):
+		return [load(heygen_path), true]
+	# Voz japonesa ElevenLabs (un archivo por frase para mantener sincronía).
+	for ext: String in ["ogg", "mp3", "wav"]:
+		var elevenlabs_path := NARRATION_DIR + "elevenlabs/ja/" + id + "." + ext
+		if ResourceLoader.exists(elevenlabs_path):
+			return [load(elevenlabs_path), true]
+	# Respaldo: voz japonesa local; el texto en pantalla sigue en español.
 	for ext: String in ["ogg", "mp3", "wav"]:
 		var ja_path := NARRATION_DIR + "ja/" + id + "." + ext
 		if ResourceLoader.exists(ja_path):
 			return [load(ja_path), true]
+	# Último respaldo: la pista española anterior.
+	var own := NARRATION_DIR + "narrador/" + id + ".wav"
+	if ResourceLoader.exists(own):
+		return [load(own), false]
 	var path := NARRATION_DIR + id + ".wav"
 	return [load(path) if ResourceLoader.exists(path) else null, false]
 
@@ -490,6 +516,8 @@ func _actor(id: String, pos: Vector3, face_to: Vector3, pose: String = "") -> No
 		actor.set_meta("cast_id", id)
 		_world.add_child(actor)
 		_actors[id] = actor
+	if actor.has_method("set_swords_visible"):
+		actor.call("set_swords_visible", not _in_cinematic)
 	actor.call("stop")
 	actor.global_position = _on_ground(pos) + Vector3.UP * 0.05
 	actor.call("face", face_to)
@@ -1480,14 +1508,14 @@ func _prologue() -> void:
 
 func _chapter_1() -> void:
 	_cinematic(true)
-	await _use_player("eren_jaeger", EREN_START, EREN_START + Vector3(0, 0, -30))
+	await _use_player("eren_jaeger", EREN_START, GATE_OUTSIDE)
 	_cinematic(true)
 	if start_chapter == 1:
 		_play_music(MUSIC_TENSE)
-	# El escuadrón de Eren en lo alto de la muralla, junto a los cañones.
-	var thomas := _actor("thomas", EREN_START + Vector3(-3, 0, 0), EREN_START)
-	var connie := _actor("connie", EREN_START + Vector3(3.5, 0, 0), EREN_START + Vector3(0, 0, -30))
-	var sasha := _actor("sasha", EREN_START + Vector3(6.5, 0, 0), EREN_START + Vector3(0, 0, -30))
+	# El escuadrón de Eren en el techo de la puerta, frente al Colosal.
+	var thomas := _actor("thomas", EREN_START + Vector3(-3, 0, 0), GATE_OUTSIDE)
+	var connie := _actor("connie", EREN_START + Vector3(3.5, 0, 0), GATE_OUTSIDE)
+	var sasha := _actor("sasha", EREN_START + Vector3(6.5, 0, 0), GATE_OUTSIDE)
 	_shot(_g(EREN_START) + Vector3(6, 3, 9), _g(EREN_START) + Vector3(0, 1.4, 0))
 	await ui.fade_to(0.0, 0.8)
 	await ui.chapter_card("CAPÍTULO 1", "El regreso del Titán Colosal", 2.0)
@@ -1781,7 +1809,7 @@ func _chapter_4() -> void:
 		_play_music(MUSIC_TENSE)
 	await ui.chapter_card("CAPÍTULO 4", "Operación: sellar la brecha", 2.0)
 	# Pixis y los jefes de escuadrón sobre la muralla, junto a la puerta.
-	var stage := Vector3(-75.0, 0, EREN_START.z)
+	var stage := Vector3(-75.0, 0, WALL_Z)
 	var inside := stage + Vector3(0, 0, 40)
 	var pixis := _actor("pixis", stage, inside, "hands_behind")
 	_actor("rico", stage + Vector3(-3, 0, 0), inside, "arms_crossed")

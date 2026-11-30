@@ -675,6 +675,9 @@ func _physics_process(delta: float) -> void:
 
 	_smash_cooldown_left = maxf(_smash_cooldown_left - delta, 0.0)
 	_enrage_left = maxf(_enrage_left - delta, 0.0)
+	# Detenido por el rugido de Eren Titán: ni persigue ni ataca.
+	if _update_freeze(delta):
+		return
 	# Aturdido por un puñetazo de Eren Titan: no persigue ni ataca.
 	if _update_stagger(delta):
 		return
@@ -1186,6 +1189,21 @@ func _enrage_factor() -> float:
 	return 1.4 if _enrage_left > 0.0 else 1.0
 
 
+## Rugido de Eren Titán: el titán se queda quieto (sin perseguir ni atacar)
+## durante `seconds`. No empuja ni cambia la animación de muerte/daño.
+var _freeze_left: float = 0.0
+
+
+func freeze(seconds: float) -> void:
+	if is_dead or seconds <= 0.0:
+		return
+	_freeze_left = maxf(_freeze_left, seconds)
+	_attack_time_left = 0.0
+	_attack_hit_pending = false
+	velocity.x = 0.0
+	velocity.z = 0.0
+
+
 var _stagger_left: float = 0.0
 var _knockback: Vector3 = Vector3.ZERO
 var _model_root: Node3D = null
@@ -1285,6 +1303,23 @@ func _update_stagger(delta: float) -> bool:
 		animation_player.speed_scale = 1.0
 	move_and_slide()
 	_smash_slide_collisions()
+	return true
+
+
+## Mantiene al titán inmóvil mientras dura el rugido. La gravedad ya se aplicó
+## arriba, así que aquí solo se anula la velocidad horizontal.
+func _update_freeze(delta: float) -> bool:
+	if _freeze_left <= 0.0:
+		return false
+	_freeze_left = maxf(_freeze_left - delta, 0.0)
+	velocity.x = 0.0
+	velocity.z = 0.0
+	if animation_player != null:
+		animation_player.speed_scale = 0.0
+	_play_idle()
+	move_and_slide()
+	if _freeze_left <= 0.0 and animation_player != null:
+		animation_player.speed_scale = 1.0
 	return true
 
 
@@ -2819,6 +2854,10 @@ func is_crippled() -> bool:
 
 func _too_slow_for_nape(attacker: Node) -> bool:
 	if nape_min_speed <= 0.0 or is_crippled() or not _is_player(attacker):
+		return false
+	# Levi (marcado al aparecer) corta la nuca aunque llegue despacio. El resto
+	# de jugadores sí deben cumplir la velocidad mínima del game.
+	if attacker.has_meta("nape_speed_exempt") and bool(attacker.get_meta("nape_speed_exempt")):
 		return false
 	return (attacker as CharacterBody3D).velocity.length() < nape_min_speed
 

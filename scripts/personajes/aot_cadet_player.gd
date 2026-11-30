@@ -31,64 +31,15 @@ const COOLDOWN := 22.0
 
 func _ready() -> void:
 	character_info = Roster.info(character_id)
-	var sword_offsets := _levi_sword_offsets()
 	_swap_visual()
 	_apply_stats()
 	super._ready()
-	_rebind_swords(sword_offsets)
 	if animation_player != null:
 		var skel := _find_skeleton_recursive(visual) if visual != null else null
 		if skel != null and not animation_player.has_animation_library(&"aot"):
 			animation_player.add_animation_library(&"aot", AnimLib.library_for(animation_player, skel))
 	_apply_hud_identity.call_deferred()
 	_build_ability_hud.call_deferred()
-
-
-## Las espadas de player.tscn se colocaron en las manos de Levi. Se guarda
-## su posición respecto al hueso de cada mano (mismo esqueleto Mixamo) para
-## volver a ponerlas en las manos del nuevo personaje.
-func _levi_sword_offsets() -> Dictionary:
-	var out := {}
-	var old := get_node_or_null(^"Visual") as Node3D
-	if old == null:
-		return out
-	var skel := _find_skeleton_recursive(old)
-	if skel == null:
-		return out
-	for sword_name: String in ["sword_left", "sword_right"]:
-		var sword := get_node_or_null(NodePath(sword_name)) as Node3D
-		var bone := skel.find_bone("mixamorig_LeftHand" if sword_name == "sword_left" else "mixamorig_RightHand")
-		if sword == null or bone < 0:
-			continue
-		var hand := _local_to_player(skel) * skel.get_bone_global_rest(bone)
-		hand = Transform3D(hand.basis.orthonormalized(), hand.origin)
-		out[sword_name] = hand.affine_inverse() * sword.transform
-	return out
-
-
-func _local_to_player(node: Node3D) -> Transform3D:
-	var xf := Transform3D.IDENTITY
-	var n: Node = node
-	while n != null and n != self:
-		xf = (n as Node3D).transform * xf
-		n = n.get_parent()
-	return xf
-
-
-func _rebind_swords(offsets: Dictionary) -> void:
-	var att := get_node_or_null(^"PlayerAttachments")
-	if att == null or offsets.is_empty() or not att.has_method("get_swords"):
-		return
-	# PlayerAttachments coloca las espadas un par de frames después de _ready.
-	var waited := 0
-	while not bool(att.get("_setup_done")) and waited < 30:
-		await get_tree().process_frame
-		waited += 1
-	for entry: Dictionary in att.call("get_swords"):
-		var node := entry.get("node") as Node3D
-		if node != null and offsets.has(String(node.name)):
-			entry["offset"] = offsets[String(node.name)]
-
 
 ## Sustituye el modelo de Levi por el del personaje antes de que player.gd
 ## configure animaciones, espadas y equipo.

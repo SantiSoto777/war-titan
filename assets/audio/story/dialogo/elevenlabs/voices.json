@@ -1,0 +1,75 @@
+{
+	"provider": "ElevenLabs",
+	"model_id": "eleven_v4",
+	"note": "Voces japonesas sintéticas del catálogo, elegidas por timbre y entrega. No son clonaciones de los actores de voz originales.",
+	"voices": {
+		"eren_jaeger": {
+			"name": "Sato - Fresh Young Male",
+			"voice_id": "kzpmPsjen3reh7rf4N6r"
+		},
+		"eren_titan": {
+			"name": "Sato - Fresh Young Male",
+			"voice_id": "kzpmPsjen3reh7rf4N6r"
+		},
+		"armin": {
+			"name": "Takeru - Gentle Prince, Warm Storyteller",
+			"voice_id": "mWOVfPBSOPWsUxKpIoEg"
+		},
+		"thomas": {
+			"name": "ShunpeterZ in Japanese",
+			"voice_id": "xCzmclY8XBmbqCHkKo7l"
+		},
+		"connie": {
+			"name": "Oira - Unique anime character",
+			"voice_id": "Mw7z4OZeUftXQhplQJxC"
+		},
+		"jean": {
+			"name": "Hiro",
+			"voice_id": "LkxgWNXg09opQYOR7Dlc"
+		},
+		"marco": {
+			"name": "Takumi - Bilingual JP/EN Narrator",
+			"voice_id": "Flf4paIelSY9NbDd3kiG"
+		},
+		"reiner": {
+			"name": "Yuya - Deep, Warm Japanese Narrator",
+			"voice_id": "Zhy8a4lYlr7RVxcnOsK9"
+		},
+		"bertholdt": {
+			"name": "Toshimasa Hashimoto - Clear Narrator",
+			"voice_id": "vs2PGwcYSFgxPMl1rIa1"
+		},
+		"levi": {
+			"name": "Akashi - Calm Japanese Male Narrator",
+			"voice_id": "iJL2p2UtBx40mFstMwK8"
+		},
+		"ian": {
+			"name": "narutotaro",
+			"voice_id": "z9NIxwy5PWgAmYVmIWPU"
+		},
+		"mitabi": {
+			"name": "Shohei - Calm, Clear, Trustworthy",
+			"voice_id": "rYk4nEA3O94B8lVCHRXB"
+		},
+		"pixis": {
+			"name": "Hdo – Native Japanese | Mature & Natural",
+			"voice_id": "FZ6LarUCnGuLD5LJq0jP"
+		},
+		"annie": {
+			"name": "Honoka - Clear & Composed",
+			"voice_id": "5I5dvUIAoHkJi5p41hL1"
+		},
+		"mikasa": {
+			"name": "Chihiro – Calm Mid-Low Female Voice",
+			"voice_id": "Ol5Qb9bUqOrBVYTa8Sa1"
+		},
+		"sasha": {
+			"name": "Unya - Sweet & Expressive Japanese Voice",
+			"voice_id": "OPMFuXBnkGNrWUx7xtZY"
+		},
+		"rico": {
+			"name": "Hana – Japanese Social Media & UGC Voice",
+			"voice_id": "P85Ck7s3ztttEfam556O"
+		}
+	}
+}

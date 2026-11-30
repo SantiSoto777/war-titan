@@ -101,6 +101,10 @@ func spawn_player(choice: String, spawn_transform: Transform3D) -> Node3D:
 	# Levi y Eren (escenas propias) también tienen sus estadísticas.
 	if ROSTER.HERO_STATS.has(choice) and player.has_method("apply_character_stats"):
 		player.call("apply_character_stats", ROSTER.HERO_STATS[choice])
+	# Solo Levi ignora la velocidad mínima del corte de nuca; el resto de
+	# personajes (cadetes y Eren) siguen necesitando golpear a cierta velocidad.
+	if choice == "levi":
+		player.set_meta("nape_speed_exempt", true)
 
 	_refresh_titan_references(player)
 

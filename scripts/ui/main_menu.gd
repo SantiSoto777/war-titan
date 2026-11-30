@@ -36,6 +36,15 @@ func _ready() -> void:
 	_show_main()
 	_setup_settings_ui()
 	_build_keybinds()
+	_fit_to_viewport()
+	if not get_viewport().size_changed.is_connected(_fit_to_viewport):
+		get_viewport().size_changed.connect(_fit_to_viewport)
+
+
+## Con stretch desactivado el viewport crece en pantalla completa; escalar la
+## raíz evita que los botones se vean pequeños sin tocar `project.godot`.
+func _fit_to_viewport() -> void:
+	UIFIT.fit(self)
 
 
 func _setup_menu_music() -> void:
@@ -350,13 +359,14 @@ var _roster_stats: VBoxContainer = null
 
 const ROSTER := preload("res://scripts/personajes/aot_roster.gd")
 const AOT := preload("res://scripts/ui/aot_theme.gd")
+const UIFIT := preload("res://scripts/ui/ui_fit.gd")
 const TROST_SCENE := "res://scenes/historia/trost.tscn"
 const LEVI_PORTRAIT := "res://assets/ui/retratos/LEVI CHARACTER.jpg"
 const EREN_PORTRAIT := "res://assets/ui/retratos/EREN CHARACTER.jpg"
 
 const CHARACTER_INFO := {
-	"levi": "LEVI ACKERMAN — El soldado más fuerte de la humanidad.\nODM rápido · Combo de 4 golpes · Giro taladro en el aire · Ejecución de nuca · Volteretas.",
-	"eren": "EREN JAEGER — Puede convertirse en titán (G).\nODM en forma humana · Titán: puñetazos, patadas (clic der.) y guardia (F).",
+	"levi": "LEVI ACKERMAN — El mejor personaje: ejecuta la nuca de cualquier titán al instante.\nODM rápido · Combo de 4 golpes · Giro taladro · Daño corporal normal · Volteretas.",
+	"eren": "EREN JAEGER — H alterna humano/titán; ya transformado, G ruge y detiene a los titanes.\nTitán: puñetazos, patadas (clic der.) y guardia (F).",
 }
 
 
@@ -515,12 +525,12 @@ func _serif_font(bold: bool = true) -> SystemFont:
 
 func _roster_entry(id: String) -> Dictionary:
 	if id == "levi":
-		return {"name": "LEVI ACKERMAN", "rank": "Capitán · Cuerpo de Exploración", "desc": "El soldado más fuerte de la humanidad.",
-			"ability_name": "COMBOS Y EJECUCIÓN", "ability_desc": "Combo de 4 golpes, giro taladro en el aire y ejecución de nuca.",
+		return {"name": "LEVI ACKERMAN", "rank": "Capitán · EL MEJOR", "desc": "El soldado más fuerte: su corte de nuca es letal al instante.",
+			"ability_name": "EJECUCIÓN DE NUCA + COMBOS", "ability_desc": "Corte de nuca instantáneo; en el resto del cuerpo el daño es normal. Combo de 4 golpes y giro taladro.",
 			"stats": ROSTER.HERO_STATS["levi"]}
 	if id == "eren":
-		return {"name": "EREN (TITÁN DE ATAQUE)", "rank": "Cuerpo de Exploración", "desc": "Puede convertirse en titán con G.",
-			"ability_name": "TRANSFORMACIÓN", "ability_desc": "Titán: puñetazos, patadas (clic der.) y guardia (F).",
+		return {"name": "EREN (TITÁN DE ATAQUE)", "rank": "Cuerpo de Exploración", "desc": "H transforma; en forma titán G ruge y frena a los titanes.",
+			"ability_name": "RUGIDO", "ability_desc": "Titán: G inmoviliza a los titanes cercanos durante unos segundos. H vuelve a humano.",
 			"stats": ROSTER.HERO_STATS["eren"]}
 	return ROSTER.info(id)
 
@@ -672,6 +682,8 @@ func _select_roster(id: String) -> void:
 	for c in _roster_stats.get_children():
 		c.queue_free()
 	var stats: Dictionary = e.get("stats", {})
+	var stat_values: Array = stats.values()
+	var stat_max := maxf(1.7, float(stat_values.max())) if not stat_values.is_empty() else 1.7
 	for pair: Array in [["VIDA", "health"], ["VELOCIDAD", "speed"], ["GANCHOS", "hook"], ["GAS", "gas"], ["ATAQUE", "damage"]]:
 		var row := HBoxContainer.new()
 		var l := Label.new()
@@ -681,7 +693,7 @@ func _select_roster(id: String) -> void:
 		row.add_child(l)
 		var bar := ProgressBar.new()
 		bar.min_value = 0.0
-		bar.max_value = 1.7
+		bar.max_value = stat_max
 		bar.value = float(stats.get(pair[1], 1.0))
 		bar.show_percentage = false
 		bar.custom_minimum_size = Vector2(170, 16)

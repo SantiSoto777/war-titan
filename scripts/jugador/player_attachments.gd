@@ -10,17 +10,17 @@ extends Node
 const SWORD_HITBOX_SCRIPT := preload("res://scripts/jugador/sword_hitbox.gd")
 
 @export_group("Espadas")
-## Si no se encuentra ningún nodo "sword", crea dos con el modelo de espada.
+## Si no se encuentra ningún nodo "sword", crea dos con la espada nativa.
 @export var auto_create_swords: bool = true
-@export var sword_scene: PackedScene = preload("res://assets/odm/aot__ultrahard_steel__anti-titan_sword.glb")
-## Escala del modelo de espada creado automáticamente (el modelo original mide ~20 unidades).
-@export var sword_scale: float = 0.06
+@export var sword_scene: PackedScene = preload("res://scenes/personajes/anti_titan_sword.tscn")
+## Escala en metros de la espada nativa.
+@export var sword_scale: float = 1.0
 ## Ajuste fino de la espada creada automáticamente, en espacio de la mano.
 @export var sword_position_offset: Vector3 = Vector3.ZERO
 @export var sword_rotation_offset_degrees: Vector3 = Vector3.ZERO
-## Punto del modelo que se coloca en la mano (unidades del modelo).
-## Vector3.ZERO = automático (detecta la empuñadura).
-@export var sword_grip_offset: Vector3 = Vector3.ZERO
+## Punto de la empuñadura que se alinea con el centro de la mano.
+## Vector3.ZERO = automático (detecta el agarre a partir de la geometría).
+@export var sword_grip_offset: Vector3 = Vector3(0.0, 0.063, 0.0)
 @export var sword_damage: float = 10.0
 @export var sword_attack_duration: float = 0.35
 @export var attack_mask: int = 4
@@ -311,16 +311,15 @@ func _setup_swords() -> void:
 
 	var found := _find_named_nodes(_player, "sword")
 
-	# También puede que el usuario las haya dejado fuera del jugador.
+	# Sustituye los renders importados por las espadas nativas para que las
+	# animaciones no arrastren su jerarquía ni su escala defectuosa.
+	if auto_create_swords:
+		for imported_sword in found:
+			imported_sword.visible = false
+		_create_default_sword(true)
+		_create_default_sword(false)
+		return
 	if found.is_empty():
-		var root := get_tree().current_scene
-		if root != null and root != _player:
-			found = _find_named_nodes(root, "sword")
-
-	if found.is_empty():
-		if auto_create_swords:
-			_create_default_sword(true)
-			_create_default_sword(false)
 		return
 
 	var left_taken := false
@@ -376,6 +375,8 @@ func _bind_sword(sword: Node3D, side: int) -> void:
 	var offset := rest.affine_inverse() * sword.global_transform
 
 	var hitbox := _ensure_hitbox(sword)
+	sword.visible = _blades_deployed
+	hitbox.monitoring = _blades_deployed
 
 	_swords.append({
 		"node": sword,

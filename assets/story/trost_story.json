@@ -1,6 +1,6 @@
 {
 	"title": "El arco de Trost",
-	"narrator_voice_note": "Voz del narrador: si existe assets/audio/story/ja/<id>.(ogg|mp3|wav) se usa la voz japonesa y el texto 'es' sale como subtítulo; si no, la voz española de tools/generate_story_narration.ps1. La lista de líneas para grabar está en assets/story/NARRACION_JAPONES.md.",
+	"narrator_voice_note": "Voz del narrador: el juego prioriza assets/audio/story/heygen/ja/<id>.wav; si falta, usa assets/audio/story/elevenlabs/ja/<id>.*, luego assets/audio/story/ja/<id>.* y después assets/audio/story/narrador/<id>.wav. El texto 'es' aparece como subtítulo.",
 	"narration": {
 		"p1": {
 			"ja": "850年。百年前、人類は巨人から逃れるため、マリア、ローゼ、シーナ、三重の巨大な壁の中に閉じこもった。",
@@ -184,112 +184,112 @@
 			"ja": "俺は憲兵団に入って、内地で安全に暮らすんだ。",
 			"es": "Yo me voy a la Policía Militar. A vivir tranquilo en el interior.",
 			"romaji": "ore wa kenpeidan ni haitte, naichi de anzen ni kurasunda.",
-			"voice": "res://assets/audio/story/dialogo/jean_p.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/jean_p.mp3"
 		},
 		"eren_p": {
 			"who": "eren_jaeger",
 			"ja": "内地に逃げるのか？ 俺は調査兵団に入る。",
 			"es": "¿Huir al interior? Yo me uno al Cuerpo de Exploración.",
 			"romaji": "naichi ni nigeru no ka? ore wa chousa heidan ni hairu.",
-			"voice": "res://assets/audio/story/dialogo/eren_p.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/eren_p.mp3"
 		},
 		"armin_p": {
 			"who": "armin",
 			"ja": "エレン…僕も一緒に行くよ。",
 			"es": "Eren… yo iré contigo.",
 			"romaji": "eren... boku mo issho ni iku yo.",
-			"voice": "res://assets/audio/story/dialogo/armin_p.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/armin_p.mp3"
 		},
 		"salute": {
 			"who": "eren_jaeger",
 			"ja": "心臓を捧げよ！",
 			"es": "¡Entregad vuestro corazón!",
 			"romaji": "shinzou wo sasageyo!",
-			"voice": "res://assets/audio/story/dialogo/salute.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/salute.mp3"
 		},
 		"thomas_c1": {
 			"who": "thomas",
 			"ja": "エレン、本当に調査兵団に行くのか？",
 			"es": "Eren, ¿de verdad vas a pedir la Exploración?",
 			"romaji": "eren, hontou ni chousa heidan ni iku no ka?",
-			"voice": "res://assets/audio/story/dialogo/thomas_c1.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/thomas_c1.mp3"
 		},
 		"connie_c1": {
 			"who": "connie",
 			"ja": "な、なんだ今の…雷か？",
 			"es": "¿Q-qué ha sido eso? ¿Un rayo?",
 			"romaji": "na, nanda ima no... kaminari ka?",
-			"voice": "res://assets/audio/story/dialogo/connie_c1.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/connie_c1.mp3"
 		},
 		"sasha_c1": {
 			"who": "sasha",
 			"ja": "門が…門が壊されました！",
 			"es": "¡La puerta… ha destrozado la puerta!",
 			"romaji": "mon ga... mon ga kowasaremashita!",
-			"voice": "res://assets/audio/story/dialogo/sasha_c1.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/sasha_c1.mp3"
 		},
 		"eren_c1": {
 			"who": "eren_jaeger",
 			"ja": "あいつだ…！ 俺たちの故郷を奪ったやつだ！ 今度は逃がさねえ！",
 			"es": "¡Es él… el que nos quitó nuestro hogar! ¡Esta vez no se me escapa!",
 			"romaji": "aitsu da...! oretachi no kokyou wo ubatta yatsu da! kondo wa nigasanee!",
-			"voice": "res://assets/audio/story/dialogo/eren_c1.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/eren_c1.mp3"
 		},
 		"eren_c2": {
 			"who": "eren_jaeger",
 			"ja": "第34班、前進！ 巨人を一匹も通すな！",
 			"es": "¡Escuadrón 34, adelante! ¡Que no pase ni un titán!",
 			"romaji": "dai sanjuuyon han, zenshin! kyojin wo ippiki mo toosu na!",
-			"voice": "res://assets/audio/story/dialogo/eren_c2.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/eren_c2.mp3"
 		},
 		"thomas_c2": {
 			"who": "thomas",
 			"ja": "エレン、奇行種だ！ うわあああっ！",
 			"es": "¡Eren, un anormal! ¡Aaaah!",
 			"romaji": "eren, kikoushu da! uwaaa!",
-			"voice": "res://assets/audio/story/dialogo/thomas_c2.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/thomas_c2.mp3"
 		},
 		"eren_c2b": {
 			"who": "eren_jaeger",
 			"ja": "トーマス！！ …駆逐してやる！ 一匹残らず！",
 			"es": "¡¡Thomas!! …¡Os voy a exterminar! ¡A todos!",
 			"romaji": "toomasu! ...kuchiku shite yaru! ippiki nokorazu!",
-			"voice": "res://assets/audio/story/dialogo/eren_c2b.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/eren_c2b.mp3"
 		},
 		"armin_c2": {
 			"who": "armin",
 			"ja": "エレン！ エレーン！！",
 			"es": "¡Eren! ¡¡EREEEN!!",
 			"romaji": "eren! ereeen!",
-			"voice": "res://assets/audio/story/dialogo/armin_c2.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/armin_c2.mp3"
 		},
 		"jean_c3": {
 			"who": "jean",
 			"ja": "おい…あの巨人、巨人を殺してるぞ！",
 			"es": "Eh… ¡ese titán está matando a los otros titanes!",
 			"romaji": "oi... ano kyojin, kyojin wo koroshiteru zo!",
-			"voice": "res://assets/audio/story/dialogo/jean_c3.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/jean_c3.mp3"
 		},
 		"armin_c3": {
 			"who": "armin",
 			"ja": "あの巨人を利用すれば、補給所に入れるかもしれない！",
 			"es": "¡Si lo aprovechamos, podremos llegar al gas del cuartel!",
 			"romaji": "ano kyojin wo riyou sureba, hokyuujo ni haireru kamoshirenai!",
-			"voice": "res://assets/audio/story/dialogo/armin_c3.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/armin_c3.mp3"
 		},
 		"marco_c3": {
 			"who": "connie",
 			"ja": "みんな、今だ！ 補給所へ！",
 			"es": "¡Todos, ahora! ¡Al cuartel!",
 			"romaji": "minna, ima da! hokyuujo e!",
-			"voice": "res://assets/audio/story/dialogo/marco_c3.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/marco_c3.mp3"
 		},
 		"reiner_c3": {
 			"who": "reiner",
 			"ja": "あの巨人…一体何者なんだ。",
 			"es": "Ese titán… ¿qué demonios es?",
 			"romaji": "ano kyojin... ittai nanimono nanda.",
-			"voice": "res://assets/audio/story/dialogo/reiner_c3.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/reiner_c3.mp3"
 		},
 		"annie_c3": {
 			"who": "annie",
@@ -301,165 +301,170 @@
 			"ja": "兵士諸君！ この作戦で、我々は初めて巨人から領土を奪い返す！",
 			"es": "¡Soldados! ¡Con esta operación, por primera vez le arrebataremos terreno a los titanes!",
 			"romaji": "heishi shokun! kono sakusen de, wareware wa hajimete kyojin kara ryoudo wo ubaikaesu!",
-			"voice": "res://assets/audio/story/dialogo/pixis_c4.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/pixis_c4.mp3"
 		},
 		"rico_c4": {
 			"who": "rico",
 			"ja": "あいつが暴走したら、その時は私たちが始末する。",
 			"es": "Si ese chico pierde el control, lo mataremos nosotros.",
 			"romaji": "aitsu ga bousou shitara, sono toki wa watashitachi ga shimatsu suru.",
-			"voice": "res://assets/audio/story/dialogo/rico_c4.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/rico_c4.mp3"
 		},
 		"ian_c4": {
 			"who": "ian",
 			"ja": "班員はエレンを守れ！ 命に代えてもだ！",
 			"es": "¡Escuadrón, proteged a Eren! ¡Aunque nos cueste la vida!",
 			"romaji": "han in wa eren wo mamore! inochi ni kaete mo da!",
-			"voice": "res://assets/audio/story/dialogo/ian_c4.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/ian_c4.mp3"
 		},
 		"mitabi_c4": {
 			"who": "mitabi",
 			"ja": "巨人を壁際へ引きつけろ！ 岩に近づけるな！",
 			"es": "¡Atraed a los titanes hacia la muralla! ¡Que no se acerquen a la roca!",
 			"romaji": "kyojin wo kabegiwa e hikitsukero! iwa ni chikazukeru na!",
-			"voice": "res://assets/audio/story/dialogo/mitabi_c4.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/mitabi_c4.mp3"
 		},
 		"eren_c4": {
 			"who": "eren_titan",
 			"ja": "この岩で…門を塞ぐ！",
 			"es": "Con esta roca… ¡sellaré la puerta!",
 			"romaji": "kono iwa de... mon wo fusagu!",
-			"voice": "res://assets/audio/story/dialogo/eren_c4.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/eren_c4.mp3"
 		},
 		"rico_c4b": {
 			"who": "rico",
 			"ja": "作戦成功だ…！ 黄色の煙弾を上げろ！",
 			"es": "¡La operación ha tenido éxito…! ¡Bengala amarilla!",
 			"romaji": "sakusen seikou da...! kiiro no endan wo agero!",
-			"voice": "res://assets/audio/story/dialogo/rico_c4b.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/rico_c4b.mp3"
 		},
 		"levi_c5": {
 			"who": "levi",
 			"ja": "チッ…ひでえ有様だ。おい、ガキ。そこを動くな。",
 			"es": "Tch. Menudo desastre. Mocoso, no te muevas de ahí.",
 			"romaji": "chi... hidee arisama da. oi, gaki. soko wo ugoku na.",
-			"voice": "res://assets/audio/story/dialogo/levi_c5.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/levi_c5.mp3"
 		},
 		"levi_end": {
 			"who": "levi",
 			"ja": "調査兵団、生存者を捜せ。それと、そのガキを運べ。",
 			"es": "Cuerpo de Exploración, buscad supervivientes. Y que alguien se lleve a este chico.",
 			"romaji": "chousa heidan, seizonsha wo sagase. sore to, sono gaki wo hakobe.",
-			"voice": "res://assets/audio/story/dialogo/levi_end.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/levi_end.mp3"
 		},
 		"connie_help": {
 			"who": "connie",
 			"ja": "エレン！ 助けてくれ、囲まれちまった！",
-			"es": "¡Eren! ¡Ayúdame, me tienen rodeado!"
+			"es": "¡Eren! ¡Ayúdame, me tienen rodeado!",
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/connie_help.mp3"
 		},
 		"connie_thanks": {
 			"who": "connie",
 			"ja": "助かった…借りができたな！ 本部に行くぜ！",
-			"es": "Me has salvado… ¡te debo una! ¡Me voy al cuartel!"
+			"es": "Me has salvado… ¡te debo una! ¡Me voy al cuartel!",
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/connie_thanks.mp3"
 		},
 		"jean_help": {
 			"who": "jean",
 			"ja": "くそっ、ガスがねえ…！ 誰か！",
-			"es": "¡Mierda, no me queda gas…! ¡Que alguien me ayude!"
+			"es": "¡Mierda, no me queda gas…! ¡Que alguien me ayude!",
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/jean_help.mp3"
 		},
 		"jean_thanks": {
 			"who": "jean",
 			"ja": "…あの巨人に助けられたのか？",
-			"es": "…¿Me ha salvado ese titán?"
+			"es": "…¿Me ha salvado ese titán?",
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/jean_thanks.mp3"
 		},
 		"armin_gas": {
 			"who": "armin",
 			"ja": "エレン、ガスが足りない！ 屋根の上の補給用ボンベを集めよう！",
-			"es": "¡Eren, nos falta gas! ¡Recojamos las bombonas de los tejados!"
+			"es": "¡Eren, nos falta gas! ¡Recojamos las bombonas de los tejados!",
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/armin_gas.mp3"
 		},
 		"mikasa_p": {
 			"who": "mikasa",
 			"ja": "エレン、あなたが調査兵団に行くなら、私も行く。",
 			"es": "Eren, si tú vas a la Exploración, yo también.",
 			"romaji": "eren, anata ga chousa heidan ni iku nara, watashi mo iku.",
-			"voice": "res://assets/audio/story/dialogo/mikasa_p.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/mikasa_p.mp3"
 		},
 		"mikasa_c3": {
 			"who": "mikasa",
 			"ja": "私は…強い。だから、戦う！",
 			"es": "Soy fuerte… por eso, lucharé.",
 			"romaji": "watashi wa... tsuyoi. dakara, tatakau!",
-			"voice": "res://assets/audio/story/dialogo/mikasa_c3.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/mikasa_c3.mp3"
 		},
 		"mikasa_c4": {
 			"who": "mikasa",
 			"ja": "エレンは私が守る。",
 			"es": "Yo protegeré a Eren.",
 			"romaji": "eren wa watashi ga mamoru.",
-			"voice": "res://assets/audio/story/dialogo/mikasa_c4.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/mikasa_c4.mp3"
 		},
 		"thomas_c2b": {
 			"who": "thomas",
 			"ja": "離せ！ エレン！！ 助けてくれ！！",
 			"es": "¡Suéltame! ¡¡Eren!! ¡¡Ayuda!!",
 			"romaji": "hanase! eren!! tasukete kure!!",
-			"voice": "res://assets/audio/story/dialogo/thomas_c2b.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/thomas_c2b.mp3"
 		},
 		"marco_m1": {
 			"who": "marco",
 			"ja": "ライナー、ベルトルト…今の話は何だ？ 鎧の巨人…？",
 			"es": "Reiner, Bertholdt… ¿de qué estabais hablando? ¿El Titán Acorazado…?",
 			"romaji": "rainaa, berutoruto... ima no hanashi wa nan da? yoroi no kyojin...?",
-			"voice": "res://assets/audio/story/dialogo/marco_m1.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/marco_m1.mp3"
 		},
 		"reiner_m1": {
 			"who": "reiner",
 			"ja": "すまない、マルコ。話されるわけにはいかない。",
 			"es": "Lo siento, Marco. No podemos dejar que lo cuentes.",
 			"romaji": "sumanai, maruko. hanasareru wake ni wa ikanai.",
-			"voice": "res://assets/audio/story/dialogo/reiner_m1.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/reiner_m1.mp3"
 		},
 		"annie_m1": {
 			"who": "annie",
 			"ja": "…立体機動装置を外す。早く。",
 			"es": "…Su equipo de maniobras. Rápido.",
 			"romaji": "...rittai kidou souchi wo hazusu. hayaku.",
-			"voice": "res://assets/audio/story/dialogo/annie_m1.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/annie_m1.mp3"
 		},
 		"marco_m2": {
 			"who": "marco",
 			"ja": "アニ！ なんで…！ 待ってくれ！ まだ話し合ってないだろ！",
 			"es": "¡Annie! ¿Por qué…? ¡Esperad! ¡Todavía podemos hablarlo!",
 			"romaji": "ani! nande...! matte kure! mada hanashiatte nai daro!",
-			"voice": "res://assets/audio/story/dialogo/marco_m2.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/marco_m2.mp3"
 		},
 		"bertholdt_m1": {
 			"who": "bertholdt",
 			"ja": "ライナー…来るぞ。",
 			"es": "Reiner… ya viene.",
 			"romaji": "rainaa... kuru zo.",
-			"voice": "res://assets/audio/story/dialogo/bertholdt_m1.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/bertholdt_m1.mp3"
 		},
 		"armin_c2a": {
 			"who": "armin",
 			"ja": "は、放せ…！ いやだ…！ エレン…！",
 			"es": "¡Suéltame…! ¡No…! ¡Eren…!",
 			"romaji": "ha, hanase...! iya da...! eren...!",
-			"voice": "res://assets/audio/story/dialogo/armin_c2a.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/armin_c2a.mp3"
 		},
 		"eren_armin": {
 			"who": "eren_jaeger",
 			"ja": "アルミン！ こんな所で死なせてたまるか！",
 			"es": "¡No voy a dejar que mueras aquí, Armin!",
 			"romaji": "arumin! konna tokoro de shinasete tamaru ka!",
-			"voice": "res://assets/audio/story/dialogo/eren_armin.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/eren_armin.mp3"
 		},
 		"eren_rock": {
 			"who": "eren_titan",
 			"ja": "うおおおおおおっ！！",
 			"es": "¡¡GRAAAAAAH!!",
 			"romaji": "uooooooo!!",
-			"voice": "res://assets/audio/story/dialogo/eren_rock.wav"
+			"voice": "res://assets/audio/story/dialogo/elevenlabs/eren_rock.mp3"
 		}
 	}
 }

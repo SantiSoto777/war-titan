@@ -16,6 +16,7 @@ const TITAN_SCALES := [9.0, 10.0, 9.0, 9.5, 10.0, 9.0, 9.5, 9.0]
 const BOSS_SCENE := "res://scenes/titanes/TITAN3.tscn"
 const BOSS_SCALE := 19.0
 const MENU_SCENE := "res://scenes/ui/main_menu.tscn"
+const WallSpawn := preload("res://scripts/mundo/wall_spawn.gd")
 
 @export var total_waves: int = 10
 @export var max_alive: int = 5
@@ -33,10 +34,12 @@ var _boss: Node3D = null
 var _boss_spawned: bool = false
 var _world: Node3D
 var _bounds: Rect2 = Rect2(-195, -225, 390, 380)
+var _area_check_left: float = 0.0
 var _ui: CanvasLayer
 var _top: Label
 var _banner: Label
 var _banner_div: Control
+var _banner_tween: Tween = null
 const AOT := preload("res://scripts/ui/aot_theme.gd")
 var _sub: Label
 var _counter: int = 0
@@ -77,8 +80,13 @@ func _hook_player() -> void:
 func _on_player_died() -> void:
 	if get_tree().get_first_node_in_group("death_screen") != null:
 		return
+	if _banner_tween != null and _banner_tween.is_valid():
+		_banner_tween.kill()
+	_banner_tween = null
 	_banner.modulate.a = 0.0
 	_sub.modulate.a = 0.0
+	if _banner_div != null:
+		_banner_div.modulate.a = 0.0
 	var ds := CanvasLayer.new()
 	ds.set_script(DEATH_SCREEN)
 	ds.set("player", _player())
@@ -116,7 +124,11 @@ func _process(delta: float) -> void:
 	if get_tree().paused:
 		return
 	var before := _alive.size()
-	_alive = _alive.filter(func(t: Variant) -> bool: return is_instance_valid(t) and not bool((t as Node).get("is_dead")))
+	_alive = _alive.filter(func(t: Variant) -> bool:
+		if not is_instance_valid(t):
+			return false
+		var dead: Variant = (t as Node).get("is_dead")
+		return dead == null or not bool(dead))
 	kills += before - _alive.size()
 	match _state:
 		"start", "break":
@@ -127,6 +139,10 @@ func _process(delta: float) -> void:
 				_next_wave()
 		"fight":
 			_spawn_cd -= delta
+			_area_check_left -= delta
+			if _area_check_left <= 0.0:
+				_area_check_left = 1.0
+				_keep_titans_inside()
 			if _to_spawn > 0 and _alive.size() < max_alive and _spawn_cd <= 0.0:
 				_spawn_cd = 1.2
 				_to_spawn -= 1
@@ -158,8 +174,9 @@ func _next_wave() -> void:
 	_to_spawn = wave
 	_state = "fight"
 	_spawn_cd = 0.0
+	_area_check_left = 0.0
 	_show_banner("OLEADA %d" % wave, "%d titán%s" % [wave, "" if wave == 1 else "es"])
-	_sfx("roar")
+	_sfx_stomp()
 
 
 func _wave_cleared() -> void:
@@ -181,28 +198,43 @@ func _wave_cleared() -> void:
 # TITANES
 # ==========================================
 
+## La muralla del mapa grande es un arco (forest.gd), no un rectángulo:
+## centro (0,-312) y radio 478. WallSpawn valida ese arco y el suelo antes
+## de devolver cualquier punto; aquí solo se pasan el mundo y los límites.
+
+func _inside_walls(p: Vector2) -> bool:
+	return WallSpawn.inside_walls(p)
+
+
+func _ground_position(x: float, z: float, origin: Vector3, min_d: float) -> Variant:
+	return WallSpawn.ground_position(_world, x, z, origin, min_d)
+
+
 func _spawn_point(min_d: float, max_d: float) -> Vector3:
+	return WallSpawn.spawn_point(_world, _player(), _bounds, min_d, max_d)
+
+
+## Si un titán acaba fuera del área jugable (o en el cauce), lo devuelve a un
+## punto seguro. Sin esto, un solo titán inalcanzable mantiene `left > 0` y la
+## oleada —típicamente la 6, con 6 titanes y tope de 5 vivos— nunca avanza.
+func _keep_titans_inside() -> void:
 	var p := _player()
-	var origin := p.global_position if p != null else Vector3.ZERO
-	var space := _world.get_world_3d().direct_space_state
-	for i in 30:
-		var a := randf() * TAU
-		var d := randf_range(min_d, max_d)
-		var x := clampf(origin.x + cos(a) * d, _bounds.position.x, _bounds.end.x)
-		var z := clampf(origin.z + sin(a) * d, _bounds.position.y, _bounds.end.y)
-		var q := PhysicsRayQueryParameters3D.create(Vector3(x, 300, z), Vector3(x, -50, z))
-		q.collision_mask = 1
-		var hit := space.intersect_ray(q)
-		if hit.is_empty():
+	for t in _alive:
+		if not is_instance_valid(t):
 			continue
-		var y := float(hit["position"].y)
-		# A ras de suelo (calles, plazas, campo), no sobre un tejado.
-		if y > 2.0:
+		var titan := t as Node3D
+		if titan == null:
 			continue
-		var pos := Vector3(x, y, z)
-		if pos.distance_to(origin) >= min_d * 0.7:
-			return pos
-	return origin + Vector3(min_d, 0, 0)
+		var xz := Vector2(titan.global_position.x, titan.global_position.z)
+		if WallSpawn.inside_playable(xz) \
+				and titan.global_position.y >= WallSpawn.MIN_GROUND_Y - 2.0 \
+				and titan.global_position.y <= 20.0:
+			continue
+		var dest := _spawn_point(60.0, 100.0)
+		titan.global_position = dest
+		if "velocity" in titan:
+			titan.set("velocity", Vector3.ZERO)
+		TitanFX.steam(get_tree(), dest + Vector3.UP * 4.0, 6.0, 1.0)
 
 
 func _spawn_titan() -> void:
@@ -253,6 +285,8 @@ func _start_boss() -> void:
 		boss.call("_wake_boss")
 	TitanFX.steam(get_tree(), pos + Vector3.UP * 10.0, 30.0, 3.0, 4.0)
 	_boss = boss
+	# Que cuente también en los "titanes abatidos" del subtítulo de muerte.
+	_alive.append(boss)
 	_boss_spawned = true
 
 
@@ -417,7 +451,10 @@ func _show_banner(title: String, sub: String, hold: float = 2.2) -> void:
 	_banner.text = title
 	_sub.text = sub
 	_banner.scale = Vector2(1.4, 1.4)
+	if _banner_tween != null and _banner_tween.is_valid():
+		_banner_tween.kill()
 	var tw := create_tween().set_parallel(true)
+	_banner_tween = tw
 	tw.tween_property(_banner, "modulate:a", 1.0, 0.25)
 	tw.tween_property(_sub, "modulate:a", 1.0, 0.35)
 	tw.tween_property(_banner_div, "modulate:a", 1.0, 0.35)
@@ -428,7 +465,7 @@ func _show_banner(title: String, sub: String, hold: float = 2.2) -> void:
 	tw.parallel().tween_property(_banner_div, "modulate:a", 0.0, 0.5)
 
 
-func _sfx(_sfx_name: String) -> void:
+func _sfx_stomp() -> void:
 	var snd := get_node_or_null("/root/AotSound")
 	if snd != null:
 		snd.call("play", "stomp", 2.0, 0.6, 0.0)

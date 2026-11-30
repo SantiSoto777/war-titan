@@ -18,6 +18,8 @@ const REMAPPABLE_ACTIONS := [
 	"attack",
 	"attack_heavy",
 	"transform",
+	"eren_transform",
+	"roar",
 ]
 
 const ACTION_LABELS := {
@@ -32,7 +34,9 @@ const ACTION_LABELS := {
 	"hook_right": "Gancho derecho",
 	"attack": "Atacar (clic izquierdo)",
 	"attack_heavy": "Atacar fuerte (clic derecho)",
-	"transform": "Transformarse (Eren)",
+	"transform": "Habilidad (cadetes)",
+	"eren_transform": "Transformarse (Eren, H)",
+	"roar": "Rugido de Eren (G)",
 }
 
 ## Calidad gráfica. AUTO elige BAJO en GPUs integradas (Intel UHD/Iris,

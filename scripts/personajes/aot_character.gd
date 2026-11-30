@@ -17,6 +17,8 @@ signal died
 
 const AnimLib := preload("res://scripts/personajes/aot_anim_library.gd")
 const PROPULSOR := "res://assets/odm/propulsor.glb"
+const SWORD_SCENE := preload("res://scenes/personajes/anti_titan_sword.tscn")
+const SWORD_SCRIPT := preload("res://scripts/personajes/anti_titan_sword.gd")
 ## Equipo de maniobras propio (editable en el editor), ajustado a cada cuerpo.
 const ODM_SCENE := "res://scenes/personajes/equipo_odm.tscn"
 var _gear: Node3D = null
@@ -56,6 +58,8 @@ var _look_at: Vector3 = Vector3.INF
 var _head_area: Area3D
 var _body_area: Area3D
 var _bones: Dictionary = {}
+var _hand_swords: Array[Dictionary] = []
+var _swords_visible: bool = true
 
 
 func _ready() -> void:
@@ -76,6 +80,7 @@ func _ready() -> void:
 	if anim != null and skeleton != null:
 		anim.add_animation_library(&"aot", AnimLib.library_for(anim, skeleton))
 		anim.playback_default_blend_time = 0.2
+	process_priority = 100
 	for key in ["Hips", "Spine2", "Head", "LeftArm", "LeftForeArm", "RightArm", "RightForeArm", "LeftHand", "RightHand", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"]:
 		_bones[key] = _bone(key)
 	_build_collision()
@@ -85,6 +90,8 @@ func _ready() -> void:
 	play(&"idle")
 	if signature_pose != "":
 		set_pose(signature_pose)
+	if odm_gear:
+		_attach_hand_swords()
 
 
 func _bone(suffix: String) -> int:
@@ -630,6 +637,59 @@ func _process(_delta: float) -> void:
 			clear_pose()
 	if _pose != "" and not is_dead and (not _flying or _pose == "fly"):
 		_apply_pose()
+	_sync_hand_swords()
+
+
+func _hand_transform(bone_idx: int) -> Transform3D:
+	if skeleton == null or bone_idx < 0:
+		return global_transform
+	var world := skeleton.global_transform * skeleton.get_bone_global_pose(bone_idx)
+	return Transform3D(world.basis.orthonormalized(), world.origin)
+
+
+func _attach_hand_swords() -> void:
+	if skeleton == null:
+		return
+	var alignment: Basis = SWORD_SCRIPT.hand_alignment()
+	var grip: Vector3 = SWORD_SCRIPT.grip_point()
+	for side: Array in [["LeftHand", "left"], ["RightHand", "right"]]:
+		var bone_idx := _bone(String(side[0]))
+		if bone_idx < 0:
+			continue
+		var sword := SWORD_SCENE.instantiate() as Node3D
+		if sword == null:
+			continue
+		sword.name = "StorySword_" + String(side[1])
+		add_child(sword)
+		sword.visible = _swords_visible
+		var hand := _hand_transform(bone_idx)
+		var basis := hand.basis * alignment
+		var desired := Transform3D(basis, hand.origin - basis * grip)
+		sword.global_transform = desired
+		_hand_swords.append({
+			"node": sword,
+			"bone": bone_idx,
+			"offset": hand.affine_inverse() * desired,
+		})
+
+
+## El reparto de cinemática guarda sus hojas mientras se reproduce la escena.
+func set_swords_visible(value: bool) -> void:
+	_swords_visible = value
+	for entry: Dictionary in _hand_swords:
+		var sword := entry.get("node") as Node3D
+		if sword != null and is_instance_valid(sword):
+			sword.visible = value
+
+
+func _sync_hand_swords() -> void:
+	for entry: Dictionary in _hand_swords:
+		var sword := entry.get("node") as Node3D
+		if sword == null or not is_instance_valid(sword):
+			continue
+		var hand := _hand_transform(int(entry.get("bone", -1)))
+		var offset: Transform3D = entry.get("offset", Transform3D.IDENTITY)
+		sword.global_transform = hand * offset
 
 
 # ==========================================

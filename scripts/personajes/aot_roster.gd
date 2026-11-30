@@ -31,7 +31,8 @@ const USER_PORTRAITS := {
 	"pixis": "PIXIS CHARACTER.jpg",
 }
 
-## stats: multiplicadores sobre el jugador base (Levi = 1.0).
+## stats: multiplicadores sobre el jugador base. Levi es el personaje más
+## fuerte (ejecución de nuca instantánea); Mikasa es la segunda mejor.
 const CAST := {
 	"eren_jaeger": {
 		"name": "EREN JAEGER", "glb": "Eren Jaeger/EREN JAEGER.glb", "faction": "cadete",
@@ -43,10 +44,10 @@ const CAST := {
 	},
 	"mikasa": {
 		"name": "MIKASA ACKERMAN", "glb": "Mikasa Ackerman/MIKASA ACKERMAN.glb", "faction": "cadete",
-		"rank": "Cadete · N.º 1 de la promoción 104",
-		"desc": "La mejor de su promoción. Protegerá a Eren cueste lo que cueste.",
+		"rank": "Cadete · N.º 1 de la promoción 104 · 2.ª mejor",
+		"desc": "La segunda mejor combatiente tras Levi. Protegerá a Eren cueste lo que cueste.",
 		"ability": "ackerman", "ability_name": "PODER ACKERMAN", "ability_desc": "Durante 8 s: daño x2,2, más velocidad y gas infinito.",
-		"stats": {"health": 1.2, "speed": 1.35, "hook": 1.25, "gas": 1.1, "damage": 1.45},
+		"stats": {"health": 1.5, "speed": 1.5, "hook": 1.4, "gas": 1.25, "damage": 1.8},
 		"pose": "",
 	},
 	"armin": {
@@ -187,18 +188,25 @@ const PORTRAIT_ASPECT := 4.0 / 3.0
 static var _framed_portraits: Dictionary = {}
 
 
+static func _load_portrait_texture(path: String) -> Texture2D:
+	# En una exportación los archivos res:// viven dentro del PCK: leer por
+	# ruta absoluta falla. ResourceLoader es la única vía fiable.
+	if ResourceLoader.exists(path):
+		return ResourceLoader.load(path, "Texture2D", ResourceLoader.CACHE_MODE_REUSE) as Texture2D
+	return null
+
+
 static func _framed_portrait(path: String) -> Texture2D:
 	if _framed_portraits.has(path):
 		return _framed_portraits[path]
-	var abs_path := ProjectSettings.globalize_path(path)
-	var img := Image.load_from_file(abs_path)
-	if img == null:
+	var original := _load_portrait_texture(path)
+	if original == null:
 		return null
-	# Los JPG llegan como RGB8; sin convertir, blit_rect no copia nada.
-	if img.get_format() != Image.FORMAT_RGBA8:
-		img.convert(Image.FORMAT_RGBA8)
-	var w := img.get_width()
-	var h := img.get_height()
+	var size := original.get_size()
+	var w := int(size.x)
+	var h := int(size.y)
+	if w <= 0 or h <= 0:
+		return null
 	var target_w := w
 	var target_h := h
 	if float(w) / float(h) < PORTRAIT_ASPECT:
@@ -206,13 +214,15 @@ static func _framed_portrait(path: String) -> Texture2D:
 	elif float(w) / float(h) > PORTRAIT_ASPECT:
 		target_h = roundi(float(w) / PORTRAIT_ASPECT)
 	if target_w == w and target_h == h:
-		var original: Texture2D = null
-		if ResourceLoader.exists(path):
-			original = load(path) as Texture2D
-		if original == null:
-			original = ImageTexture.create_from_image(img)
 		_framed_portraits[path] = original
 		return original
+	# Solo hace falta decodear a Image cuando hay que añadir el marco.
+	var img := original.get_image()
+	if img == null:
+		return null
+	# Los JPG llegan como RGB8; sin convertir, blit_rect no copia nada.
+	if img.get_format() != Image.FORMAT_RGBA8:
+		img.convert(Image.FORMAT_RGBA8)
 	var bg := Color(
 		(img.get_pixel(0, 0).r + img.get_pixel(w - 1, 0).r
 		+ img.get_pixel(0, h - 1).r + img.get_pixel(w - 1, h - 1).r) / 4.0,
@@ -240,13 +250,13 @@ static func portrait(id: String, prefer_user: bool = false) -> Texture2D:
 	var tex := _framed_portrait(p)
 	if tex != null:
 		return tex
-	if ResourceLoader.exists(p):
-		return load(p) as Texture2D
-	return null
+	return _load_portrait_texture(p)
 
 
 ## Estadísticas de los dos personajes que no son cadetes (escenas propias).
+## Levi supera a todo el reparto en las cinco estadísticas; Mikasa queda justo
+## por detrás. Eren compensa con el rugido que detiene a los titanes.
 const HERO_STATS := {
-	"levi": {"health": 1.1, "speed": 1.5, "hook": 1.4, "gas": 1.2, "damage": 1.6},
-	"eren": {"health": 1.8, "speed": 0.8, "hook": 0.9, "gas": 1.0, "damage": 1.5},
+	"levi": {"health": 1.6, "speed": 1.7, "hook": 1.6, "gas": 1.5, "damage": 2.2},
+	"eren": {"health": 1.45, "speed": 0.85, "hook": 0.9, "gas": 1.0, "damage": 1.35},
 }

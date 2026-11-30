@@ -28,9 +28,18 @@ func _ready() -> void:
 	_setup_settings_ui()
 	_build_keybinds()
 	_setup_pause_music()
+	_fit_to_viewport()
+	if not get_viewport().size_changed.is_connected(_fit_to_viewport):
+		get_viewport().size_changed.connect(_fit_to_viewport)
 
 
 const AOT := preload("res://scripts/ui/aot_theme.gd")
+const UIFIT := preload("res://scripts/ui/ui_fit.gd")
+
+
+## Mantiene el panel de pausa y sus botones proporcionados al ventana completa.
+func _fit_to_viewport() -> void:
+	UIFIT.fit(self)
 
 
 ## Diseño estilo AoT: panel centrado con emblema, estandarte y botones de acero.
@@ -207,7 +216,6 @@ func pause_game() -> void:
 
 
 func resume_game() -> void:
-	_ui_click()
 	_waiting_action = &""
 	if pause_music and pause_music.playing:
 		pause_music.stop()
