@@ -14,7 +14,7 @@ const SCENES := [
 	"res://scenes/ui/main_menu.tscn",
 	"res://scenes/ui/pause_menu.tscn",
 ]
-const RUNTIME_ONLY := ["QualityRow"]
+const RUNTIME_ONLY := ["QualityRow", "InvertRow"]
 
 
 func _initialize() -> void:

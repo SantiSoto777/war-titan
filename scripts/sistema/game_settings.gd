@@ -41,20 +41,23 @@ const ACTION_LABELS := {
 
 ## Calidad gráfica. AUTO elige BAJO en GPUs integradas (Intel UHD/Iris,
 ## AMD Vega/Radeon Graphics) y ALTO en tarjetas dedicadas.
-enum Quality { AUTO = -1, LOW = 0, MEDIUM = 1, HIGH = 2 }
+enum Quality { AUTO = -1, LOW = 0, MEDIUM = 1, HIGH = 2, ULTRA = 3 }
 const QUALITY_NAMES := {
 	Quality.AUTO: "Automática",
 	Quality.LOW: "Baja (GPU integrada)",
 	Quality.MEDIUM: "Media",
 	Quality.HIGH: "Alta",
+	Quality.ULTRA: "Ultra (GPU dedicada)",
 }
 ## Escala de render recomendada por calidad (se usa si el jugador no la tocó).
-const QUALITY_RESOLUTION := {Quality.LOW: 0.7, Quality.MEDIUM: 0.85, Quality.HIGH: 1.0}
+const QUALITY_RESOLUTION := {Quality.LOW: 0.7, Quality.MEDIUM: 0.85, Quality.HIGH: 1.0, Quality.ULTRA: 1.0}
 
 var mouse_sensitivity: float = DEFAULT_SENSITIVITY
 var master_volume: float = DEFAULT_VOLUME
 var resolution_scale: float = DEFAULT_RESOLUTION_SCALE
 var quality_setting: int = Quality.AUTO
+## Cámara con el eje vertical invertido (opción de Ajustes).
+var invert_camera_y: bool = false
 ## True si el jugador movió el slider de resolución a mano.
 var resolution_custom: bool = false
 
@@ -95,12 +98,12 @@ func is_integrated_gpu() -> bool:
 ## Calidad real que se aplica (resuelve AUTO).
 func get_quality() -> int:
 	if quality_setting != Quality.AUTO:
-		return clampi(quality_setting, Quality.LOW, Quality.HIGH)
+		return clampi(quality_setting, Quality.LOW, Quality.ULTRA)
 	return Quality.LOW if is_integrated_gpu() else Quality.HIGH
 
 
 func set_quality(value: int) -> void:
-	quality_setting = clampi(value, Quality.AUTO, Quality.HIGH)
+	quality_setting = clampi(value, Quality.AUTO, Quality.ULTRA)
 	if not resolution_custom:
 		resolution_scale = QUALITY_RESOLUTION[get_quality()]
 	apply_graphics()
@@ -117,17 +120,18 @@ func apply_graphics() -> void:
 
 	var vp := _root_viewport()
 	if vp != null:
-		vp.msaa_3d = Viewport.MSAA_DISABLED if q < Quality.HIGH else vp.msaa_3d
+		vp.msaa_3d = Viewport.MSAA_2X if q == Quality.ULTRA else (Viewport.MSAA_DISABLED if q < Quality.HIGH else vp.msaa_3d)
 		# Más agresivo con el LOD automático de las mallas importadas.
-		vp.mesh_lod_threshold = [4.0, 2.0, 1.0][q]
+		vp.mesh_lod_threshold = [4.0, 2.0, 1.0, 0.5][q]
 		vp.use_occlusion_culling = false
 
-	var shadow_size: int = [1024, 2048, 4096][q]
+	var shadow_size: int = [1024, 2048, 4096, 4096][q]
 	RenderingServer.directional_shadow_atlas_set_size(shadow_size, true)
 	var filter: int = [
 		RenderingServer.SHADOW_QUALITY_HARD,
 		RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW,
 		RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+		RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
 	][q]
 	RenderingServer.directional_soft_shadow_filter_set_quality(filter)
 	RenderingServer.positional_soft_shadow_filter_set_quality(filter)
@@ -136,14 +140,14 @@ func apply_graphics() -> void:
 	# miden ~50 m, así que los cortes van más lejos que en el plugin.
 	# Los árboles gigantes miden ~80 m: el LOD se mide desde el centro de su
 	# caja (≈40 m de altura), así que los cortes van lejos.
-	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod1_distance", [100.0, 130.0, 160.0][q])
-	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod2_distance", [200.0, 260.0, 320.0][q])
-	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod_end_distance", [650.0, 0.0, 0.0][q])
+	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod1_distance", [100.0, 130.0, 160.0, 220.0][q])
+	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod2_distance", [200.0, 260.0, 320.0, 420.0][q])
+	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod_end_distance", [650.0, 0.0, 0.0, 0.0][q])
 	# OJO: el plugin agranda cada hoja √(1/proporción). Con 0,1 las hojas
 	# lejanas salían 3,2 veces más grandes y se veían como manchas: se
 	# conserva al menos un 30 % (hojas como mucho 1,8 veces mayores).
-	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod1_ratio", [0.55, 0.6, 0.7][q])
-	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod2_ratio", [0.3, 0.35, 0.4][q])
+	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod1_ratio", [0.55, 0.6, 0.7, 0.8][q])
+	ProjectSettings.set_setting("cosmo_tree_gen/generator/lod2_ratio", [0.3, 0.35, 0.4, 0.5][q])
 
 
 ## El bosque genera LODs en calidad baja y media (en alta se ve a tope).
@@ -165,15 +169,22 @@ func apply_graphics_to_world(root: Node) -> void:
 		if not env.has_meta("orig_fog_density"):
 			env.set_meta("orig_fog_density", env.fog_density)
 			env.set_meta("orig_glow", env.glow_enabled)
-		env.ssao_enabled = env.ssao_enabled and q == Quality.HIGH
-		env.ssil_enabled = env.ssil_enabled and q == Quality.HIGH
-		env.ssr_enabled = env.ssr_enabled and q == Quality.HIGH
-		env.sdfgi_enabled = env.sdfgi_enabled and q == Quality.HIGH
-		env.volumetric_fog_enabled = env.volumetric_fog_enabled and q == Quality.HIGH
+		if not env.has_meta("orig_ssao"):
+			env.set_meta("orig_ssao", env.ssao_enabled)
+			env.set_meta("orig_ssr", env.ssr_enabled)
+			env.set_meta("orig_ssil", env.ssil_enabled)
+			env.set_meta("orig_sdfgi", env.sdfgi_enabled)
+			env.set_meta("orig_vfog", env.volumetric_fog_enabled)
+		# Alta: lo que traiga el mapa. Ultra: además oclusión ambiental y reflejos.
+		env.ssao_enabled = (bool(env.get_meta("orig_ssao")) and q >= Quality.HIGH) or q == Quality.ULTRA
+		env.ssr_enabled = (bool(env.get_meta("orig_ssr")) and q >= Quality.HIGH) or q == Quality.ULTRA
+		env.ssil_enabled = bool(env.get_meta("orig_ssil")) and q >= Quality.HIGH
+		env.sdfgi_enabled = bool(env.get_meta("orig_sdfgi")) and q >= Quality.HIGH
+		env.volumetric_fog_enabled = bool(env.get_meta("orig_vfog")) and q >= Quality.HIGH
 		env.glow_enabled = bool(env.get_meta("orig_glow")) and q > Quality.LOW
 		# La niebla tapa el corte de distancia de la cámara y de los árboles.
 		var fog := float(env.get_meta("orig_fog_density"))
-		env.fog_density = [maxf(fog, 0.0045), maxf(fog, 0.003), fog][q]
+		env.fog_density = [maxf(fog, 0.0045), maxf(fog, 0.003), fog, fog][q]
 		# Mapas sin bosque (Trost) piden menos niebla: se ve el Colosal a lo lejos.
 		if env.has_meta("fog_cap"):
 			env.fog_density = minf(env.fog_density, float(env.get_meta("fog_cap")))
@@ -183,7 +194,7 @@ func apply_graphics_to_world(root: Node) -> void:
 		if not light.has_meta("orig_shadow_distance"):
 			light.set_meta("orig_shadow_distance", light.directional_shadow_max_distance)
 			light.set_meta("orig_shadow_mode", light.directional_shadow_mode)
-		if q == Quality.HIGH:
+		if q >= Quality.HIGH:
 			light.directional_shadow_max_distance = float(light.get_meta("orig_shadow_distance"))
 			light.directional_shadow_mode = int(light.get_meta("orig_shadow_mode"))
 		else:
@@ -222,7 +233,7 @@ func _is_tpc_rig(node: Node) -> bool:
 func _apply_camera_far(node: Node) -> void:
 	if node == null or not is_instance_valid(node):
 		return
-	var far: float = [700.0, 1500.0, 4000.0][get_quality()]
+	var far: float = [700.0, 1500.0, 4000.0, 5000.0][get_quality()]
 	if _is_tpc_rig(node):
 		if float(node.get("far")) > 300.0:
 			node.set("far", far)
@@ -241,7 +252,7 @@ func _apply_tree_quality(tree: Node, q: int) -> void:
 	for lod in [1, 2]:
 		for mi in tree.call("get_meshes", lod):
 			(mi as GeometryInstance3D).cast_shadow = (
-				GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q == Quality.HIGH
+				GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q >= Quality.HIGH
 				else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 
 
@@ -316,7 +327,7 @@ func build_quality_row(after: Node) -> OptionButton:
 	row.add_child(lbl)
 	var opt := OptionButton.new()
 	opt.name = "QualityOption"
-	for value in [Quality.AUTO, Quality.LOW, Quality.MEDIUM, Quality.HIGH]:
+	for value in [Quality.AUTO, Quality.LOW, Quality.MEDIUM, Quality.HIGH, Quality.ULTRA]:
 		opt.add_item(QUALITY_NAMES[value], value + 1)
 	opt.selected = quality_setting + 1
 	opt.item_selected.connect(func(index: int) -> void:
@@ -325,7 +336,30 @@ func build_quality_row(after: Node) -> OptionButton:
 	row.add_child(opt)
 	parent.add_child(row)
 	parent.move_child(row, after.get_index() + 1)
+	_build_invert_row(row)
 	return opt
+
+
+## Fila "Invertir cámara (eje Y)" justo debajo de la calidad gráfica.
+func _build_invert_row(after: Node) -> void:
+	var parent := after.get_parent()
+	if parent.get_node_or_null(^"InvertRow") != null:
+		return
+	var row := HBoxContainer.new()
+	row.name = "InvertRow"
+	var lbl := Label.new()
+	lbl.text = "Invertir cámara (eje Y)"
+	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(lbl)
+	var check := CheckButton.new()
+	check.name = "InvertCheck"
+	check.button_pressed = invert_camera_y
+	check.toggled.connect(func(on: bool) -> void:
+		invert_camera_y = on
+		save_settings())
+	row.add_child(check)
+	parent.add_child(row)
+	parent.move_child(row, after.get_index() + 1)
 
 
 func apply_volume() -> void:
@@ -381,6 +415,7 @@ func save_settings() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio", "master_volume", master_volume)
 	cfg.set_value("controls", "mouse_sensitivity", mouse_sensitivity)
+	cfg.set_value("controls", "invert_camera_y", invert_camera_y)
 	cfg.set_value("graphics", "resolution_scale", resolution_scale)
 	cfg.set_value("graphics", "resolution_custom", resolution_custom)
 	cfg.set_value("graphics", "quality", quality_setting)
@@ -404,6 +439,7 @@ func load_settings() -> void:
 
 	master_volume = float(cfg.get_value("audio", "master_volume", DEFAULT_VOLUME))
 	mouse_sensitivity = float(cfg.get_value("controls", "mouse_sensitivity", DEFAULT_SENSITIVITY))
+	invert_camera_y = bool(cfg.get_value("controls", "invert_camera_y", false))
 	quality_setting = int(cfg.get_value("graphics", "quality", Quality.AUTO))
 	resolution_scale = float(cfg.get_value("graphics", "resolution_scale", DEFAULT_RESOLUTION_SCALE))
 	# Configs antiguas: si el slider ya no estaba al 100 %, se respeta.

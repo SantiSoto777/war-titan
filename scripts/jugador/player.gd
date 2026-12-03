@@ -1209,7 +1209,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_pivot.rotation.y -= motion.relative.x * sens
 
 		var mouse_y: float = motion.relative.y
-		if invert_mouse_y:
+		var invert := invert_mouse_y
+		if _game_settings_node != null and bool(_game_settings_node.get("invert_camera_y")):
+			invert = not invert
+		if invert:
 			mouse_y = -mouse_y
 
 		camera_pitch = clampf(
