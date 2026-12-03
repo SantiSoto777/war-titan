@@ -55,7 +55,8 @@ func _run() -> void:
 	# Desde la calle, 1,5 m delante de la fachada (+Z local de la casa).
 	var front := float(house.get("depth")) * 0.5 + 1.5
 	var origin := house.global_position + Vector3(0, 2.0, 0) + house.global_transform.basis.z * front
-	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(origin, house.global_position + Vector3(0, 2.0, 0)))
+	# Máscara 1, como los ganchos y el jugador (el casco de los titanes va en otra capa).
+	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(origin, house.global_position + Vector3(0, 2.0, 0), 1))
 	_check(not hit.is_empty() and hit["collider"] == house, "las casas tienen colisión")
 
 	var pieces_before := _alive(house)

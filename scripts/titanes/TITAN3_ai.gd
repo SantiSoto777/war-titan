@@ -216,6 +216,8 @@ func _tick_special(delta: float) -> void:
 	if _special == "throw" and not _rocks_thrown and _special_t >= _special_len * 0.55:
 		_throw_rocks()
 	move_and_slide()
+	# El titán ignora el mapa de alturas (rendimiento): se apoya en él aquí.
+	_stand_on_terrain()
 	if _special_t >= _special_len:
 		_end_special()
 

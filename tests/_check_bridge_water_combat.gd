@@ -176,6 +176,9 @@ func _run() -> void:
 				victim = tt
 				break
 	var nape := victim.get_node("Hitboxes/Nape") as Node3D
+	# Quieto mientras se coloca a Levi detrás (el titán ya camina libre: antes
+	# se quedaba atascado contra el mapa de alturas y las piezas de las casas).
+	victim.set_physics_process(false)
 	var back := -victim.global_transform.basis.z
 	back.y = 0
 	player.global_position = nape.global_position + back.normalized() * 4.0 + Vector3(0, 0.5, 0)
@@ -187,6 +190,7 @@ func _run() -> void:
 	await physics_frame
 	Input.action_release("attack")
 	_check(bool(moves.call("is_executing")), "ejecución de nuca iniciada")
+	victim.set_physics_process(true)
 	await _frames(70)
 	_check(bool(victim.get("is_dead")), "la ejecución mata al titán")
 	await create_timer(1.2, true, false, true).timeout
@@ -199,6 +203,9 @@ func _run() -> void:
 	quips.set("_gap_left", 0.0)
 	quips.set("_boss_seen", false)
 	(quips.get("_cooldowns") as Dictionary).clear()
+	# Invulnerable: aquí solo se prueba el diálogo (los titanes ya caminan libres
+	# y podían alcanzar a Levi antes de que el Bestia contestara).
+	player.set("_invulnerability", 30.0)
 	player.global_position = (boss as Node3D).global_position + Vector3(0, 2, 40)
 	for i in 10:
 		await physics_frame

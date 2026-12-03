@@ -59,6 +59,65 @@ func _ready() -> void:
 	add_child(_mesh_instance)
 	_generate()
 	_rebuild_mesh()
+	_build_titan_hull()
+
+
+# ==========================================
+# CASCO PARA TITANES (rendimiento)
+# ==========================================
+## Capa 12: una sola caja por casa solo para los titanes. Antes cada titán
+## (cápsula de ~16 m) chocaba con todas las cajas de cada pieza de las casas
+## cercanas y move_and_slide costaba ~1,5 ms: con 12 titanes el juego se
+## colgaba (WAR_TITAN_AUDIT.md). El jugador sigue usando las piezas.
+const TITAN_HULL_LAYER := 2048
+var titan_hull: StaticBody3D = null
+
+
+## Casa dañada: fuera el casco y los titanes vuelven a chocar con sus piezas,
+## así la van rompiendo trozo a trozo (las casas dañadas son pocas).
+func _drop_titan_hull() -> void:
+	if titan_hull == null or not is_instance_valid(titan_hull):
+		return
+	titan_hull.queue_free()
+	titan_hull = null
+	for t in get_tree().get_nodes_in_group("titan"):
+		if t is PhysicsBody3D and is_instance_valid(t):
+			(t as PhysicsBody3D).remove_collision_exception_with(self)
+
+
+func _build_titan_hull() -> void:
+	if Engine.is_editor_hint():
+		return
+	var box := AABB()
+	var first := true
+	for c in get_children():
+		var cs := c as CollisionShape3D
+		if cs == null or not (cs.shape is BoxShape3D) or cs.disabled:
+			continue
+		var half := (cs.shape as BoxShape3D).size * 0.5
+		for i in 8:
+			var corner := Vector3(half.x if i & 1 else -half.x, half.y if i & 2 else -half.y, half.z if i & 4 else -half.z)
+			var pt := cs.transform * corner
+			if first:
+				box = AABB(pt, Vector3.ZERO)
+				first = false
+			else:
+				box = box.expand(pt)
+	if first:
+		return
+	titan_hull = StaticBody3D.new()
+	titan_hull.name = "CascoTitan"
+	titan_hull.collision_layer = TITAN_HULL_LAYER
+	titan_hull.collision_mask = 0
+	titan_hull.set_meta("building", self)
+	var shape := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	# Un poco más bajo que el tejado: el titán choca con la casa, no se sube.
+	bs.size = Vector3(box.size.x, box.size.y * 0.8, box.size.z)
+	shape.shape = bs
+	shape.position = box.position + Vector3(box.size.x * 0.5, box.size.y * 0.4, box.size.z * 0.5)
+	titan_hull.add_child(shape)
+	add_child(titan_hull)
 
 
 # ==========================================
@@ -358,6 +417,7 @@ func damage_at(global_point: Vector3, radius: float, push: Vector3 = Vector3.ZER
 			broken += 1
 	if broken == 0:
 		return 0
+	_drop_titan_hull()
 	_play_hit_fx(global_point, radius)
 	_settle_unsupported(global_point, push)
 	if _should_collapse():
@@ -453,6 +513,7 @@ func collapse(from: Vector3 = Vector3.INF, push: Vector3 = Vector3.ZERO) -> void
 	if collapsed_down:
 		return
 	collapsed_down = true
+	_drop_titan_hull()
 	if from == Vector3.INF:
 		from = global_position + Vector3.UP * floors * floor_height * 0.5
 	var spawned := 0

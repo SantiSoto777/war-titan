@@ -660,6 +660,13 @@ func _physics_process(delta: float) -> void:
 	if _grabbed != null:
 		_hold_grabbed()
 		return
+	# LOD de IA: lejos del jugador, sin atacar ni perseguir a Eren titán, el
+	# titán piensa 1 de cada `lod_far_interval` pasos de física (con el tiempo
+	# acumulado, para moverse a la misma velocidad real). Con 12 titanes la
+	# física superaba el paso y el juego se colgaba (WAR_TITAN_AUDIT.md).
+	if not _lod_should_think(delta):
+		return
+	delta = _lod_delta
 
 	# Detección barata: `get_form()` solo existe en Eren y devuelve "titan"
 	# mientras está transformado. El resto del juego conserva su ritmo normal.
@@ -691,19 +698,19 @@ func _physics_process(delta: float) -> void:
 			if player != null and is_instance_valid(player):
 				_face_direction(player.global_position - global_position, delta)
 			_play_idle()
-			move_and_slide()
+			_lod_move()
 			return
 
 	# Durante el ataque el titán se queda quieto y el daño sale a mitad del clip.
 	if _attack_time_left > 0.0:
 		_advance_attack(delta)
-		move_and_slide()
+		_lod_move()
 		return
 
 	if player == null or not is_instance_valid(player):
 		_slow_down(delta)
 		_play_idle()
-		move_and_slide()
+		_lod_move()
 		return
 
 	var to_player := player.global_position - global_position
@@ -726,7 +733,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			_play_idle()
 
-	move_and_slide()
+	_lod_move()
 
 	if chasing:
 		# Si se topa con una casa del pueblo, la atraviesa rompiéndola.
@@ -736,6 +743,108 @@ func _physics_process(delta: float) -> void:
 
 ## Cachea el grupo de titanes. Recorrer el árbol 3 veces por frame y por titán
 ## era una de las causas del lag en el bosque.
+## --- LOD de IA por distancia (rendimiento con muchos titanes) ---
+@export_group("Rendimiento")
+## Distancia (m) a partir de la cual el titán piensa menos a menudo.
+@export var lod_far_distance: float = 110.0
+## Cada cuántos pasos de física piensa un titán lejano.
+@export var lod_far_interval: int = 4
+@export_group("")
+var _lod_skip: int = 0
+var _lod_acc: float = 0.0
+var _lod_delta: float = 0.0
+var _lod_steps: int = 1
+
+
+func _lod_should_think(delta: float) -> bool:
+	_lod_acc += delta
+	_lod_skip += 1
+	var far := false
+	if lod_far_interval > 1 and not is_boss and _attack_time_left <= 0.0 and not _aggro_active:
+		var ref: Node3D = player as Node3D if player != null and is_instance_valid(player) else null
+		if ref != null:
+			far = global_position.distance_squared_to(ref.global_position) > lod_far_distance * lod_far_distance
+	if far and _lod_skip < lod_far_interval:
+		return false
+	_lod_steps = _lod_skip
+	_lod_delta = _lod_acc
+	_lod_skip = 0
+	_lod_acc = 0.0
+	return true
+
+
+## move_and_slide() cubriendo los pasos que el titán lejano se ha saltado.
+func _lod_move() -> void:
+	if _lod_steps <= 1:
+		move_and_slide()
+		_stand_on_terrain()
+		return
+	var v := velocity
+	velocity = Vector3(v.x * _lod_steps, v.y * _lod_steps, v.z * _lod_steps)
+	move_and_slide()
+	velocity = velocity / float(_lod_steps)
+	_stand_on_terrain()
+
+
+## --- Suelo: el terreno HTerrain no se usa en la colisión del titán ---
+## Una cápsula de ~16 m contra el mapa de alturas (celdas de 1,25 m) era el
+## 90 % del coste de física: con 12 titanes el juego se colgaba. El titán
+## ignora el cuerpo del terreno y se apoya en su altura con un rayo (barato).
+## Murallas, casas (casco), puentes y otros titanes siguen chocando igual.
+var _terrain: Node = null
+var _terrain_rid := RID()
+
+
+func _ignore_terrain() -> void:
+	if not is_inside_tree():
+		return
+	for n in get_tree().root.find_children("*", "", true, false):
+		var col: Variant = n.get("_collider")
+		if col is Object and (col as Object).get("_body_rid") is RID:
+			_terrain = n
+			_terrain_rid = (col as Object).get("_body_rid")
+			PhysicsServer3D.body_add_collision_exception(get_rid(), _terrain_rid)
+			return
+
+
+## Altura del terreno bajo `pos` (NAN si no hay terreno debajo).
+func _terrain_height(pos: Vector3) -> float:
+	if _terrain == null or not is_instance_valid(_terrain):
+		return NAN
+	# Lectura directa del mapa de alturas: sin rayos, así árboles, farolas o
+	# casas encima no confunden la altura del suelo.
+	if _terrain.has_method("world_to_map") and _terrain.has_method("get_data"):
+		var data: Object = _terrain.call("get_data")
+		if data != null:
+			var mp: Vector3 = _terrain.call("world_to_map", pos)
+			var h := float(data.call("get_interpolated_height_at", mp))
+			var it: Transform3D = _terrain.call("get_internal_transform")
+			return (it * Vector3(mp.x, h, mp.z)).y
+	var space := get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * 40.0, pos + Vector3.DOWN * 80.0, 1)
+	var exclude: Array[RID] = [get_rid()]
+	for i in 4:
+		q.exclude = exclude
+		var hit := space.intersect_ray(q)
+		if hit.is_empty():
+			return NAN
+		if hit.get("collider") == _terrain or hit.get("rid") == _terrain_rid:
+			return float(hit["position"].y)
+		exclude.append(hit["rid"])
+	return NAN
+
+
+func _stand_on_terrain() -> void:
+	if _terrain_rid == RID() or is_on_floor():
+		return
+	var gy := _terrain_height(global_position)
+	if is_nan(gy):
+		return
+	if global_position.y <= gy + 0.02:
+		global_position.y = gy
+		velocity.y = 0.0
+
+
 func _refresh_titan_cache(delta: float) -> void:
 	_titan_cache_left -= delta
 	if _titan_cache_left > 0.0 and not _titan_cache.is_empty():
@@ -1302,6 +1411,7 @@ func _update_stagger(delta: float) -> bool:
 	if _stagger_left <= 0.0 and animation_player != null:
 		animation_player.speed_scale = 1.0
 	move_and_slide()
+	_stand_on_terrain()
 	_smash_slide_collisions()
 	return true
 
@@ -1318,6 +1428,7 @@ func _update_freeze(delta: float) -> bool:
 		animation_player.speed_scale = 0.0
 	_play_idle()
 	move_and_slide()
+	_stand_on_terrain()
 	if _freeze_left <= 0.0 and animation_player != null:
 		animation_player.speed_scale = 1.0
 	return true
@@ -1352,7 +1463,10 @@ func _smash_slide_collisions() -> void:
 	for i in get_slide_collision_count():
 		var col := get_slide_collision(i)
 		var other := col.get_collider() as Node
-		if other == null or not other.is_in_group("aot_building"):
+		# El titán choca con el casco de la casa (una caja); el daño va a la casa.
+		if other != null and other.has_meta("building"):
+			other = other.get_meta("building") as Node
+		if other == null or not is_instance_valid(other) or not other.is_in_group("aot_building"):
 			continue
 		var s := _health_world_scale()
 		var radius := building_smash_radius * clampf(s / 10.0, 0.8, 2.0)
@@ -2016,12 +2130,41 @@ func _model_aabb() -> AABB:
 	return _cached_model_aabb
 
 
+## Capa del casco de las casas (aot_building.gd TITAN_HULL_LAYER).
+const BUILDING_HULL_LAYER := 2048
+const WALL_PROXY_SCRIPT := preload("res://scripts/titanes/titan_wall_proxies.gd")
+
+
+## Murallas: el titán choca con sus cajas simplificadas, no con la malla.
+func _use_wall_proxies() -> void:
+	if not is_inside_tree():
+		return
+	for body in WALL_PROXY_SCRIPT.ensure(get_tree()):
+		if is_instance_valid(body) and body is PhysicsBody3D:
+			add_collision_exception_with(body)
+
+
+## El titán ignora las piezas detalladas de las casas (siguen ahí para el
+## jugador y los ganchos) y choca con su casco: mucho más barato.
+func _ignore_building_detail() -> void:
+	if not is_inside_tree():
+		return
+	for b in get_tree().get_nodes_in_group("aot_building"):
+		var body := b as PhysicsBody3D
+		if body != null and body.get("titan_hull") != null:
+			add_collision_exception_with(body)
+
+
 # Configura el collider físico. Por defecto se ajusta al modelo, pero se puede
 # desactivar (auto_fit_body_collider=false) para editarlo libremente en la escena.
 func _setup_body_collision() -> void:
 	# Asegura colisión entre titanes y con el mundo.
 	collision_layer = titan_collision_layer
-	collision_mask = titan_collision_mask
+	# + capa 12: el casco de cada casa (una caja) en lugar de sus ~30 piezas.
+	collision_mask = titan_collision_mask | BUILDING_HULL_LAYER | WALL_PROXY_SCRIPT.PROXY_LAYER
+	_ignore_building_detail.call_deferred()
+	_ignore_terrain.call_deferred()
+	_use_wall_proxies.call_deferred()
 
 	# Primero la cápsula: el bloqueador del jugador copia su radio. Antes se
 	# creaba el bloqueador con el radio viejo de la escena y luego se cambiaba.

@@ -40,7 +40,9 @@ func _spawn(w: Node, p: Node3D) -> Node3D:
 
 func _run() -> void:
 	get_root().set_meta("game_mode", "arcade")
-	get_root().set_meta("selected_character", "levi")
+	# Mikasa: Levi corta la nuca a cualquier velocidad (regla del juego), así
+	# que la comprobación del corte débil necesita a otro personaje.
+	get_root().set_meta("selected_character", "mikasa")
 	change_scene_to_file("res://scenes/historia/trost.tscn")
 	await _frames(12)
 	var w := current_scene
