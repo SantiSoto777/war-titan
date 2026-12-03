@@ -66,9 +66,12 @@ func _run() -> void:
 		_check(bool(quips.call("say", "tip")), "Levi da un consejo")
 		var voice := quips.get("_voice") as AudioStreamPlayer
 		_check(voice.playing, "suena la voz de Levi")
-		_check(voice.stream != null and (String(voice.stream.resource_path).contains("/real_") or String(voice.stream.resource_path).contains("/voz_")),
+		_check(voice.stream != null and (String(voice.stream.resource_path).contains("/real_") or String(voice.stream.resource_path).contains("/voz_") or String(voice.stream.resource_path).contains("/arcade_voice/")),
 			"Levi usa su voz real (%s)" % (voice.stream.resource_path if voice.stream else "null"))
-		_check(not (quips.get("_ja_label") as Label).visible, "texto japonés oculto con voz real")
+		# Con un clip real al azar el texto japonés no coincide y se oculta; con
+		# la voz por frase de arcade_voice (diseño actual) sí coincide.
+		var per_line := voice.stream != null and String(voice.stream.resource_path).contains("/arcade_voice/")
+		_check(per_line or not (quips.get("_ja_label") as Label).visible, "texto japonés oculto con voz real (o voz por frase)")
 		_check(bool(quips.call("is_showing")), "burbuja visible")
 		var ja := quips.get("_ja_label") as Label
 		print("  burbuja: ", ja.text, " / ", (quips.get("_es_label") as Label).text)
