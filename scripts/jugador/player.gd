@@ -1854,6 +1854,12 @@ func _load_external_animations() -> void:
 		hard_land_animation: String(ORIGINAL_ANIMATION_CLIPS.get(&"Hard_Land", "")),
 		fall_land_animation: String(ORIGINAL_ANIMATION_CLIPS.get(&"Fall_Land", "")),
 		caught_eat_animation: String(ORIGINAL_ANIMATION_CLIPS.get(&"Caught_Eat", "")),
+		# Sin estas entradas se cogía el primer clip del GLB ("Armature|mixamo_com|
+		# Layer0", una pose fija de 0,03 s): al morir o aterrizar el personaje se
+		# quedaba congelado (auditoría WAR_TITAN_AUDIT.md).
+		land_animation: "Fall A Land To Standing Idle 02",
+		death_animation: "DEATH",
+		slide_animation: String(ORIGINAL_ANIMATION_CLIPS.get(&"Slide", "dash")),
 	}
 
 	# Ataque: se registra si hay un clip disponible.

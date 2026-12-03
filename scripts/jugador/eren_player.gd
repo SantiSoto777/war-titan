@@ -1042,13 +1042,41 @@ func _load_animation_from_glb(_path: String, preferred_clip: String = "") -> Ani
 	if preferred_clip.is_empty() or not _cached_form_clips.has(source_name):
 		if _cached_form_clip_names.is_empty():
 			return null
-		source_name = _cached_form_clip_names[0]
+		source_name = _closest_form_clip(preferred_clip)
 
 	var clip := (_cached_form_clips[source_name] as Animation).duplicate() as Animation
 	if clip == null:
 		return null
 	_retarget_animation(clip)
 	return clip
+
+
+## El GLB de Eren no trae todos los clips del de Levi. Antes, si faltaba uno se
+## usaba el PRIMERO del archivo (DEATH): Eren "moría" al aterrizar o deslizarse.
+## Ahora se busca el clip más parecido por tipo de acción.
+func _closest_form_clip(preferred: String) -> StringName:
+	var p := preferred.to_lower()
+	var wanted: Array = []
+	if p.contains("land") or p.contains("rise"):
+		wanted = ["land", "idle"]
+	elif p.contains("dash") or p.contains("slide"):
+		wanted = ["slide", "dash", "run"]
+	elif p.contains("loop") or p.contains("fall"):
+		wanted = ["fall", "jump"]
+	elif p.contains("death") or p.contains("die"):
+		wanted = ["death", "hit", "fall"]
+	elif p.contains("attack") or p.contains("punch"):
+		wanted = ["attack", "punch"]
+	else:
+		wanted = ["idle"]
+	for w: String in wanted:
+		for n in _cached_form_clip_names:
+			if String(n).to_lower().contains(w):
+				return n
+	for n in _cached_form_clip_names:
+		if String(n).to_lower().contains("idle"):
+			return n
+	return _cached_form_clip_names[0]
 
 
 func _clear_animation_library() -> void:
