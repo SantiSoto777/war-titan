@@ -53,6 +53,16 @@
 			],
 			"death": [
 				"death"
+			],
+			"beast_seen": [
+				"beast_seen_1",
+				"beast_seen_2"
+			],
+			"beast_hit": [
+				"beast_hit_1"
+			],
+			"beast_kill": [
+				"beast_kill_1"
 			]
 		},
 		"lines": {
@@ -115,6 +125,26 @@
 				"ja": "立て。まだ終わってない。",
 				"romaji": "tate. mada owatte nai.",
 				"es": "Levántate. Esto no ha terminado."
+			},
+			"beast_seen_1": {
+				"ja": "俺の班を皆殺しにしたな。今日、一人残らずその代償を払わせる。",
+				"romaji": "ore no han wo minagoroshi ni shita na. kyou, hitori nokorazu sono daishou wo harawaseru.",
+				"es": "Masacraste a mi escuadrón. Hoy pagas por cada uno de ellos."
+			},
+			"beast_seen_2": {
+				"ja": "エルヴィンに誓った。お前を必ず殺すと。",
+				"romaji": "eruvin ni chikatta. omae wo kanarazu korosu to.",
+				"es": "Le juré a Erwin que te mataría. Voy a cumplirlo."
+			},
+			"beast_hit_1": {
+				"ja": "痛むか？ まだ始まったばかりだ。",
+				"romaji": "itamu ka? mada hajimatta bakari da.",
+				"es": "¿Te duele? Esto solo acaba de empezar."
+			},
+			"beast_kill_1": {
+				"ja": "エルヴィンのために。俺の班全員のために。",
+				"romaji": "eruvin no tame ni. ore no han zenin no tame ni.",
+				"es": "Por Erwin. Por todo mi escuadrón."
 			}
 		}
 	},
@@ -169,6 +199,9 @@
 			],
 			"eren": [
 				"eren"
+			],
+			"levi": [
+				"levi_1"
 			]
 		},
 		"lines": {
@@ -199,6 +232,11 @@
 			"eren": {
 				"ja": "",
 				"es": "Hermanito… ¿de verdad quieres pelear conmigo?"
+			},
+			"levi_1": {
+				"ja": "また君か、兵長…しつこいな。",
+				"romaji": "mata kimi ka, heichou... shitsukoi na.",
+				"es": "¿Otra vez tú, capitán? Qué persistente."
 			}
 		}
 	},
@@ -223,6 +261,15 @@
 			"tatakae": [
 				"tatakae_1",
 				"tatakae_2"
+			],
+			"zeke": [
+				"zeke_1",
+				"zeke_2",
+				"zeke_3"
+			],
+			"zeke_hit": [
+				"zeke_hit_1",
+				"zeke_hit_2"
 			]
 		},
 		"lines": {
@@ -235,6 +282,31 @@
 				"ja": "戦え！戦え！",
 				"romaji": "tatakae! tatakae!",
 				"es": "¡Lucha! ¡Lucha!"
+			},
+			"zeke_1": {
+				"ja": "ジーク！！",
+				"romaji": "jiiku!!",
+				"es": "¡¡ZEKE!!"
+			},
+			"zeke_2": {
+				"ja": "そこから降りてこい！",
+				"romaji": "soko kara orite koi!",
+				"es": "¡Baja de ahí!"
+			},
+			"zeke_3": {
+				"ja": "叩き潰してやる！",
+				"romaji": "tatakitsubushite yaru!",
+				"es": "¡Te voy a aplastar!"
+			},
+			"zeke_hit_1": {
+				"ja": "くらえ！",
+				"romaji": "kurae!",
+				"es": "¡Toma!"
+			},
+			"zeke_hit_2": {
+				"ja": "もう一発！",
+				"romaji": "mou ippatsu!",
+				"es": "¡Otra vez!"
 			}
 		}
 	},
